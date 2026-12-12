@@ -1,4 +1,4 @@
-# Notepad 1.2.5 — Exact UI Edition
+# Notepad 1.2.5 - Exact UI Edition
 
 A lightweight Rust text editor for Windows 10/11, part of Windows Lite Apps. Version 1.2 prioritizes the supplied Windows 11 Notepad reference: the tab strip and caption buttons occupy the same top row; File, Edit and View share the formatting toolbar; the editor fills the remaining space; and a compact status bar spans the bottom. The native RichEdit text engine and event-driven architecture from 1.1 remain in place.
 
