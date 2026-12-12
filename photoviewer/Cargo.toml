@@ -1,0 +1,18 @@
+[package]
+name = "photo-viewer-lite"
+version = "1.6.0"
+edition = "2021"
+
+[[bin]]
+name = "PhotoViewerLite"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "=0.58.0", features = ["Foundation", "Storage", "System_UserProfile"] }
