@@ -13,18 +13,16 @@ $appPaths = "Software\Microsoft\Windows\CurrentVersion\App Paths\$exeName"
 $capabilities = 'Software\WindowsLiteApps\Notepad\Capabilities'
 $registered = 'Software\RegisteredApplications'
 $registeredName = 'Windows Lite Apps - Notepad'
-# Advertise common text types, not executable/media formats. Arbitrary names can
-# still be opened via the generic application entry and context-menu command.
+# Advertise ordinary text/code types only, inside this application's own keys.
+# All filenames remain supported by the editor's Open dialog.
 $extensions = @(
-    '.txt','.log','.md','.markdown','.rtf','.ini','.cfg','.conf','.config',
-    '.env','.gitignore','.gitattributes','.editorconfig','.json','.jsonc',
-    '.xml','.csv','.tsv','.yaml','.yml','.toml','.sql','.html','.htm','.css',
-    '.scss','.js','.jsx','.ts','.tsx','.php','.py','.rs','.lua','.cs','.c',
-    '.h','.cpp','.hpp','.java','.go','.rb','.swift','.kt','.kts','.bat',
-    '.cmd','.ps1','.psm1','.psd1','.sh','.zsh','.bash','.sln','.csproj',
-    '.vcxproj','.props','.targets','.gradle','.lock','.nfo','.srt','.vtt',
-    '.reg','.url','.gitmodules','.dockerignore','.npmrc','.prettierrc',
-    '.eslintrc','.htaccess','.properties','.tex','.rst','.diff','.patch'
+    '.txt','.log','.md','.markdown','.ini','.cfg','.conf','.config','.env',
+    '.gitignore','.gitattributes','.editorconfig','.json','.jsonc','.xml','.csv','.tsv','.yaml',
+    '.yml','.toml','.sql','.css','.scss','.js','.jsx','.ts','.tsx',
+    '.php','.py','.rs','.lua','.cs','.c','.h','.cpp','.hpp',
+    '.java','.go','.rb','.swift','.kt','.kts','.gradle','.lock','.nfo',
+    '.srt','.vtt','.gitmodules','.dockerignore','.npmrc','.prettierrc','.eslintrc','.htaccess','.properties',
+    '.tex','.rst','.diff','.patch'
 )
 $hkcu = [Microsoft.Win32.Registry]::CurrentUser
 function Set-RegistryString([string]$Path, [string]$Name, [string]$Value) {
@@ -57,7 +55,7 @@ namespace WindowsLiteApps {
 }
 if ($Unregister) {
     if ($RegisterDist) { throw 'Choose either -Unregister or -RegisterDist, not both.' }
-    foreach ($extension in $extensions) { Remove-RegistryValue "$classes\$extension\OpenWithProgids" $progId }
+    & (Join-Path $PSScriptRoot "repair-associations.ps1")
     Remove-RegistryValue $registered $registeredName
     foreach ($key in @($appKey, $legacyAppKey, $progKey, $verbKey, $appPaths, $legacyAppPaths, $capabilities)) { $hkcu.DeleteSubKeyTree($key, $false) }
     Notify-Shell
@@ -79,12 +77,14 @@ if ($RegisterDist) {
         catch { throw "Could not install Notepad Lite. Close the installed app and run install.bat again. $($_.Exception.Message)" }
     }
 }
+# Remove old extension registrations before writing new app-only entries.
+& (Join-Path $PSScriptRoot "repair-associations.ps1")
 $command = '"{0}" "%1"' -f $exe
 $icon = '"{0}",0' -f $exe
 # Per-user shell registration, never touch Microsoft's Notepad.exe identity.
 Set-RegistryString $appKey 'FriendlyAppName' $displayName
 Remove-RegistryValue $appKey 'NoOpenWith'
-# Do not restrict the generic application entry to the advertised text types.
+# SupportedTypes is application-local; never create HKCU Software\Classes\.ext keys.
 $hkcu.DeleteSubKeyTree("$appKey\SupportedTypes", $false)
 Set-RegistryString "$appKey\DefaultIcon" '' $icon
 Set-RegistryString "$appKey\shell\open\command" '' $command
@@ -96,15 +96,18 @@ Set-RegistryString $appPaths 'Path' (Split-Path -Parent $exe)
 Set-RegistryString $capabilities 'ApplicationName' $displayName
 Set-RegistryString $capabilities 'ApplicationDescription' 'Lightweight Rust text editor for Windows.'
 Set-RegistryString $capabilities 'ApplicationIcon' $icon
+# Remove only our own obsolete capability values, keeping the ProgID alive for
+# users who explicitly selected it as their default.
+$key = $hkcu.OpenSubKey("$capabilities\FileAssociations", $true)
+if ($null -ne $key) {
+    try { foreach ($name in $key.GetValueNames()) { if ($name -notin $extensions -and $key.GetValue($name) -eq $progId) { $key.DeleteValue($name, $false) } } }
+    finally { $key.Dispose() }
+}
 foreach ($extension in $extensions) {
-    Set-RegistryString "$classes\$extension\OpenWithProgids" $progId ''
+    Set-RegistryString "$appKey\SupportedTypes" $extension ''
     Set-RegistryString "$capabilities\FileAssociations" $extension $progId
 }
 Set-RegistryString $registered $registeredName $capabilities
-# Classic context menu fallback for any file, including extensionless files.
-Set-RegistryString $verbKey '' 'Open with Notepad Lite'
-Set-RegistryString $verbKey 'Icon' $icon
-Set-RegistryString "$verbKey\command" '' $command
 # Confirm the exact command was written before reporting success.
 $key = $hkcu.OpenSubKey("$appKey\shell\open\command")
 try { if ($null -eq $key -or $key.GetValue('') -cne $command) { throw 'Application registration verification failed.' } }
@@ -127,5 +130,5 @@ if ($null -ne $legacy) {
 Notify-Shell
 Write-Host "Registered Notepad Lite: $exe" -ForegroundColor Green
 Write-Host 'Right-click a file > Open with > Choose another app > Notepad Lite.'
-Write-Host 'For any file: Show more options > Open with Notepad Lite.'
+Write-Host 'For any other filename, open it from Notepad Lite or browse to its executable in Open with.'
 Write-Host 'Existing default apps have not been changed.'

@@ -1,23 +1,14 @@
-# Notepad 1.2.5 - Exact UI Edition
+# Notepad 1.2.6 — Exact UI Edition
 
 A lightweight Rust text editor for Windows 10/11, part of Windows Lite Apps. Version 1.2 prioritizes the supplied Windows 11 Notepad reference: the tab strip and caption buttons occupy the same top row; File, Edit and View share the formatting toolbar; the editor fills the remaining space; and a compact status bar spans the bottom. The native RichEdit text engine and event-driven architecture from 1.1 remain in place.
 
-## 1.2.5 — Executable rename
+## 1.2.6 — Safe Windows integration and repair
 
-The main executable is now `NotepadLite.exe`. Build, install, benchmark, Windows resource metadata and CI artifact paths use this name. Run `build.bat` and then `install.bat` to upgrade. If the previous version registered `WindowsLiteNotepad.exe`, its existing application entry is redirected to the new executable for compatibility and hidden from new Open with selections where Windows honors `NoOpenWith`. Existing default-app choices are not overwritten. Old executable files are left untouched.
+**If you installed 1.2.4 or 1.2.5, run `repair-associations.bat` first.** No build is required for repair. The legacy installer advertised `.url` and created user-level extension keys; these may interfere with the system association and shortcut icons. The repair removes only the legacy application's named empty OpenWithProgids values, prunes empty keys, removes its own wildcard context-menu entry, and removes its own `.url` capability. It exports affected keys before changes to a timestamped backup directory under `%LOCALAPPDATA%\WindowsLiteApps\Notepad\RegistryBackups`. No file renames, desktop changes, machine-level registry writes or UserChoice changes. Sign out and back in if icons have not refreshed. If the script reports an unexpected .url association or UserChoice, use Windows Default apps to review it; do not force a registry reset. The script prints diagnostic values for follow-up.
 
-## Windows Explorer integration
+Build with `build.bat` and install with `install.bat`. Installation invokes the repair and then registers `NotepadLite.exe` under its own Applications/SupportedTypes, App Paths, ProgID and capabilities entries, with a narrower list of ordinary text/code types. It no longer creates file-extension class keys or adds a wildcard context menu. It does not advertise `.url`, executable scripts, registry files, or HTML as default-app candidates. The editor itself can still open arbitrary filenames via File > Open or drag and drop. Windows determines Open with visibility; manually browse to the installed EXE if needed.
 
-The release executable is now `NotepadLite.exe` rather than `Notepad.exe`, to avoid sharing the executable identity of the built-in Windows editor. Its display name in Windows is **Notepad Lite**; the existing editor UI and session storage remain unchanged.
-
-1. Close any running Notepad Lite instances and run `build.bat`.
-2. Run `install.bat`. It copies the executable to `%LOCALAPPDATA%\Programs\WindowsLiteApps\Notepad\NotepadLite.exe` and registers it for the current Windows user. Administrator permissions are not needed. Run this again after building a new version.
-3. Right-click a file, choose Open with > Choose another app, and select Notepad Lite. If it is not shown immediately, choose an app on your PC and browse to the installed executable. Windows controls the ordering and visibility of suggested apps.
-4. Optionally select it as the default for a given extension using the Windows dialog. The installer never changes existing defaults or the protected UserChoice registry key. For arbitrary files, use Show more options > Open with Notepad Lite.
-
-Portable alternative: run `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 -RegisterDist` to register the built executable in place. Do not move or delete the registered executable afterwards; rerun installation if its location changes. The default installation is recommended because its path stays stable across builds. `unregister.bat` removes this application's registrations only (it does not delete the executable or user documents). If you made this app a default handler, choose another handler in Windows Settings before unregistering.
-
-The registration creates an application entry, a distinct ProgID, OpenWithProgids entries for common text and code extensions (including .gitignore and .env), default-app capabilities, and an explicit all-files context menu verb. There is no SupportedTypes whitelist. All file paths are passed in quotes to the existing native startup loader. No runtime dependencies or worker threads were added. Windows runtime registration and Explorer behaviour require local testing.
+The executable is installed under `%LOCALAPPDATA%\Programs\WindowsLiteApps\Notepad\NotepadLite.exe`. `-RegisterDist` registers the build in place. `unregister.bat` removes application-specific registrations; if you selected Notepad Lite as a default handler, change that default in Windows Settings before unregistering. No administrator permissions required. Windows runtime behaviour has not been tested in the authoring environment.
 
 ## 1.2.3 — open any filename
 
