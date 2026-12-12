@@ -1,0 +1,15 @@
+[package]
+name = "time-lite"
+version = "1.0.4"
+edition = "2021"
+
+[[bin]]
+name = "Time"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
