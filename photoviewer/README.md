@@ -1,4 +1,4 @@
-# Photo Viewer Lite 1.6.0 — Rust
+# Photo Viewer Lite 1.6.0 - Rust
 
 Native Windows 10/11 x64 image viewer. English is the default language; Danish and light/dark mode are available. The program remains native Rust with Win32/GDI and Windows Imaging Component (WIC). The Microsoft `windows` Rust crate is used only for Windows Runtime personalization bindings. No browser, Electron, .NET runtime or permanent background service is required. 
 
