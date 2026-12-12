@@ -1,4 +1,4 @@
-# Time 1.0.4 — Offline world clock update
+# Time 1.0.4 - Offline world clock update
 
 The full GeoNames gazetteer replaces the fixed 35-city search limit. The build downloads `allCountries.zip` and imports active populated places (feature class P, excluding historical, abandoned and destroyed places) without a minimum population. The actual count depends on the snapshot. GeoNames does not guarantee coverage of every real-world settlement. Neighborhoods may also be included.
 
