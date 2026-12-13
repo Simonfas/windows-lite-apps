@@ -26,6 +26,10 @@ impl FileTime{pub fn value(self)->u64{(self.high as u64)<<32|self.low as u64}}
 #[repr(C)] pub struct ProcessEntry{pub size:U,pub usage:U,pub pid:U,pub heap:usize,pub module:U,pub threads:U,pub parent:U,pub priority:i32,pub flags:U,pub exe:[u16;260]}
 #[repr(C)] #[derive(Default)] pub struct MemoryStatus{pub size:U,pub load:U,pub total:u64,pub avail:u64,pub page_total:u64,pub page_avail:u64,pub virt_total:u64,pub virt_avail:u64,pub extended:u64}
 #[repr(C)] #[derive(Default)] pub struct ProcessMemory{pub size:U,pub faults:U,pub peak_ws:usize,pub ws:usize,pub peak_paged:usize,pub paged:usize,pub peak_nonpaged:usize,pub nonpaged:usize,pub page:usize,pub peak_page:usize,pub private:usize}
+// PROCESS_MEMORY_COUNTERS_EX2 extends EX without changing its prefix.
+#[repr(C)] #[derive(Default)] pub struct ProcessMemoryEx2{pub base:ProcessMemory,pub private_ws:usize,pub shared_commit:u64}
+#[repr(C)] #[derive(Clone,Copy,Default)] pub struct PerfInfo{pub size:u32,pub commit:usize,pub limit:usize,pub peak:usize,pub physical:usize,pub available:usize,pub cache:usize,pub kernel:usize,pub paged:usize,pub nonpaged:usize,pub page:usize,pub handles:u32,pub processes:u32,pub threads:u32}
+#[link(name="kernel32")] extern "system"{pub fn K32GetPerformanceInfo(info:*mut PerfInfo,size:u32)->B;}
 #[repr(C)] #[derive(Default)] pub struct IoCounters{pub reads:u64,pub writes:u64,pub other:u64,pub read_bytes:u64,pub write_bytes:u64,pub other_bytes:u64}
 #[repr(C)] #[derive(Default,Clone,Copy)] pub struct ServiceStatus{pub kind:U,pub state:U,pub controls:U,pub exit:U,pub specific:U,pub checkpoint:U,pub hint:U,pub pid:U,pub flags:U}
 #[repr(C)] pub struct ServiceEntry{pub name:PC,pub display:PC,pub status:ServiceStatus}
