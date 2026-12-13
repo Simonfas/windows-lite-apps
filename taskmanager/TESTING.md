@@ -5,7 +5,7 @@
 - Type a process name and PID; clear search; click columns to toggle sorting; expand a process group; scroll through details.
 - Start Notepad, find the correct PID, end it only after confirming it contains no unsaved work.
 - Confirm the run-new-task dialog starts notepad.exe, and Cancel makes no changes.
-- Select CPU, memory, disk, adapters and GPU. Unavailable counters should display an em dash; check resize/maximize/restore and 100%/150% DPI.
+- Select CPU, memory, disk, adapters and GPU. Unavailable counters should display a blank value; check resize/maximize/restore and 100%/150% DPI.
 - Verify Services lists both running and stopped entries; test start/stop/restart only on a disposable test service. Never stop a critical Windows service to test this application.
 - Verify startup enable/disable using a disposable current-user Run entry; compare with the original Task Manager and revert the change. Do not test by disabling a security tool.
 - Check that light/dark theme, update speed and English/Danish selection survive reopening.
@@ -28,8 +28,8 @@
 ## 1.0.5 measurement and identity regressions
 - Run the added unit tests for missing deltas, measured zero, small-value formatting, strict aggregation and group identity. Verify the complete build log.
 - Inspect both Processes and Details at 820×520 and maximized. Inspect all 19 columns without horizontal scrolling (use column presets in 1.0.8 and later). Sort by each numeric column. Use the Processes menu to switch grouped/flat mode. Search a command-line argument and an exact PID.
-- Start a test process, check that initial CPU/I/O rates are unavailable, and verify subsequent measured zeros. Compare handle/thread counts, peak working set and cumulative CPU time with Windows Task Manager. Check inaccessible processes show dashes, not zeros. On an unsupported GPU counter, check that the app does not infer zero. Compare GPU activity to Windows with the caveat that PDH attribution is approximate.
-- For a group with an unavailable member verify the aggregate is a dash. Expand it to inspect each process. Verify changing group membership clears the selected group without changing the expansion state.
+- Start a test process, check that initial CPU/I/O rates are unavailable, and verify subsequent measured zeros. Compare handle/thread counts, peak working set and cumulative CPU time with Windows Task Manager. Check inaccessible processes show blank values, not zeros. On an unsupported GPU counter, check that the app does not infer zero. Compare GPU activity to Windows with the caveat that PDH attribution is approximate.
+- For a group with an unavailable member verify the aggregate is blank. Expand it to inspect each process. Verify changing group membership clears the selected group without changing the expansion state.
 - With a disposable process, select it, let it exit, then attempt an action on the old selection. The action must not target a replacement process. Test priority and efficiency changes only on a disposable process. The unit test also checks the same PID with the wrong creation time and the guarded rejection of the app's own process.
 - Verify memory/disk counters and graph gaps, and verify history-v2 persists independently of old history.tsv. Legacy data must remain untouched. Compare CPU/RAM benchmarks at equal sampling intervals; no benchmark claim is made for this update.
 
@@ -39,7 +39,7 @@
 ## 1.0.7 responsive process tables
 - Resize Processes and Details, maximize/restore, snap left/right, and collapse/expand the navigation. All 19 logical columns must be present in their original order, with no horizontal scrollbar. Check transitions around 900 and 1,400 logical pixels of available table width.
 - Confirm each band's headers line up with the cells below; click headers in all bands to sort. Verify group expansion, selection, vertical scrolling, and PID creation-identity protections.
-- Inspect a long command line and image path via right-click > View all process information. Resize the inspector and copy text. Confirm unavailable values remain dashes.
+- Inspect a long command line and image path via right-click > View all process information. Resize the inspector and copy text. Confirm unavailable values remain blank.
 - Expect 18 unit tests when compiling on Windows; new tests and native rendering have not been run here.
 
 ## 1.0.8 single-line responsive process tables (supersedes the 1.0.7 layout checks)
@@ -78,3 +78,15 @@ New Rust unit tests cover sampled RGB/HSV round-trips, exact hex parsing, wheel 
 ## 1.0.12 themed task dialog
 
 Build with build.bat; three additional unit tests check logical layout, foreground selection and DRAWITEMSTRUCT ABI. They have not been executed in the packaging environment. On Windows, manually open Run new task in dark and light mode with several custom accent colors; check the caption, edit, checkbox, primary and secondary buttons. Change theme while the dialog is open, verify Enter, Escape, Tab/Shift+Tab and Space on the checkbox, launch notepad.exe, try an invalid executable, and test the elevation checkbox with Windows UAC. Move between monitors at different DPI. Repeat open/close and check GDI resources. DWM caption color support depends on the Windows version.
+
+## 1.0.13 – CPU / RAM and missing values
+
+1. Run `build.bat`; verify the new normalization, memory ABI, native memory snapshot and blank formatting tests pass.
+2. Open both task managers with 1-second (Normal) refresh on current Windows 11. Compare total CPU and physical memory on Performance and Processes. Allow several samples; compare 30–60-second averages rather than requiring identical instantaneous readings.
+3. Run a sustained single-thread CPU load. On an 8-logical-CPU machine, one fully busy thread should contribute roughly 12.5%; compare a fully loaded machine as well. Test different refresh speeds and process creation/exit.
+4. In Microsoft Task Manager Details enable Memory (private working set), not Working set or Commit size. Compare by PID with Lite. Test a browser group, a newly opened process, and shared-memory-heavy processes. Peak RAM remains peak total working set.
+5. Check every tab for empty missing fields (no em dashes, no placeholder shading, no orphaned slash in compound stats). Actual measured zeros must remain visible. Missing chart samples must not become zero.
+6. On an older Windows release without EX2 support, confirm it still runs and peak working set/page faults are preserved; unknown private RAM stays blank. Confirm inaccessible process actions are still guarded by creation identity.
+7. On machines with more than 64 logical processors, confirm the PDH total covers all groups; if that counter is not available, CPU total is blank instead of incorrectly using just one group.
+
+These checks require Windows. They have not been executed in the editing environment.

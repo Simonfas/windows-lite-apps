@@ -4,4 +4,4 @@ version = 3
 
 [[package]]
 name = "task-manager-lite"
-version = "1.0.12"
+version = "1.0.13"
