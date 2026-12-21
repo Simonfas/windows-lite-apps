@@ -1,5 +1,7 @@
 # Calculator
 
+![Calculator in standard mode](screenshot.png)
+
 A lightweight, native Windows calculator written in Rust. Calculator combines everyday calculations, scientific tools, graphing, programmer functions, date calculations and unit conversions in a single desktop application.
 
 Designed for Windows 10 and Windows 11 (x64), Calculator uses native Win32 and GDI instead of eframe, egui or OpenGL. It has no third-party runtime dependencies. The `winresource` crate is used only at build time to embed the application icon.
