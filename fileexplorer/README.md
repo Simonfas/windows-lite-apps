@@ -1,5 +1,7 @@
 # File Explorer Lite 1.0.12
 
+![File Explorer Lite showing a folder](screenshot.png)
+
 Native Rust file manager for Windows 10/11 x64. No web runtime or third-party Rust crates. It hosts Windows Shell via IExplorerBrowser, with a custom title bar, tabs, navigation, address/search fields, quick access, status and a themed classic list. The original Explorer is not replaced or modified by this package.
 
 ## Build
