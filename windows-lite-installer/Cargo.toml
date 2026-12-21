@@ -1,0 +1,24 @@
+[package]
+name = "windows-lite-installer"
+version = "1.0.0"
+edition = "2021"
+description = "Per-user installers for the Windows Lite Apps suite (Windows 10 and Windows 11 editions)"
+
+[lib]
+name = "windows_lite_installer"
+path = "src/lib.rs"
+
+[[bin]]
+name = "WindowsLiteInstaller10"
+path = "src/bin/win10.rs"
+
+[[bin]]
+name = "WindowsLiteInstaller11"
+path = "src/bin/win11.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
