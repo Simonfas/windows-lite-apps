@@ -1,5 +1,7 @@
 # Snipping Tool Lite
 
+![Snipping Tool Lite main window](screenshot.png)
+
 A small, native Windows 10/11 screenshot and screen recording application written in Rust. The layout is modeled on the Windows 11 Snipping Tool reference screenshots, with a centered photo canvas and a floating capture toolbar. Uses the Windows APIs directly, without Electron, WebView, .NET, a browser or external Rust crates.
 
 ## Changes in 1.0.1
