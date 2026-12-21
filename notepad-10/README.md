@@ -1,5 +1,7 @@
 # Notepad Lite 10 - 1.0.0
 
+![Notepad Lite 10 on Windows 10](screenshot.png)
+
 A classic, lightweight Windows text editor from the Windows Lite Apps project. This is a separate Windows 10-inspired edition of Notepad Lite, written in Rust using native Win32 controls.
 
 ## Design
