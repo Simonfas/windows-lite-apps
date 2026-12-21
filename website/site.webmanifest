@@ -1,0 +1,14 @@
+{
+  "name": "Windows Lite Apps",
+  "short_name": "Lite Apps",
+  "description": "Lightweight native Windows apps written in Rust for Windows 10 and 11.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0f6cbd",
+  "lang": "en",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

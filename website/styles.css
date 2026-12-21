@@ -408,6 +408,59 @@ main { display: block; }
 
 /* Footer */
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  z-index: 20;
+}
+
+.skip-link:focus { top: 0.8rem; }
+
+.header-tools a.tool-button { text-decoration: none; color: var(--text); display: inline-block; }
+
+.faq { max-width: 820px; }
+
+.faq details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 0.7rem;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  float: right;
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.faq details[open] summary::after { content: "–"; }
+
+.faq details p { color: var(--muted); margin: 0.7rem 0 0.2rem; }
+
+code {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 0.92em;
+  background: var(--surface-2);
+  padding: 0.05rem 0.35rem;
+  border-radius: 5px;
+}
+
 .site-footer {
   text-align: center;
   padding: 2.5rem 1rem 3rem;
