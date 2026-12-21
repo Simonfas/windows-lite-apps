@@ -1,5 +1,7 @@
 # StickyNotesLite 1.0.9
 
+![Sticky Notes Lite notes list](screenshot.png)
+
 A small native Windows sticky-notes application inspired by the supplied classic Sticky Notes screenshot. Written in Rust using direct Win32, GDI and Windows RichEdit APIs. No Electron, WebView, external Rust crates or bundled UI runtime.
 
 ## Changes in 1.0.9
