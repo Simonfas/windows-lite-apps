@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Lite Apps</title>
+  <meta name="description" content="Small, native Win32 replacements for everyday Windows apps. Written in Rust for Windows 10 and 11 on x64 and ARM64. No Electron, no accounts, no telemetry.">
+  <meta name="theme-color" content="#0f6cbd">
+  <meta property="og:title" content="Windows Lite Apps">
+  <meta property="og:description" content="Nine small, native Windows apps written in Rust against Win32. Per-user installers for Windows 10 and 11, x64 and ARM64.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Windows Lite Apps home">
+    <span class="brand-mark" aria-hidden="true">W</span>
+    <span>Windows Lite Apps</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#apps" data-i18n="nav.apps">Apps</a>
+    <a href="#nuggets" data-i18n="nav.nuggets">Tips</a>
+    <a href="#installer" data-i18n="nav.installer">Installer</a>
+    <a href="#status" data-i18n="nav.status">Status</a>
+    <a href="https://github.com/Simonfas/windows-lite-apps" data-i18n="nav.github">GitHub</a>
+  </nav>
+  <div class="header-tools">
+    <button type="button" class="tool-button" id="theme-toggle" aria-label="Toggle theme">
+      <span>Dark mode</span>
+    </button>
+    <button type="button" class="tool-button" id="lang-toggle" aria-label="Skift sprog / Change language">
+      <span data-i18n="lang.toggle">Dansk</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Native Windows, written in Rust</p>
+      <h1 data-i18n="hero.title">Small Windows apps that start fast and stay out of your way.</h1>
+      <p class="lead" data-i18n="hero.lead">Windows Lite Apps is a set of nine focused tools for everyday work: notes, pictures, screenshots, a calculator, a clock and a task manager. Each one is a native Win32 program. No Electron, no web view, no account, no telemetry.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases" data-i18n="hero.cta1">Get the installers</a>
+        <a class="button" href="https://github.com/Simonfas/windows-lite-apps" data-i18n="hero.cta2">Read the source</a>
+      </div>
+      <p class="fine-print" data-i18n="hero.fine">Windows 10 and 11, x64 and ARM64. Per-user install, no administrator rights.</p>
+    </div>
+    <figure class="hero-card">
+      <img src="assets/screenshots/time.png" width="1064" height="752" alt="The Time app showing a focus session, daily progress and tasks" class="hero-shot">
+      <figcaption data-i18n="hero.caption">Time, with focus sessions, daily goals and a task list.</figcaption>
+    </figure>
+  </section>
+
+  <section class="intro" aria-labelledby="intro-title">
+    <h2 id="intro-title" data-i18n="intro.title">Why this exists</h2>
+    <p data-i18n="intro.p1">I wanted the everyday Windows tools to feel quick and quiet again. Many of them are fine, but they carry a lot of weight for simple jobs. So I wrote my own versions from scratch, directly against the Win32 API, and kept the scope small on purpose.</p>
+    <p data-i18n="intro.p2">Nothing is wrapped in a browser engine, and nothing runs in the background. The apps are event-driven: they sleep until you touch them. Your files, notes and settings stay on your PC.</p>
+  </section>
+
+  <section id="apps" class="section" aria-labelledby="apps-title">
+    <div class="section-head">
+      <h2 id="apps-title" data-i18n="apps.title">The nine apps</h2>
+      <p data-i18n="apps.lead">Each installer includes the nine apps for its own Windows edition. Notepad and Task Manager come in a Windows 10 and a Windows 11 style.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <img class="shot" src="assets/screenshots/notepad.png" width="1064" height="692" loading="lazy" alt="Notepad Lite with a short text document and status bar">
+        <h3>Notepad Lite</h3>
+        <p data-i18n="app.notepad">Tabs, separate windows, session restore and find and replace. Opens and saves UTF-8, UTF-8 BOM, UTF-16 and Windows-1252. Has Markdown source tools for headings, lists, links and tables.</p>
+        <span class="tag" data-i18n="tag.win">Windows 10 & 11 editions</span>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/screenshots/calculator.png" width="364" height="582" loading="lazy" alt="Calculator in standard mode">
+        <h3>Calculator</h3>
+        <p data-i18n="app.calc">Standard, scientific, graphing, programmer and date modes. Thirteen unit converter categories, calculation history and memory functions.</p>
+        <span class="tag" data-i18n="tag.both">Windows 10 & 11</span>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/screenshots/paint.png" width="1264" height="812" loading="lazy" alt="PaintLite with the ribbon, tools and shapes">
+        <h3>PaintLite</h3>
+        <p data-i18n="app.paint">A Paint-style ribbon with layers, a wide set of drawing tools and 21 shapes. Reads and writes PNG, JPEG, BMP, GIF, TIFF, WebP and ICO, and has its own layered project format.</p>
+        <span class="tag" data-i18n="tag.both">Windows 10 & 11</span>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/screenshots/photoviewer.png" width="960" height="640" loading="lazy" alt="Photo Viewer Lite showing a 1920 by 1200 image">
+        <h3>Photo Viewer Lite</h3>
+        <p data-i18n="app.photo">Browse folders and view pictures with the Windows codecs you already have. Crop, straighten, adjust and apply filters. Saves a copy, so your original file stays untouched.</p>
+        <span class="tag" data-i18n="tag.both">Windows 10 & 11</span>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/screenshots/snipping.png" width="1168" height="782" loading="lazy" alt="Snipping Tool Lite, ready to take a screenshot">
+        <h3>Snipping Tool Lite</h3>
+        <p data-i18n="app.snip">Rectangle, window, full-desktop and freeform captures, a simple annotation editor, and short screen recordings to MP4. Can read text from a selected area with the local Windows OCR engine.</p>
+        <span class="tag" data-i18n="tag.both">Windows 10 & 11</span>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/screenshots/sticky.png" width="320" height="630" loading="lazy" alt="Sticky Notes Lite notes list with search">
+        <h3>Sticky Notes Lite</h3>
+        <p data-i18n="app.sticky">Independent note windows with formatting, images and a searchable list. Notes live in a local file. Closing a note hides it; it does not delete it.</p>
+        <span class="tag" data-i18n="tag.both">Windows 10 & 11</span>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/screenshots/time.png" width="1064" height="752" loading="lazy" alt="Time app with the focus session screen">
+        <h3>Time</h3>
+        <p data-i18n="app.time">Focus sessions with streaks, several timers, repeating alarms, a stopwatch with laps and a world clock. Works offline, with a built-in list of cities.</p>
+        <span class="tag" data-i18n="tag.both">Windows 10 & 11</span>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/screenshots/taskmanager.png" width="1250" height="760" loading="lazy" alt="Task Manager Lite performance page with CPU and memory graphs">
+        <h3>Task Manager Lite</h3>
+        <p data-i18n="app.tm">Processes, performance charts, startup apps, users and services. Before it acts on a process, it checks the PID and creation time on the same handle, and it protects critical processes and itself.</p>
+        <span class="tag" data-i18n="tag.win">Windows 10 & 11 editions</span>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/screenshots/fileexplorer.png" width="1200" height="780" loading="lazy" alt="File Explorer Lite showing a folder with the Quick access sidebar">
+        <h3>File Explorer Lite</h3>
+        <p data-i18n="app.fe">Tabs, back and forward navigation, quick access and a gallery of your pictures. Uses the native Windows Shell view for file operations. It does not replace Windows Explorer.</p>
+        <span class="tag" data-i18n="tag.both">Windows 10 & 11</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="nuggets" class="section nuggets" aria-labelledby="nuggets-title">
+    <div class="section-head">
+      <h2 id="nuggets-title" data-i18n="nuggets.title">Small things worth knowing</h2>
+      <p data-i18n="nuggets.lead">A few details I am proud of, and a few that are easy to miss.</p>
+    </div>
+    <ol class="nugget-list">
+      <li><strong data-i18n="n1.t">Programmer mode in Calculator.</strong> <span data-i18n="n1.d">It works with unsigned 64-bit numbers, shows HEX, DEC, OCT and BIN side by side, and supports bitwise operations and shifts.</span></li>
+      <li><strong data-i18n="n2.t">Encodings that just work.</strong> <span data-i18n="n2.d">Notepad Lite keeps your line endings as they are, whether CRLF, LF or CR, and reads UTF-16 as well as Windows-1252.</span></li>
+      <li><strong data-i18n="n3.t">Your original photo is safe.</strong> <span data-i18n="n3.d">Photo Viewer Lite never overwrites the source file. Crops and edits are saved as a new copy at the resolution you pick.</span></li>
+      <li><strong data-i18n="n4.t">Text from a screenshot, offline.</strong> <span data-i18n="n4.d">Snipping Tool Lite uses the OCR engine that is already in Windows. Nothing is uploaded. You need an installed OCR language pack for it to work.</span></li>
+      <li><strong data-i18n="n5.t">Task Manager checks before it acts.</strong> <span data-i18n="n5.d">A process is only ended if its PID and creation time still match the handle it opened, so a reused PID cannot catch it out.</span></li>
+      <li><strong data-i18n="n6.t">Closing a sticky note is not deleting it.</strong> <span data-i18n="n6.d">The note is hidden and stays in the list, where you can search for it again.</span></li>
+      <li><strong data-i18n="n7.t">Focus sessions with streaks.</strong> <span data-i18n="n7.d">Time keeps your daily goal, your streak and a small task checklist, and you can set the work and break intervals yourself.</span></li>
+      <li><strong data-i18n="n8.t">Markdown without the preview.</strong> <span data-i18n="n8.d">Notepad Lite's Markdown tools insert headings, lists, emphasis, links and tables into the source text. It is not a rendered preview.</span></li>
+      <li><strong data-i18n="n9.t">Optional replacement of built-in apps.</strong> <span data-i18n="n9.d">The installer can make old shortcuts to notepad.exe, taskmgr.exe or mspaint.exe open the Lite app instead. It is off by default, per user, and you can turn it off again at any time.</span></li>
+      <li><strong data-i18n="n10.t">No network calls from the apps.</strong> <span data-i18n="n10.d">The apps make no requests at runtime. Only the installer contacts GitHub, and only to fetch the source code, unless you skip it.</span></li>
+    </ol>
+  </section>
+
+  <section id="installer" class="section" aria-labelledby="installer-title">
+    <div class="section-head">
+      <h2 id="installer-title" data-i18n="inst.title">One installer per Windows edition</h2>
+      <p data-i18n="inst.lead">Pick the installer that matches your PC. Each one contains only its own nine apps, built for its own processor.</p>
+    </div>
+    <div class="installer-grid">
+      <div class="installer-card">
+        <h3>WindowsLiteInstaller11.exe</h3>
+        <p data-i18n="inst.11x64">Windows 11 on x64 PCs</p>
+      </div>
+      <div class="installer-card">
+        <h3>WindowsLiteInstaller10.exe</h3>
+        <p data-i18n="inst.10x64">Windows 10 on x64 PCs</p>
+      </div>
+      <div class="installer-card">
+        <h3>WindowsLiteInstaller11-arm64.exe</h3>
+        <p data-i18n="inst.11arm">Windows 11 on ARM64 PCs</p>
+      </div>
+      <div class="installer-card">
+        <h3>WindowsLiteInstaller10-arm64.exe</h3>
+        <p data-i18n="inst.10arm">Windows 10 on ARM64 PCs</p>
+      </div>
+    </div>
+    <ul class="check-list">
+      <li data-i18n="inst.c1">Installs for your user only, under %LOCALAPPDATA%. No administrator rights.</li>
+      <li data-i18n="inst.c2">Adds Start menu entries, optional Desktop shortcuts and an entry in Settings > Apps, so you can remove everything later.</li>
+      <li data-i18n="inst.c3">Can download the newest source code from GitHub into Documents\windows-lite-apps. Turn that off with --no-source or by unticking the box.</li>
+      <li data-i18n="inst.c4">Has a window for clicking through and a command line for scripting. Run it with --help to see the options.</li>
+    </ul>
+  </section>
+
+  <section id="status" class="section status" aria-labelledby="status-title">
+    <h2 id="status-title" data-i18n="status.title">What has been tested, honestly</h2>
+    <ul class="check-list">
+      <li data-i18n="status.s1">Every app compiles, and the unit tests pass for all of them.</li>
+      <li data-i18n="status.s2">The x64 installers were run end to end on Windows 10 (build 19044), including the optional replacement of built-in apps.</li>
+      <li data-i18n="status.s3">The ARM64 builds are cross-compiled and checked as ARM64 binaries, but they have not yet been run on ARM64 hardware.</li>
+      <li data-i18n="status.s4">The Windows 11 installer has not yet been run on a real Windows 11 machine.</li>
+      <li data-i18n="status.s5">The installers and apps are not code-signed, so Windows SmartScreen may show a warning. Only run builds you trust.</li>
+    </ul>
+    <p class="note" data-i18n="status.note">If you try them on Windows 11 or on an ARM64 PC, I would be glad to hear how it went. Bug reports on GitHub are the best way to reach me.</p>
+  </section>
+
+  <section class="section get-started" aria-labelledby="start-title">
+    <h2 id="start-title" data-i18n="start.title">Get started in three steps</h2>
+    <ol class="steps">
+      <li><span data-i18n="start.s1">Download the installer that matches your Windows edition and processor from the releases page.</span></li>
+      <li><span data-i18n="start.s2">Run it and tick the apps you want. Leave the source download on or turn it off, as you prefer.</span></li>
+      <li><span data-i18n="start.s3">Open the apps from the Start menu. To remove them, use Settings > Apps.</span></li>
+    </ol>
+    <div class="hero-actions">
+      <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases" data-i18n="hero.cta1">Get the installers</a>
+      <a class="button" href="https://github.com/Simonfas/windows-lite-apps" data-i18n="start.github">Browse the code on GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p data-i18n="footer.text">Made by Simon with Rust and the Win32 API. No telemetry, no accounts.</p>
+  <p><a href="https://github.com/Simonfas/windows-lite-apps" data-i18n="footer.github">Source on GitHub</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
