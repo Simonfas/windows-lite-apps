@@ -1,0 +1,15 @@
+[package]
+name = "task-manager-lite-10"
+version = "1.0.3"
+edition = "2021"
+
+[[bin]]
+name = "TaskManagerLite10"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
