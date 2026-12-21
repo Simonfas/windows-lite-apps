@@ -235,3 +235,7 @@ windows-lite-apps/
 ```
 
 Each app folder contains its own `README.md` with full feature lists, keyboard shortcuts, build notes, limitations and verification checklists. Some also include `TESTING.md` or `AUDIT.md`. The installer folder has its own `README.md`, `build.bat`, `build-apps-arm64.ps1`, `refresh-payload.ps1`, embedded `payload\win10\`, `payload\win11\`, `payload\win10-arm64\` and `payload\win11-arm64\` folders, and `dist\` with the four prebuilt installers and `RELEASE-NOTES.txt`.
+
+## License
+
+Windows Lite Apps is released under the MIT License. See [`LICENSE`](LICENSE) for the full text. The third-party Rust crates used by individual projects keep their own licences, as listed in their Cargo metadata.
