@@ -1,0 +1,442 @@
+{
+  "ui": {
+    "en": {
+      "home": "Home",
+      "apps": "Apps",
+      "guides": "Guides",
+      "changelog": "Changelog",
+      "downloads": "Downloads",
+      "github": "GitHub",
+      "menu": "Menu",
+      "skip": "Skip to content",
+      "switchLang": "Dansk",
+      "switchLabel": "Read this page in Danish",
+      "theme": "Dark mode",
+      "themeLight": "Light mode",
+      "footerText": "Made by Simonfas with Rust and the Win32 API. No telemetry, no accounts.",
+      "sourceCode": "Source on GitHub",
+      "danishVersion": "Dansk version",
+      "lastUpdated": "Last updated",
+      "breadcrumb": "Breadcrumb",
+      "allApps": "All apps",
+      "getInstallers": "Get the installers",
+      "platforms": "Windows 10 and 11, x64 and ARM64",
+      "version": "Version",
+      "features": "Features",
+      "edition": "Edition",
+      "steps": "Steps",
+      "notes": "Notes",
+      "appsTitle": "The nine apps",
+      "appsLead": "Each app has its own page with screenshots, features and limits, taken from the project's README files.",
+      "guidesTitle": "Guides",
+      "guidesLead": "Short, practical guides for installing, removing and the optional built-in app replacement.",
+      "changelogTitle": "Changelog",
+      "changelogLead": "What changed on the installers and the website, newest first.",
+      "downloadsTitle": "Downloads and checksums",
+      "downloadsLead": "Verify a download by comparing its SHA-256 hash with the value on this page. In PowerShell: Get-FileHash -Algorithm SHA256 <file>.",
+      "file": "File",
+      "size": "Size",
+      "sha": "SHA-256",
+      "notBuilt": "Not built on the machine that generated this page.",
+      "notFoundTitle": "Page not found",
+      "notFoundText": "The page you are looking for does not exist. Try the home page or the list of apps.",
+      "notFoundDa": "Siden findes ikke. Prøv forsiden eller listen over apps på dansk: /da/."
+    },
+    "da": {
+      "home": "Forside",
+      "apps": "Apps",
+      "guides": "Guides",
+      "changelog": "Ændringer",
+      "downloads": "Hent",
+      "github": "GitHub",
+      "menu": "Menu",
+      "skip": "Gå til indholdet",
+      "switchLang": "English",
+      "switchLabel": "Read this page in English",
+      "theme": "Mørk tilstand",
+      "themeLight": "Lys tilstand",
+      "footerText": "Lavet af Simonfas med Rust og Win32-API'et. Ingen telemetri, ingen konti.",
+      "sourceCode": "Kildekode på GitHub",
+      "danishVersion": "Dansk version",
+      "lastUpdated": "Senest opdateret",
+      "breadcrumb": "Brødsmuler",
+      "allApps": "Alle apps",
+      "getInstallers": "Hent installationsprogrammerne",
+      "platforms": "Windows 10 og 11, x64 og ARM64",
+      "version": "Version",
+      "features": "Funktioner",
+      "edition": "Udgave",
+      "steps": "Trin",
+      "notes": "Bemærk",
+      "appsTitle": "De ni apps",
+      "appsLead": "Hver app har sin egen side med skærmbilleder, funktioner og begrænsninger, hentet fra projektets README-filer.",
+      "guidesTitle": "Guides",
+      "guidesLead": "Korte, praktiske guides til installation, afinstallation og den valgfri erstatning af indbyggede apps.",
+      "changelogTitle": "Ændringer",
+      "changelogLead": "Hvad der er ændret på installationsprogrammerne og hjemmesiden, nyeste først.",
+      "downloadsTitle": "Downloads og checksums",
+      "downloadsLead": "Kontrollér en download ved at sammenligne dens SHA-256-hash med værdien på siden. I PowerShell: Get-FileHash -Algorithm SHA256 <fil>.",
+      "file": "Fil",
+      "size": "Størrelse",
+      "sha": "SHA-256",
+      "notBuilt": "Ikke bygget på den maskine, der genererede siden.",
+      "notFoundTitle": "Siden blev ikke fundet",
+      "notFoundText": "Siden findes ikke. Prøv forsiden eller listen over apps.",
+      "notFoundDa": ""
+    }
+  },
+  "apps": [
+    {
+      "id": "notepad",
+      "folder": "notepad",
+      "shot": "notepad.png",
+      "version": "1.2.6",
+      "name": { "en": "Notepad Lite", "da": "Notesblok Lite" },
+      "edition": { "en": "Windows 10 and 11 (Windows 11 layout)", "da": "Windows 10 og 11 (Windows 11-layout)" },
+      "summary": {
+        "en": "A lightweight Notepad alternative with tabs, separate windows and session restore, built on the native RichEdit control.",
+        "da": "Et let alternativ til Notesblok med faner, separate vinduer og genindlæsning af sidste session, bygget på den native RichEdit-kontrol."
+      },
+      "features": {
+        "en": [
+          "Tabs, separate windows, session restore, recent files, drag and drop and printing",
+          "Opens and saves UTF-8, UTF-8 BOM, UTF-16 and Windows-1252; CRLF, LF and CR line endings",
+          "Find and replace, go to line, zoom and word wrap",
+          "Markdown source tools for headings, lists, emphasis, links and tables (source editing, not a rendered preview)",
+          "Light and dark editor themes, English and Danish"
+        ],
+        "da": [
+          "Faner, separate vinduer, genindlæsning af sidste session, seneste filer, træk og slip og udskrivning",
+          "Åbner og gemmer UTF-8, UTF-8 med BOM, UTF-16 og Windows-1252; linjeskift CRLF, LF og CR",
+          "Find og erstat, gå til linje, zoom og tekstbrydning",
+          "Markdown-værktøjer til overskrifter, lister, fremhævning, links og tabeller (redigering af kilden, ingen gengivet visning)",
+          "Lyse og mørke editortemaer, engelsk og dansk"
+        ]
+      },
+      "variant": {
+        "label": { "en": "Notepad Lite 10 (Windows 10 layout)", "da": "Notesblok Lite 10 (Windows 10-layout)" },
+        "shot": "notepad10.png",
+        "note": {
+          "en": "The Windows 10 edition uses the standard caption, classic menus and no tabs or ribbon.",
+          "da": "Windows 10-udgaven bruger den almindelige titellinje, klassiske menuer og ingen faner eller bånd."
+        }
+      }
+    },
+    {
+      "id": "calculator",
+      "folder": "calculator",
+      "shot": "calculator.png",
+      "version": "2.1.0",
+      "name": { "en": "Calculator", "da": "Lommeregner" },
+      "edition": { "en": "Windows 10 and 11", "da": "Windows 10 og 11" },
+      "summary": {
+        "en": "A native Windows calculator with standard, scientific, graphing, programmer and date modes.",
+        "da": "En native Windows-lommeregner med standard-, videnskabelig, graf-, programmør- og datotilstand."
+      },
+      "features": {
+        "en": [
+          "Standard, scientific, graphing (f(x) plotting with pan and zoom), programmer and date calculation",
+          "Programmer mode with unsigned 64-bit numbers in HEX, DEC, OCT and BIN, bitwise operations and shifts",
+          "Thirteen unit converter categories, including a currency converter with a manually entered rate",
+          "Calculation history and memory functions",
+          "English and Danish, dark mode by default with a light option"
+        ],
+        "da": [
+          "Standard, videnskabelig, graf (f(x)-plot med panorering og zoom), programmør og datoberegning",
+          "Programmørtilstand med usignerede 64-bit-tal i HEX, DEC, OCT og BIN, bitvise operationer og forskydninger",
+          "Tretten kategorier til enhedskonvertering, inklusive valuta med en selv indtastet kurs",
+          "Beregningshistorik og hukommelsesfunktioner",
+          "Engelsk og dansk, mørk tilstand som standard med et lys valg"
+        ]
+      }
+    },
+    {
+      "id": "paint",
+      "folder": "paint",
+      "shot": "paint.png",
+      "version": "1.0.1",
+      "name": { "en": "PaintLite", "da": "PaintLite" },
+      "edition": { "en": "Windows 10 and 11", "da": "Windows 10 og 11" },
+      "summary": {
+        "en": "A Paint-style image editor with a ribbon, layers and 21 shape tools.",
+        "da": "Et billedredigeringsprogram i Paint-stil med bånd, lag og 21 figurværktøjer."
+      },
+      "features": {
+        "en": [
+          "Pencil, brushes, eraser, fill, colour picker, text, selection, crop, rotate and flip",
+          "Layers with visibility, reordering, merging and the .plite project format",
+          "PNG, JPEG, BMP, GIF, TIFF, WebP and ICO import and export",
+          "Rulers, pixel grid, zoom, printing and wallpaper support",
+          "English and Danish, light and dark themes"
+        ],
+        "da": [
+          "Blyant, pensler, viskelæder, fyld, farvevælger, tekst, markering, beskæring, rotation og spejling",
+          "Lag med synlighed, omarrangering, sammenfletning og projektformatet .plite",
+          "Import og eksport af PNG, JPEG, BMP, GIF, TIFF, WebP og ICO",
+          "Lineal, pixelgitter, zoom, udskrivning og baggrundsbillede",
+          "Engelsk og dansk, lyse og mørke temaer"
+        ]
+      }
+    },
+    {
+      "id": "photoviewer",
+      "folder": "photoviewer",
+      "shot": "photoviewer.png",
+      "version": "1.6.0",
+      "name": { "en": "Photo Viewer Lite", "da": "Billedfremviser Lite" },
+      "edition": { "en": "Windows 10 and 11", "da": "Windows 10 og 11" },
+      "summary": {
+        "en": "An image viewer and non-destructive editor that uses the Windows Imaging Component codecs already on your PC.",
+        "da": "En billedfremviser og ikke-destruktiv editor, der bruger de Windows Imaging Component-codecs, der allerede findes på din pc."
+      },
+      "features": {
+        "en": [
+          "Views JPG, PNG, BMP, GIF, TIFF, ICO, WebP, HEIC and AVIF, depending on the installed Windows codecs",
+          "Editor with crop presets, straightening of ±45°, rotation and flip",
+          "Brightness, contrast, saturation, sharpening, smoothing and 12 filters",
+          "Saves a copy as PNG, JPEG or BMP; the original file is protected",
+          "Wallpaper actions for the desktop and the lock screen"
+        ],
+        "da": [
+          "Viser JPG, PNG, BMP, GIF, TIFF, ICO, WebP, HEIC og AVIF, afhængigt af de installerede Windows-codecs",
+          "Editor med beskæringsforvalg, rettelse på ±45°, rotation og spejling",
+          "Lysstyrke, kontrast, mætning, skarphed, udglatning og 12 filtre",
+          "Gemmer en kopi som PNG, JPEG eller BMP; originalfilen er beskyttet",
+          "Baggrundshandlinger for skrivebord og låseskærm"
+        ]
+      }
+    },
+    {
+      "id": "snipping",
+      "folder": "SnippingTool",
+      "shot": "snipping.png",
+      "version": "1.0.1",
+      "name": { "en": "Snipping Tool Lite", "da": "Udklipsværktøj Lite" },
+      "edition": { "en": "Windows 10 and 11", "da": "Windows 10 og 11" },
+      "summary": {
+        "en": "Screenshots, simple annotation and short screen recordings to MP4.",
+        "da": "Skærmbilleder, enkel annotering og korte skærmoptagelser til MP4."
+      },
+      "features": {
+        "en": [
+          "Rectangle, window, full-desktop and freeform captures with multi-monitor and per-monitor DPI handling",
+          "Editor with pen, highlighter, lines, arrows, shapes, crop, undo and redo",
+          "Video recording to H.264 MP4 with pause, resume and stop (video only, no audio)",
+          "OCR of a selected region with the local Windows OCR engine (needs an installed OCR language pack)",
+          "Shortcuts Ctrl+Alt+S for a screenshot and Ctrl+Alt+R for a recording"
+        ],
+        "da": [
+          "Udklip af rektangel, vindue, hele skrivebordet og frihånd med håndtering af flere skærme og DPI",
+          "Editor med pen, markeringstusch, linjer, pile, figurer, beskæring, fortryd og gentag",
+          "Videooptagelse til H.264 MP4 med pause, genoptag og stop (kun video, ingen lyd)",
+          "OCR af et valgt område med Windows' lokale OCR-motor (kræver en installeret OCR-sprogpakke)",
+          "Genveje: Ctrl+Alt+S for et skærmbillede og Ctrl+Alt+R for en optagelse"
+        ]
+      }
+    },
+    {
+      "id": "stickynotes",
+      "folder": "stickynotes",
+      "shot": "sticky.png",
+      "version": "1.0.9",
+      "name": { "en": "Sticky Notes Lite", "da": "Sticky Notes Lite" },
+      "edition": { "en": "Windows 10 and 11", "da": "Windows 10 og 11" },
+      "summary": {
+        "en": "Lightweight sticky notes in independent windows, with a searchable notes list.",
+        "da": "Lette sticky notes i uafhængige vinduer, med en søgbar liste over noter."
+      },
+      "features": {
+        "en": [
+          "Searchable notes list with recent-first ordering and colour accents",
+          "Formatting: bold, italic, underline, strikethrough, bullets, undo and redo",
+          "PNG and JPEG images, up to 8 MB per image",
+          "Seven note colours, light and dark themes, English and Danish",
+          "Stored locally; closing a note hides it without deleting it"
+        ],
+        "da": [
+          "Søgbar liste over noter, sorteret efter nyeste, med farvemarkering",
+          "Formatering: fed, kursiv, understreget, gennemstreget, punkttegn, fortryd og gentag",
+          "PNG- og JPEG-billeder, op til 8 MB pr. billede",
+          "Syv notefarver, lyse og mørke temaer, engelsk og dansk",
+          "Gemmes lokalt; når du lukker en note, skjules den uden at blive slettet"
+        ]
+      }
+    },
+    {
+      "id": "time",
+      "folder": "time",
+      "shot": "time.png",
+      "version": "1.0.4",
+      "name": { "en": "Time", "da": "Time" },
+      "edition": { "en": "Windows 10 and 11", "da": "Windows 10 og 11" },
+      "summary": {
+        "en": "Focus sessions, timers, alarms, a stopwatch and an offline world clock.",
+        "da": "Fokussessioner, timere, alarmer, stopur og et verdensur, der virker offline."
+      },
+      "features": {
+        "en": [
+          "Focus sessions with adjustable work and break intervals, a daily goal, streaks and a task checklist",
+          "Several timers with presets, and repeating alarms on selected weekdays with snooze",
+          "Stopwatch with hundredths of a second and lap times",
+          "World clock with an offline city list, time-zone and daylight-saving conversion, and an offline map",
+          "English and Danish, dark and light themes, optional system tray operation"
+        ],
+        "da": [
+          "Fokussessioner med justerbare arbejds- og pauseintervaller, dagsmål, serier og en opgaveliste",
+          "Flere timere med forvalg, og gentagne alarmer på valgte ugedage med udsættelse",
+          "Stopur med hundrededele af sekunder og mellemtider",
+          "Verdensur med en offline byliste, omregning af tidszoner og sommertid samt et offline verdenskort",
+          "Engelsk og dansk, mørke og lyse temaer, valgfri drift i systembakken"
+        ]
+      }
+    },
+    {
+      "id": "taskmanager",
+      "folder": "taskmanager",
+      "shot": "taskmanager.png",
+      "version": "1.0.13",
+      "name": { "en": "Task Manager Lite", "da": "Proceshåndtering Lite" },
+      "edition": { "en": "Windows 11 layout (also runs on Windows 10)", "da": "Windows 11-layout (kører også på Windows 10)" },
+      "summary": {
+        "en": "A Task Manager alternative for processes, performance, startup apps, users and services.",
+        "da": "Et alternativ til Jobliste med processer, ydelse, opstartsapps, brugere og tjenester."
+      },
+      "features": {
+        "en": [
+          "Processes grouped by executable, with 19 columns, heatmaps and a process inspector",
+          "Performance charts for CPU, memory, disks, network adapters and GPU engines",
+          "App history, startup apps, users, details and services pages",
+          "Process actions verify the PID and creation time on the same handle; critical processes are protected",
+          "Efficiency mode, priority changes and service start, stop and restart with confirmation"
+        ],
+        "da": [
+          "Processer grupperet efter program, med 19 kolonner, varmekort og en procesinspektør",
+          "Ydelsesgrafer for processor, hukommelse, diske, netværkskort og GPU-motorer",
+          "Sider for app-historik, opstartsapps, brugere, detaljer og tjenester",
+          "Proceshandlinger kontrollerer PID og oprettelsestidspunkt på det samme håndtag; kritiske processer er beskyttet",
+          "Energisparetilstand, prioritetsændringer og start, stop og genstart af tjenester med bekræftelse"
+        ]
+      },
+      "variant": {
+        "label": { "en": "Task Manager Lite 10 (Windows 10 layout)", "da": "Proceshåndtering Lite 10 (Windows 10-layout)" },
+        "shot": "taskmanager10.png",
+        "note": {
+          "en": "The Windows 10 edition uses the same native core with the classic Windows 10 frame and menus.",
+          "da": "Windows 10-udgaven bruger den samme native kerne med Windows 10-rammen og de klassiske menuer."
+        }
+      }
+    },
+    {
+      "id": "fileexplorer",
+      "folder": "fileexplorer",
+      "shot": "fileexplorer.png",
+      "version": "1.0.12",
+      "name": { "en": "File Explorer Lite", "da": "Stifinder Lite" },
+      "edition": { "en": "Windows 10 and 11", "da": "Windows 10 og 11" },
+      "summary": {
+        "en": "A tabbed file manager that hosts the native Windows Shell view. It does not replace Windows Explorer.",
+        "da": "En filhåndtering med faner, der bruger Windows' egen Shell-visning. Den erstatter ikke Stifinder."
+      },
+      "features": {
+        "en": [
+          "Tabs with separate history, back, forward, up, address and search",
+          "Native file icons and thumbnails, context menus and file operations as provided by the Shell",
+          "This PC capacity tiles, network discovery and a Gallery of pictures, downloads and screenshots",
+          "Classic native list view by default, with an optional modern view",
+          "Does not replace or modify Windows Explorer"
+        ],
+        "da": [
+          "Faner med egen historik, tilbage, frem, op, adresse og søgning",
+          "Native filikoner og miniaturer, kontekstmenuer og filhandlinger, som Shell leverer dem",
+          "Kapacitetsfliser under Denne pc, netværksopdagelse og et galleri med billeder, downloads og skærmbilleder",
+          "Klassisk, native listevisning som standard, med en valgfri moderne visning",
+          "Erstatter eller ændrer ikke Stifinder"
+        ]
+      }
+    }
+  ],
+  "guides": [
+    {
+      "id": "install-and-remove",
+      "title": { "en": "How to install, update and remove the apps", "da": "Sådan installerer, opdaterer og fjerner du appene" },
+      "lead": {
+        "en": "The installers are per-user and need no administrator rights. Choose the one that matches your Windows edition and processor.",
+        "da": "Installationsprogrammerne er pr. bruger og kræver ingen administratorrettigheder. Vælg den, der passer til din Windows-udgave og processor."
+      },
+      "steps": {
+        "en": [
+          "Download the installer for your edition: WindowsLiteInstaller11.exe, WindowsLiteInstaller10.exe, or the -arm64 version for ARM64 PCs.",
+          "Run it. Tick the apps you want, or use --install-all in a command prompt to install every app in that installer.",
+          "Decide about the source code download. It is on by default and copies the latest source from GitHub into Documents\\windows-lite-apps. Use --no-source or untick the box to skip it.",
+          "Open the apps from the Start menu. Desktop shortcuts are optional.",
+          "To remove apps, use the installer's uninstall option or Settings > Apps. --uninstall-all removes every app that installer installed."
+        ],
+        "da": [
+          "Hent installationsprogrammet til din udgave: WindowsLiteInstaller11.exe, WindowsLiteInstaller10.exe eller -arm64-versionen til ARM64-pc'er.",
+          "Kør det. Sæt kryds ved de apps, du vil have, eller brug --install-all i en kommandoprompt for at installere alle apps fra installationsprogrammet.",
+          "Vælg om kildekoden skal hentes. Det er slået til som standard og kopierer den nyeste kildekode fra GitHub til Dokumenter\\windows-lite-apps. Brug --no-source eller fjern fluebenet for at springe det over.",
+          "Åbn appene fra Start-menuen. Genveje på skrivebordet er valgfri.",
+          "Vil du fjerne apps, bruger du installationsprogrammets afinstallationsmulighed eller Indstillinger > Apps. --uninstall-all fjerner alle apps, som det installationsprogram har installeret."
+        ]
+      },
+      "notes": {
+        "en": [
+          "The installers are not code-signed, so Windows SmartScreen may show a warning. Only run installers you trust, and check the SHA-256 hash on the Downloads page.",
+          "Installs go to %LOCALAPPDATA%\\Programs\\WindowsLiteApps."
+        ],
+        "da": [
+          "Installationsprogrammerne er ikke kodesignerede, så Windows SmartScreen kan vise en advarsel. Kør kun installationsprogrammer, du stoler på, og kontrollér SHA-256-hashen på siden Hent.",
+          "Installationer lægges i %LOCALAPPDATA%\\Programs\\WindowsLiteApps."
+        ]
+      }
+    },
+    {
+      "id": "replace-built-in-apps",
+      "title": { "en": "Optional: open the Lite apps instead of the built-in apps", "da": "Valgfrit: åbn Lite-appene i stedet for de indbyggede apps" },
+      "lead": {
+        "en": "Built-in app replacement is off by default. When it is on, old shortcuts and shell launches of built-in apps open the installed Lite app instead.",
+        "da": "Erstatning af indbyggede apps er slået fra som standard. Når den er slået til, åbner gamle genveje og shell-start af indbyggede apps den installerede Lite-app i stedet."
+      },
+      "steps": {
+        "en": [
+          "Tick 'Replace built-in Windows apps with the installed Lite apps' in the installer window, or run the installer with --replace.",
+          "Launches of notepad.exe, taskmgr.exe, mspaint.exe and other supported built-in apps through the shell now open the installed Lite app.",
+          "To undo it, untick the box or run the installer with --no-replace. The original apps are restored and no Windows system files are changed."
+        ],
+        "da": [
+          "Sæt kryds i 'Erstat indbyggede Windows-apps med de installerede Lite-apps' i installationsvinduet, eller kør installationsprogrammet med --replace.",
+          "Start af notepad.exe, taskmgr.exe, mspaint.exe og andre understøttede indbyggede apps via shell åbner nu den installerede Lite-app.",
+          "Vil du fortryde det, fjerner du krydset eller kører installationsprogrammet med --no-replace. De oprindelige apps gendannes, og der ændres ingen Windows-systemfiler."
+        ]
+      },
+      "notes": {
+        "en": [
+          "Direct launches from cmd.exe or PowerShell are not redirected.",
+          "Document file associations and Store app tiles in the Start menu are not changed."
+        ],
+        "da": [
+          "Direkte start fra cmd.exe eller PowerShell omdirigeres ikke.",
+          "Filtilknytninger for dokumenter og Store-fliser i Start-menuen ændres ikke."
+        ]
+      }
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-21",
+      "title": { "en": "Four per-user installers", "da": "Fire installationsprogrammer pr. bruger" },
+      "text": {
+        "en": "Installers for Windows 10 and Windows 11, each for x64 and ARM64, with nine apps per edition. Optional source download from GitHub, and optional built-in app replacement that is off by default.",
+        "da": "Installationsprogrammer til Windows 10 og Windows 11, begge til x64 og ARM64, med ni apps pr. udgave. Valgfri kildedownload fra GitHub og valgfri erstatning af indbyggede apps, der er slået fra som standard."
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "title": { "en": "Website: English default, Danish version, app pages", "da": "Hjemmeside: engelsk standard, dansk version, app-sider" },
+      "text": {
+        "en": "The website now has English as default with a Danish version, a page for each app, guides, this changelog, a downloads page with SHA-256 checksums, and an RSS-style Atom feed.",
+        "da": "Hjemmesiden har nu engelsk som standard med en dansk version, en side for hver app, guides, denne ændringsside, en downloadside med SHA-256-checksums og et Atom-feed."
+      }
+    }
+  ]
+}

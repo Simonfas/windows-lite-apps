@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="
+da
+">
+  <title>Windows Lite Apps - 
+&#198;ndringer
+</title>
+  <link href="
+https://simonfas.github.io/windows-lite-apps/
+da/
+"/>
+  <link rel="self" type="application/atom+xml" href="
+https://simonfas.github.io/windows-lite-apps/
+da/
+feed.xml"/>
+  <id>
+https://simonfas.github.io/windows-lite-apps/
+da/
+</id>
+  <updated>
+2026-12-21T00:00:00Z
+</updated>
+  <entry>
+    <title>Fire installationsprogrammer pr. bruger</title>
+    <link href="https://simonfas.github.io/windows-lite-apps/da/changelog/"/>
+    <id>https://simonfas.github.io/windows-lite-apps/da/changelog/#2026-12-21-1</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Installationsprogrammer til Windows 10 og Windows 11, begge til x64 og ARM64, med ni apps pr. udgave. Valgfri kildedownload fra GitHub og valgfri erstatning af indbyggede apps, der er sl&#229;et fra som standard.</summary>
+  </entry>
+  <entry>
+    <title>Hjemmeside: engelsk standard, dansk version, app-sider</title>
+    <link href="https://simonfas.github.io/windows-lite-apps/da/changelog/"/>
+    <id>https://simonfas.github.io/windows-lite-apps/da/changelog/#2026-12-21-2</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Hjemmesiden har nu engelsk som standard med en dansk version, en side for hver app, guides, denne &#230;ndringsside, en downloadside med SHA-256-checksums og et Atom-feed.</summary>
+  </entry>
+</feed>

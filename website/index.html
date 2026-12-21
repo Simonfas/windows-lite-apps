@@ -1,329 +1,48 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Windows Lite Apps – Lightweight Native Windows Apps</title>
-  <meta name="description" content="Nine small, native Windows apps for Windows 10 and 11 (x64, ARM64): Notepad, Calculator, Paint, Task Manager and more. Written in Rust. No telemetry, no accounts.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="author" content="Simon">
-  <meta name="theme-color" content="#0f6cbd">
-  <link rel="canonical" href="https://simonfas.github.io/windows-lite-apps/">
-  <link rel="alternate" hreflang="en" href="https://simonfas.github.io/windows-lite-apps/">
-  <link rel="alternate" hreflang="da" href="https://simonfas.github.io/windows-lite-apps/da/">
-  <link rel="alternate" hreflang="x-default" href="https://simonfas.github.io/windows-lite-apps/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Windows Lite Apps">
-  <meta property="og:title" content="Windows Lite Apps – Lightweight Native Windows Apps">
-  <meta property="og:description" content="Nine small, native Windows apps written in Rust against Win32: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. Windows 10 and 11, x64 and ARM64.">
-  <meta property="og:url" content="https://simonfas.github.io/windows-lite-apps/">
-  <meta property="og:image" content="https://simonfas.github.io/windows-lite-apps/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Windows Lite Apps: the Time app with a focus session on a dark background">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="da_DK">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Windows Lite Apps – Lightweight Native Windows Apps">
-  <meta name="twitter:description" content="Nine small, native Windows apps written in Rust against Win32. Windows 10 and 11, x64 and ARM64. No Electron, no accounts, no telemetry.">
-  <meta name="twitter:image" content="https://simonfas.github.io/windows-lite-apps/assets/og-image.png">
-  <meta name="twitter:image:alt" content="Windows Lite Apps: the Time app with a focus session on a dark background">
-
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://simonfas.github.io/windows-lite-apps/#website",
-        "url": "https://simonfas.github.io/windows-lite-apps/",
-        "name": "Windows Lite Apps",
-        "description": "Lightweight native Windows apps written in Rust against the Win32 API.",
-        "inLanguage": ["en", "da"]
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://simonfas.github.io/windows-lite-apps/#software",
-        "name": "Windows Lite Apps",
-        "url": "https://simonfas.github.io/windows-lite-apps/",
-        "description": "A collection of nine small, native Windows apps (Notepad Lite, Calculator, PaintLite, Photo Viewer Lite, Snipping Tool Lite, Sticky Notes Lite, Time, Task Manager Lite and File Explorer Lite) with per-user installers for Windows 10 and Windows 11 on x64 and ARM64.",
-        "applicationCategory": "UtilityApplication",
-        "operatingSystem": "Windows 10, Windows 11",
-        "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "author": { "@type": "Person", "name": "Simon", "url": "https://github.com/Simonfas" },
-        "codeRepository": "https://github.com/Simonfas/windows-lite-apps",
-        "programmingLanguage": "Rust",
-        "isAccessibleForFree": true,
-        "image": "https://simonfas.github.io/windows-lite-apps/assets/og-image.png"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://simonfas.github.io/windows-lite-apps/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is Windows Lite Apps?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Windows Lite Apps is a collection of nine small, native Windows apps written in Rust against the Win32 API. It includes Notepad Lite, Calculator, PaintLite, Photo Viewer Lite, Snipping Tool Lite, Sticky Notes Lite, Time, Task Manager Lite and File Explorer Lite." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which versions of Windows are supported?",
-            "acceptedAnswer": { "@type": "Answer", "text": "There are four installers: Windows 10 and Windows 11 editions, each for x64 and ARM64 PCs. Each installer contains only the nine apps for its own edition." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need administrator rights to install it?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. The installers are per-user. They install under %LOCALAPPDATA%, add Start menu entries and an entry in Settings > Apps, and need no administrator rights." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Windows Lite Apps send data or use an account?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The apps make no network requests at runtime and have no accounts or telemetry. Settings and data stay on your PC. Only the installer contacts GitHub, and only to download the source code, unless you turn that off." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it replace the built-in Windows apps?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Not by default. Built-in app replacement is optional and off by default. When turned on, it is per-user and reversible, and it redirects shell launches such as old shortcuts to notepad.exe or taskmgr.exe. It does not change document file associations, Store app tiles, or direct launches from cmd.exe or PowerShell." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the source code available?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The source code is on GitHub at github.com/Simonfas/windows-lite-apps. Each app is its own Cargo project and the installer is in windows-lite-installer." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+<head><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta charset="utf-8"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="viewport" content="width=device-width, initial-scale=1"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><title>Windows Lite Apps – Lightweight Native Windows Apps</title><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="description" content="Nine small, native Windows apps for Windows 10 and 11 (x64, ARM64): Notepad, Calculator, Paint, Task Manager and more. Written in Rust. No telemetry, no accounts."><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="robots" content="index, follow, max-image-preview:large"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="author" content="Simonfas"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="theme-color" content="#0f6cbd"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><link rel="canonical" href="https://simonfas.github.io/windows-lite-apps/"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><link rel="alternate" hreflang="en" href="https://simonfas.github.io/windows-lite-apps/"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><link rel="alternate" hreflang="da" href="https://simonfas.github.io/windows-lite-apps/da/"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><link rel="alternate" hreflang="x-default" href="https://simonfas.github.io/windows-lite-apps/">
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:type" content="website"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:site_name" content="Windows Lite Apps"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:title" content="Windows Lite Apps – Lightweight Native Windows Apps"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:description" content="Nine small, native Windows apps written in Rust against Win32: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. Windows 10 and 11, x64 and ARM64."><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:url" content="https://simonfas.github.io/windows-lite-apps/"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:image" content="https://simonfas.github.io/windows-lite-apps/assets/og-image.png"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:image:width" content="1200"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:image:height" content="630"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:image:alt" content="Windows Lite Apps: the Time app with a focus session on a dark background"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:locale" content="en_US"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta property="og:locale:alternate" content="da_DK">
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="twitter:card" content="summary_large_image"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="twitter:title" content="Windows Lite Apps – Lightweight Native Windows Apps"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="twitter:description" content="Nine small, native Windows apps written in Rust against Win32. Windows 10 and 11, x64 and ARM64. No Electron, no accounts, no telemetry."><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="twitter:image" content="https://simonfas.github.io/windows-lite-apps/assets/og-image.png"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><meta name="twitter:image:alt" content="Windows Lite Apps: the Time app with a focus session on a dark background">
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><link rel="manifest" href="site.webmanifest"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><link rel="stylesheet" href="styles.css">
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><script type="application/ld+json"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>{<p><a href="https://simonfas.dk">Simonfas.dk</a></p>  "@context": "https://schema.org",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>  "@graph": [<p><a href="https://simonfas.dk">Simonfas.dk</a></p>    {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "@type": "WebSite",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "@id": "https://simonfas.github.io/windows-lite-apps/#website",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "url": "https://simonfas.github.io/windows-lite-apps/",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "name": "Windows Lite Apps",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "description": "Lightweight native Windows apps written in Rust against the Win32 API.",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "inLanguage": ["en", "da"]<p><a href="https://simonfas.dk">Simonfas.dk</a></p>    },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>    {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "@type": "SoftwareApplication",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "@id": "https://simonfas.github.io/windows-lite-apps/#software",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "name": "Windows Lite Apps",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "url": "https://simonfas.github.io/windows-lite-apps/",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "description": "A collection of nine small, native Windows apps (Notepad Lite, Calculator, PaintLite, Photo Viewer Lite, Snipping Tool Lite, Sticky Notes Lite, Time, Task Manager Lite and File Explorer Lite) with per-user installers for Windows 10 and Windows 11 on x64 and ARM64.",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "applicationCategory": "UtilityApplication",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "operatingSystem": "Windows 10, Windows 11",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "datePublished": "2026-12-21",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "dateModified": "2026-12-21",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "author": { "@type": "Person", "name": "Simonfas", "url": "https://simonfas.dk", "sameAs": "https://github.com/Simonfas" },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "codeRepository": "https://github.com/Simonfas/windows-lite-apps",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "programmingLanguage": "Rust",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "license": "https://opensource.org/licenses/MIT",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "isAccessibleForFree": true,<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "image": "https://simonfas.github.io/windows-lite-apps/assets/og-image.png"<p><a href="https://simonfas.dk">Simonfas.dk</a></p>    },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>    {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "@type": "FAQPage",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "@id": "https://simonfas.github.io/windows-lite-apps/#faq",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      "mainEntity": [<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "@type": "Question",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "name": "What is Windows Lite Apps?",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "acceptedAnswer": { "@type": "Answer", "text": "Windows Lite Apps is a collection of nine small, native Windows apps written in Rust against the Win32 API. It includes Notepad Lite, Calculator, PaintLite, Photo Viewer Lite, Snipping Tool Lite, Sticky Notes Lite, Time, Task Manager Lite and File Explorer Lite." }<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "@type": "Question",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "name": "Which versions of Windows are supported?",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "acceptedAnswer": { "@type": "Answer", "text": "There are four installers: Windows 10 and Windows 11 editions, each for x64 and ARM64 PCs. Each installer contains only the nine apps for its own edition." }<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "@type": "Question",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "name": "Do I need administrator rights to install it?",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "acceptedAnswer": { "@type": "Answer", "text": "No. The installers are per-user. They install under %LOCALAPPDATA%, add Start menu entries and an entry in Settings > Apps, and need no administrator rights." }<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "@type": "Question",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "name": "Does Windows Lite Apps send data or use an account?",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "acceptedAnswer": { "@type": "Answer", "text": "The apps make no network requests at runtime and have no accounts or telemetry. Settings and data stay on your PC. Only the installer contacts GitHub, and only to download the source code, unless you turn that off." }<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "@type": "Question",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "name": "Does it replace the built-in Windows apps?",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "acceptedAnswer": { "@type": "Answer", "text": "Not by default. Built-in app replacement is optional and off by default. When turned on, it is per-user and reversible, and it redirects shell launches such as old shortcuts to notepad.exe or taskmgr.exe. It does not change document file associations, Store app tiles, or direct launches from cmd.exe or PowerShell." }<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        },<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        {<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "@type": "Question",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "name": "Is the source code available?",<p><a href="https://simonfas.dk">Simonfas.dk</a></p>          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The source code is on GitHub at github.com/Simonfas/windows-lite-apps. Each app is its own Cargo project and the installer is in windows-lite-installer." }<p><a href="https://simonfas.dk">Simonfas.dk</a></p>        }<p><a href="https://simonfas.dk">Simonfas.dk</a></p>      ]<p><a href="https://simonfas.dk">Simonfas.dk</a></p>    }<p><a href="https://simonfas.dk">Simonfas.dk</a></p>  ]<p><a href="https://simonfas.dk">Simonfas.dk</a></p>}<p><a href="https://simonfas.dk">Simonfas.dk</a></p></script>
+<link rel="alternate" type="application/atom+xml" title="Windows Lite Apps" href="/windows-lite-apps/feed.xml">
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <a class="brand" href="#top" aria-label="Windows Lite Apps home">
-    <span class="brand-mark" aria-hidden="true">W</span>
-    <span>Windows Lite Apps</span>
-  </a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="#apps">Apps</a>
-    <a href="#tips">Tips</a>
-    <a href="#installer">Installer</a>
-    <a href="#faq">FAQ</a>
-    <a href="#status">Status</a>
-    <a href="https://github.com/Simonfas/windows-lite-apps" rel="noopener">GitHub</a>
+<header class="site-header"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><a class="brand" href="#top" aria-label="Windows Lite Apps home"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <span class="brand-mark" aria-hidden="true">W</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <span>Windows Lite Apps</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p></a><p><a href="https://simonfas.dk">Simonfas.dk</a></p><nav class="site-nav" aria-label="Menu">
+    <a href="/windows-lite-apps/">Home</a>
+    <a href="/windows-lite-apps/apps/">Apps</a>
+    <a href="/windows-lite-apps/guides/">Guides</a>
+    <a href="/windows-lite-apps/changelog/">Changelog</a>
+    <a href="/windows-lite-apps/downloads/">Downloads</a>
+    <a href="https://github.com/Simonfas/windows-lite-apps">GitHub</a>
   </nav>
-  <div class="header-tools">
-    <button type="button" class="tool-button" id="theme-toggle" aria-label="Switch between light and dark theme">Dark mode</button>
-    <a class="tool-button" href="da/" hreflang="da" lang="da" aria-label="Læs siden på dansk">Dansk</a>
-  </div>
+  <details class="menu-mobile"><summary>Menu</summary><nav class="menu-links" aria-label="Menu">
+    <a href="/windows-lite-apps/">Home</a>
+    <a href="/windows-lite-apps/apps/">Apps</a>
+    <a href="/windows-lite-apps/guides/">Guides</a>
+    <a href="/windows-lite-apps/changelog/">Changelog</a>
+    <a href="/windows-lite-apps/downloads/">Downloads</a>
+    <a href="https://github.com/Simonfas/windows-lite-apps">GitHub</a>
+  </nav></details><p><a href="https://simonfas.dk">Simonfas.dk</a></p><p><a href="https://simonfas.dk">Simonfas.dk</a></p><div class="header-tools"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <button type="button" class="tool-button" id="theme-toggle" aria-label="Switch between light and dark theme">Dark mode</button><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <a class="tool-button" href="da/" hreflang="da" lang="da" aria-label="Læs siden på dansk">Dansk</a><p><a href="https://simonfas.dk">Simonfas.dk</a></p></div>
 </header>
 
 <main id="main">
-
-  <section class="hero" id="top">
-    <div class="hero-text">
-      <p class="eyebrow">Native Windows apps, written in Rust</p>
-      <h1>Lightweight Windows apps that start fast and stay out of your way</h1>
-      <p class="lead">Windows Lite Apps is a set of nine focused tools for everyday work: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. Each one is a native Win32 program. No Electron, no web view, no account, no telemetry.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases">Get the installers</a>
-        <a class="button" href="https://github.com/Simonfas/windows-lite-apps">Read the source on GitHub</a>
-      </div>
-      <p class="fine-print">Windows 10 and 11, x64 and ARM64. Per-user install, no administrator rights.</p>
-    </div>
-    <figure class="hero-card">
-      <img src="assets/screenshots/time.png" width="1064" height="752" fetchpriority="high" alt="The Time app showing a focus session, daily progress and tasks on a dark background">
-      <figcaption>Time, with focus sessions, daily goals and a task list.</figcaption>
-    </figure>
-  </section>
-
-  <section class="intro" aria-labelledby="intro-title">
-    <h2 id="intro-title">Why these lightweight Windows apps exist</h2>
-    <p>I wanted the everyday Windows tools to feel quick and quiet again. Many of them are fine, but they carry a lot of weight for simple jobs. So I wrote my own versions from scratch, directly against the Win32 API, and kept the scope small on purpose.</p>
-    <p>Nothing is wrapped in a browser engine, and nothing runs in the background. The apps are event-driven: they sleep until you touch them. Your files, notes and settings stay on your PC.</p>
-  </section>
-
-  <section id="apps" class="section" aria-labelledby="apps-title">
-    <div class="section-head">
-      <h2 id="apps-title">The nine apps</h2>
-      <p>Each installer includes the nine apps for its own Windows edition. Notepad and Task Manager come in a Windows 10 and a Windows 11 style.</p>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <img class="shot" src="assets/screenshots/notepad.png" width="1064" height="692" loading="lazy" alt="Notepad Lite with a short text document and status bar">
-        <h3>Notepad Lite</h3>
-        <p>A lightweight Notepad alternative with tabs, separate windows, session restore and find and replace. Opens and saves UTF-8, UTF-8 BOM, UTF-16 and Windows-1252. Has Markdown source tools for headings, lists, links and tables.</p>
-        <span class="tag">Windows 10 and 11 editions</span>
-      </article>
-      <article class="card">
-        <img class="shot" src="assets/screenshots/calculator.png" width="364" height="582" loading="lazy" alt="Calculator in standard mode">
-        <h3>Calculator</h3>
-        <p>A native Windows calculator with standard, scientific, graphing, programmer and date modes. Thirteen unit converter categories, calculation history and memory functions.</p>
-        <span class="tag">Windows 10 and 11</span>
-      </article>
-      <article class="card">
-        <img class="shot" src="assets/screenshots/paint.png" width="1264" height="812" loading="lazy" alt="PaintLite with the ribbon, tools and shapes">
-        <h3>PaintLite</h3>
-        <p>A Paint-style image editor with a ribbon, layers and 21 shapes. Reads and writes PNG, JPEG, BMP, GIF, TIFF, WebP and ICO, and has its own layered project format.</p>
-        <span class="tag">Windows 10 and 11</span>
-      </article>
-      <article class="card">
-        <img class="shot" src="assets/screenshots/photoviewer.png" width="960" height="640" loading="lazy" alt="Photo Viewer Lite showing a 1920 by 1200 image">
-        <h3>Photo Viewer Lite</h3>
-        <p>An image viewer that uses the Windows codecs you already have. Crop, straighten, adjust and apply filters. Saves a copy, so your original file stays untouched.</p>
-        <span class="tag">Windows 10 and 11</span>
-      </article>
-      <article class="card">
-        <img class="shot" src="assets/screenshots/snipping.png" width="1168" height="782" loading="lazy" alt="Snipping Tool Lite, ready to take a screenshot">
-        <h3>Snipping Tool Lite</h3>
-        <p>A screenshot tool with rectangle, window, full-desktop and freeform captures, a simple annotation editor and short screen recordings to MP4. Can read text from a selected area with the local Windows OCR engine.</p>
-        <span class="tag">Windows 10 and 11</span>
-      </article>
-      <article class="card">
-        <img class="shot" src="assets/screenshots/sticky.png" width="320" height="630" loading="lazy" alt="Sticky Notes Lite notes list with search">
-        <h3>Sticky Notes Lite</h3>
-        <p>Independent sticky note windows with formatting, images and a searchable list. Notes live in a local file. Closing a note hides it; it does not delete it.</p>
-        <span class="tag">Windows 10 and 11</span>
-      </article>
-      <article class="card">
-        <img class="shot" src="assets/screenshots/time.png" width="1064" height="752" loading="lazy" alt="Time app with the focus session screen">
-        <h3>Time</h3>
-        <p>Focus sessions with streaks, several timers, repeating alarms, a stopwatch with laps and a world clock. Works offline, with a built-in list of cities.</p>
-        <span class="tag">Windows 10 and 11</span>
-      </article>
-      <article class="card">
-        <img class="shot" src="assets/screenshots/taskmanager.png" width="1250" height="760" loading="lazy" alt="Task Manager Lite performance page with CPU and memory graphs">
-        <h3>Task Manager Lite</h3>
-        <p>A Task Manager alternative with processes, performance charts, startup apps, users and services. Before it acts on a process, it checks the PID and creation time on the same handle, and it protects critical processes and itself.</p>
-        <span class="tag">Windows 10 and 11 editions</span>
-      </article>
-      <article class="card">
-        <img class="shot" src="assets/screenshots/fileexplorer.png" width="1200" height="780" loading="lazy" alt="File Explorer Lite showing a folder with the Quick access sidebar">
-        <h3>File Explorer Lite</h3>
-        <p>A file manager with tabs, back and forward navigation, quick access and a gallery of your pictures. Uses the native Windows Shell view for file operations. It does not replace Windows Explorer.</p>
-        <span class="tag">Windows 10 and 11</span>
-      </article>
-    </div>
-  </section>
-
-  <section id="tips" class="section nuggets" aria-labelledby="tips-title">
-    <div class="section-head">
-      <h2 id="tips-title">Small things worth knowing</h2>
-      <p>A few details I am proud of, and a few that are easy to miss.</p>
-    </div>
-    <ol class="nugget-list">
-      <li><strong>Programmer mode in Calculator.</strong> <span>It works with unsigned 64-bit numbers, shows HEX, DEC, OCT and BIN side by side, and supports bitwise operations and shifts.</span></li>
-      <li><strong>Encodings that just work.</strong> <span>Notepad Lite keeps your line endings as they are, whether CRLF, LF or CR, and reads UTF-16 as well as Windows-1252.</span></li>
-      <li><strong>Your original photo is safe.</strong> <span>Photo Viewer Lite never overwrites the source file. Crops and edits are saved as a new copy at the resolution you pick.</span></li>
-      <li><strong>Text from a screenshot, offline.</strong> <span>Snipping Tool Lite uses the OCR engine that is already in Windows. Nothing is uploaded. You need an installed OCR language pack for it to work.</span></li>
-      <li><strong>Task Manager checks before it acts.</strong> <span>A process is only ended if its PID and creation time still match the handle it opened, so a reused PID cannot catch it out.</span></li>
-      <li><strong>Closing a sticky note is not deleting it.</strong> <span>The note is hidden and stays in the list, where you can search for it again.</span></li>
-      <li><strong>Focus sessions with streaks.</strong> <span>Time keeps your daily goal, your streak and a small task checklist, and you can set the work and break intervals yourself.</span></li>
-      <li><strong>Markdown without the preview.</strong> <span>Notepad Lite's Markdown tools insert headings, lists, emphasis, links and tables into the source text. It is not a rendered preview.</span></li>
-      <li><strong>Optional replacement of built-in apps.</strong> <span>The installer can make old shortcuts to notepad.exe, taskmgr.exe or mspaint.exe open the Lite app instead. It is off by default, per user, and you can turn it off again at any time.</span></li>
-      <li><strong>No network calls from the apps.</strong> <span>The apps make no requests at runtime. Only the installer contacts GitHub, and only to fetch the source code, unless you skip it.</span></li>
-    </ol>
-  </section>
-
-  <section id="installer" class="section" aria-labelledby="installer-title">
-    <div class="section-head">
-      <h2 id="installer-title">One Windows installer per edition</h2>
-      <p>Pick the installer that matches your PC. Each one contains only its own nine apps, built for its own processor.</p>
-    </div>
-    <div class="installer-grid">
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller11.exe</h3>
-        <p>Windows 11 on x64 PCs</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller10.exe</h3>
-        <p>Windows 10 on x64 PCs</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller11-arm64.exe</h3>
-        <p>Windows 11 on ARM64 PCs</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller10-arm64.exe</h3>
-        <p>Windows 10 on ARM64 PCs</p>
-      </div>
-    </div>
-    <ul class="check-list">
-      <li>Installs for your user only, under %LOCALAPPDATA%. No administrator rights.</li>
-      <li>Adds Start menu entries, optional Desktop shortcuts and an entry in Settings &gt; Apps, so you can remove everything later.</li>
-      <li>Can download the newest source code from GitHub into Documents\windows-lite-apps. Turn that off with --no-source or by unticking the box.</li>
-      <li>Has a window for clicking through and a command line for scripting. Run it with --help to see the options.</li>
-    </ul>
-  </section>
-
-  <section id="faq" class="section faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Frequently asked questions</h2>
-    <details>
-      <summary>What is Windows Lite Apps?</summary>
-      <p>Windows Lite Apps is a collection of nine small, native Windows apps written in Rust against the Win32 API. It includes Notepad Lite, Calculator, PaintLite, Photo Viewer Lite, Snipping Tool Lite, Sticky Notes Lite, Time, Task Manager Lite and File Explorer Lite.</p>
-    </details>
-    <details>
-      <summary>Which versions of Windows are supported?</summary>
-      <p>There are four installers: Windows 10 and Windows 11 editions, each for x64 and ARM64 PCs. Each installer contains only the nine apps for its own edition.</p>
-    </details>
-    <details>
-      <summary>Do I need administrator rights to install it?</summary>
-      <p>No. The installers are per-user. They install under %LOCALAPPDATA%, add Start menu entries and an entry in Settings &gt; Apps, and need no administrator rights.</p>
-    </details>
-    <details>
-      <summary>Does Windows Lite Apps send data or require an account?</summary>
-      <p>The apps make no network requests at runtime and have no accounts or telemetry. Settings and data stay on your PC. Only the installer contacts GitHub, and only to download the source code, unless you turn that off.</p>
-    </details>
-    <details>
-      <summary>Does it replace the built-in Windows apps?</summary>
-      <p>Not by default. Built-in app replacement is optional and off by default. When turned on, it is per-user and reversible, and it redirects shell launches such as old shortcuts to notepad.exe or taskmgr.exe. It does not change document file associations, Store app tiles, or direct launches from cmd.exe or PowerShell.</p>
-    </details>
-    <details>
-      <summary>Is the source code available?</summary>
-      <p>Yes. The source code is on GitHub at <a href="https://github.com/Simonfas/windows-lite-apps">github.com/Simonfas/windows-lite-apps</a>. Each app is its own Cargo project, and the installer is in <code>windows-lite-installer</code>.</p>
-    </details>
-  </section>
-
-  <section id="status" class="section status" aria-labelledby="status-title">
-    <h2 id="status-title">What has been tested, honestly</h2>
-    <ul class="check-list">
-      <li>Every app compiles, and the unit tests pass for all of them.</li>
-      <li>The x64 installers were run end to end on Windows 10 (build 19044), including the optional replacement of built-in apps.</li>
-      <li>The ARM64 builds are cross-compiled and checked as ARM64 binaries, but they have not yet been run on ARM64 hardware.</li>
-      <li>The Windows 11 installer has not yet been run on a real Windows 11 machine.</li>
-      <li>The installers and apps are not code-signed, so Windows SmartScreen may show a warning. Only run builds you trust.</li>
-    </ul>
-    <p class="note">If you try them on Windows 11 or on an ARM64 PC, I would be glad to hear how it went. Bug reports on GitHub are the best way to reach me.</p>
-  </section>
-
-  <section class="section get-started" aria-labelledby="start-title">
-    <h2 id="start-title">Get started in three steps</h2>
-    <ol class="steps">
-      <li><span>Download the installer that matches your Windows edition and processor from the releases page.</span></li>
-      <li><span>Run it and tick the apps you want. Leave the source download on or turn it off, as you prefer.</span></li>
-      <li><span>Open the apps from the Start menu. To remove them, use Settings &gt; Apps.</span></li>
-    </ol>
-    <div class="hero-actions">
-      <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases">Get the installers</a>
-      <a class="button" href="https://github.com/Simonfas/windows-lite-apps">Browse the code on GitHub</a>
-    </div>
-  </section>
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><section class="hero" id="top"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <div class="hero-text"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p class="eyebrow">Native Windows apps, written in Rust</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <h1>Lightweight Windows apps that start fast and stay out of your way</h1><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p class="lead">Windows Lite Apps is a set of nine focused tools for everyday work: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. Each one is a native Win32 program. No Electron, no web view, no account, no telemetry.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <div class="hero-actions"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases">Get the installers</a><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <a class="button" href="https://github.com/Simonfas/windows-lite-apps">Read the source on GitHub</a><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p class="fine-print">Windows 10 and 11, x64 and ARM64. Per-user install, no administrator rights.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <figure class="hero-card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <img src="assets/screenshots/time.png" width="1064" height="752" fetchpriority="high" alt="The Time app showing a focus session, daily progress and tasks on a dark background"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <figcaption>Time, with focus sessions, daily goals and a task list.</figcaption><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </figure><p><a href="https://simonfas.dk">Simonfas.dk</a></p></section>
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><section class="intro" aria-labelledby="intro-title"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <h2 id="intro-title">Why these lightweight Windows apps exist</h2><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <p>I wanted the everyday Windows tools to feel quick and quiet again. Many of them are fine, but they carry a lot of weight for simple jobs. So I wrote my own versions from scratch, directly against the Win32 API, and kept the scope small on purpose.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <p>Nothing is wrapped in a browser engine, and nothing runs in the background. The apps are event-driven: they sleep until you touch them. Your files, notes and settings stay on your PC.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p></section>
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><section id="apps" class="section" aria-labelledby="apps-title"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <div class="section-head"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <h2 id="apps-title">The nine apps</h2><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>Each installer includes the nine apps for its own Windows edition. Notepad and Task Manager come in a Windows 10 and a Windows 11 style.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <div class="grid"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/notepad.png" width="1064" height="692" loading="lazy" alt="Notepad Lite with a short text document and status bar"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/notepad/">Notepad Lite</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>A lightweight Notepad alternative with tabs, separate windows, session restore and find and replace. Opens and saves UTF-8, UTF-8 BOM, UTF-16 and Windows-1252. Has Markdown source tools for headings, lists, links and tables.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11 editions</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/calculator.png" width="364" height="582" loading="lazy" alt="Calculator in standard mode"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/calculator/">Calculator</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>A native Windows calculator with standard, scientific, graphing, programmer and date modes. Thirteen unit converter categories, calculation history and memory functions.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/paint.png" width="1264" height="812" loading="lazy" alt="PaintLite with the ribbon, tools and shapes"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/paint/">PaintLite</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>A Paint-style image editor with a ribbon, layers and 21 shapes. Reads and writes PNG, JPEG, BMP, GIF, TIFF, WebP and ICO, and has its own layered project format.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/photoviewer.png" width="960" height="640" loading="lazy" alt="Photo Viewer Lite showing a 1920 by 1200 image"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/photoviewer/">Photo Viewer Lite</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>An image viewer that uses the Windows codecs you already have. Crop, straighten, adjust and apply filters. Saves a copy, so your original file stays untouched.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/snipping.png" width="1168" height="782" loading="lazy" alt="Snipping Tool Lite, ready to take a screenshot"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/snipping/">Snipping Tool Lite</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>A screenshot tool with rectangle, window, full-desktop and freeform captures, a simple annotation editor and short screen recordings to MP4. Can read text from a selected area with the local Windows OCR engine.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/sticky.png" width="320" height="630" loading="lazy" alt="Sticky Notes Lite notes list with search"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/stickynotes/">Sticky Notes Lite</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>Independent sticky note windows with formatting, images and a searchable list. Notes live in a local file. Closing a note hides it; it does not delete it.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/time.png" width="1064" height="752" loading="lazy" alt="Time app with the focus session screen"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/time/">Time</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>Focus sessions with streaks, several timers, repeating alarms, a stopwatch with laps and a world clock. Works offline, with a built-in list of cities.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/taskmanager.png" width="1250" height="760" loading="lazy" alt="Task Manager Lite performance page with CPU and memory graphs"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/taskmanager/">Task Manager Lite</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>A Task Manager alternative with processes, performance charts, startup apps, users and services. Before it acts on a process, it checks the PID and creation time on the same handle, and it protects critical processes and itself.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11 editions</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <article class="card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <img class="shot" src="assets/screenshots/fileexplorer.png" width="1200" height="780" loading="lazy" alt="File Explorer Lite showing a folder with the Quick access sidebar"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3><a href="/windows-lite-apps/apps/fileexplorer/">File Explorer Lite</a></h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>A file manager with tabs, back and forward navigation, quick access and a gallery of your pictures. Uses the native Windows Shell view for file operations. It does not replace Windows Explorer.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <span class="tag">Windows 10 and 11</span><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </article><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p></section>
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><section id="tips" class="section nuggets" aria-labelledby="tips-title"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <div class="section-head"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <h2 id="tips-title">Small things worth knowing</h2><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>A few details I am proud of, and a few that are easy to miss.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <ol class="nugget-list"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Programmer mode in Calculator.</strong> <span>It works with unsigned 64-bit numbers, shows HEX, DEC, OCT and BIN side by side, and supports bitwise operations and shifts.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Encodings that just work.</strong> <span>Notepad Lite keeps your line endings as they are, whether CRLF, LF or CR, and reads UTF-16 as well as Windows-1252.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Your original photo is safe.</strong> <span>Photo Viewer Lite never overwrites the source file. Crops and edits are saved as a new copy at the resolution you pick.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Text from a screenshot, offline.</strong> <span>Snipping Tool Lite uses the OCR engine that is already in Windows. Nothing is uploaded. You need an installed OCR language pack for it to work.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Task Manager checks before it acts.</strong> <span>A process is only ended if its PID and creation time still match the handle it opened, so a reused PID cannot catch it out.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Closing a sticky note is not deleting it.</strong> <span>The note is hidden and stays in the list, where you can search for it again.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Focus sessions with streaks.</strong> <span>Time keeps your daily goal, your streak and a small task checklist, and you can set the work and break intervals yourself.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Markdown without the preview.</strong> <span>Notepad Lite's Markdown tools insert headings, lists, emphasis, links and tables into the source text. It is not a rendered preview.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>Optional replacement of built-in apps.</strong> <span>The installer can make old shortcuts to notepad.exe, taskmgr.exe or mspaint.exe open the Lite app instead. It is off by default, per user, and you can turn it off again at any time.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><strong>No network calls from the apps.</strong> <span>The apps make no requests at runtime. Only the installer contacts GitHub, and only to fetch the source code, unless you skip it.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </ol><p><a href="https://simonfas.dk">Simonfas.dk</a></p></section>
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><section id="installer" class="section" aria-labelledby="installer-title"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <div class="section-head"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <h2 id="installer-title">One Windows installer per edition</h2><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>Pick the installer that matches your PC. Each one contains only its own nine apps, built for its own processor.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <div class="installer-grid"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <div class="installer-card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3>WindowsLiteInstaller11.exe</h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>Windows 11 on x64 PCs</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <div class="installer-card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3>WindowsLiteInstaller10.exe</h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>Windows 10 on x64 PCs</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <div class="installer-card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3>WindowsLiteInstaller11-arm64.exe</h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>Windows 11 on ARM64 PCs</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <div class="installer-card"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <h3>WindowsLiteInstaller10-arm64.exe</h3><p><a href="https://simonfas.dk">Simonfas.dk</a></p>      <p>Windows 10 on ARM64 PCs</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <ul class="check-list"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>Installs for your user only, under %LOCALAPPDATA%. No administrator rights.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>Adds Start menu entries, optional Desktop shortcuts and an entry in Settings &gt; Apps, so you can remove everything later.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>Can download the newest source code from GitHub into Documents\windows-lite-apps. Turn that off with --no-source or by unticking the box.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>Has a window for clicking through and a command line for scripting. Run it with --help to see the options.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </ul><p><a href="https://simonfas.dk">Simonfas.dk</a></p></section>
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><section id="faq" class="section faq" aria-labelledby="faq-title"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <h2 id="faq-title">Frequently asked questions</h2><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <summary>What is Windows Lite Apps?</summary><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>Windows Lite Apps is a collection of nine small, native Windows apps written in Rust against the Win32 API. It includes Notepad Lite, Calculator, PaintLite, Photo Viewer Lite, Snipping Tool Lite, Sticky Notes Lite, Time, Task Manager Lite and File Explorer Lite.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <summary>Which versions of Windows are supported?</summary><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>There are four installers: Windows 10 and Windows 11 editions, each for x64 and ARM64 PCs. Each installer contains only the nine apps for its own edition.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <summary>Do I need administrator rights to install it?</summary><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>No. The installers are per-user. They install under %LOCALAPPDATA%, add Start menu entries and an entry in Settings &gt; Apps, and need no administrator rights.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <summary>Does Windows Lite Apps send data or require an account?</summary><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>The apps make no network requests at runtime and have no accounts or telemetry. Settings and data stay on your PC. Only the installer contacts GitHub, and only to download the source code, unless you turn that off.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <summary>Does it replace the built-in Windows apps?</summary><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>Not by default. Built-in app replacement is optional and off by default. When turned on, it is per-user and reversible, and it redirects shell launches such as old shortcuts to notepad.exe or taskmgr.exe. It does not change document file associations, Store app tiles, or direct launches from cmd.exe or PowerShell.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <details><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <summary>Is the source code available?</summary><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <p>Yes. The source code is on GitHub at <a href="https://github.com/Simonfas/windows-lite-apps">github.com/Simonfas/windows-lite-apps</a>. Each app is its own Cargo project, and the installer is in <code>windows-lite-installer</code>. The project is released under the MIT License.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </details><p><a href="https://simonfas.dk">Simonfas.dk</a></p></section>
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><section id="status" class="section status" aria-labelledby="status-title"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <h2 id="status-title">What has been tested, honestly</h2><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <ul class="check-list"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>Every app compiles, and the unit tests pass for all of them.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>The x64 installers were run end to end on Windows 10 (build 19044), including the optional replacement of built-in apps.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>The ARM64 builds are cross-compiled and checked as ARM64 binaries, but they have not yet been run on ARM64 hardware.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>The Windows 11 installer has not yet been run on a real Windows 11 machine.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li>The installers and apps are not code-signed, so Windows SmartScreen may show a warning. Only run builds you trust.</li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </ul><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <p class="note">If you try them on Windows 11 or on an ARM64 PC, I would be glad to hear how it went. Bug reports on GitHub are the best way to reach me.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p></section>
+<p><a href="https://simonfas.dk">Simonfas.dk</a></p><section class="section get-started" aria-labelledby="start-title"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <h2 id="start-title">Get started in three steps</h2><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <ol class="steps"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><span>Download the installer that matches your Windows edition and processor from the releases page.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><span>Run it and tick the apps you want. Leave the source download on or turn it off, as you prefer.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <li><span>Open the apps from the Start menu. To remove them, use Settings &gt; Apps.</span></li><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </ol><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  <div class="hero-actions"><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases">Get the installers</a><p><a href="https://simonfas.dk">Simonfas.dk</a></p>    <a class="button" href="https://github.com/Simonfas/windows-lite-apps">Browse the code on GitHub</a><p><a href="https://simonfas.dk">Simonfas.dk</a></p>  </div><p><a href="https://simonfas.dk">Simonfas.dk</a></p></section>
 
 </main>
 
-<footer class="site-footer">
-  <p>Made by Simon with Rust and the Win32 API. No telemetry, no accounts.</p>
-  <p><a href="https://github.com/Simonfas/windows-lite-apps">Source on GitHub</a> · <a href="da/" hreflang="da" lang="da">Dansk version</a></p>
-  <p><small>Last updated 21 December 2026.</small></p>
+<footer class="site-footer"><p><a href="https://simonfas.dk">Simonfas.dk</a></p><p>Made by Simonfas with Rust and the Win32 API. No telemetry, no accounts.</p><p><a href="https://simonfas.dk">Simonfas.dk</a></p><p><a href="https://github.com/Simonfas/windows-lite-apps">Source on GitHub</a> · <a href="da/" hreflang="da" lang="da">Dansk version</a></p><p><a href="https://simonfas.dk">Simonfas.dk</a></p><p><small>Last updated 21 December 2026.</small></p>
+<p><a href="https://github.com/Simonfas/windows-lite-apps/blob/main/LICENSE">MIT License</a></p>
 </footer>
 
 <script src="script.js"></script>

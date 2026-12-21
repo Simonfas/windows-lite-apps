@@ -1,0 +1,117 @@
+# Windows Lite Apps - full text (English)
+Source: https://simonfas.github.io/windows-lite-apps/ | Code: https://github.com/Simonfas/windows-lite-apps | Updated 2026-12-21
+
+## Notepad Lite 1.2.6
+Page: https://simonfas.github.io/windows-lite-apps/apps/notepad/
+Edition: Windows 10 and 11 (Windows 11 layout)
+A lightweight Notepad alternative with tabs, separate windows and session restore, built on the native RichEdit control.
+- Tabs, separate windows, session restore, recent files, drag and drop and printing
+- Opens and saves UTF-8, UTF-8 BOM, UTF-16 and Windows-1252; CRLF, LF and CR line endings
+- Find and replace, go to line, zoom and word wrap
+- Markdown source tools for headings, lists, emphasis, links and tables (source editing, not a rendered preview)
+- Light and dark editor themes, English and Danish
+Variant: Notepad Lite 10 (Windows 10 layout). The Windows 10 edition uses the standard caption, classic menus and no tabs or ribbon.
+
+## Calculator 2.1.0
+Page: https://simonfas.github.io/windows-lite-apps/apps/calculator/
+Edition: Windows 10 and 11
+A native Windows calculator with standard, scientific, graphing, programmer and date modes.
+- Standard, scientific, graphing (f(x) plotting with pan and zoom), programmer and date calculation
+- Programmer mode with unsigned 64-bit numbers in HEX, DEC, OCT and BIN, bitwise operations and shifts
+- Thirteen unit converter categories, including a currency converter with a manually entered rate
+- Calculation history and memory functions
+- English and Danish, dark mode by default with a light option
+
+## PaintLite 1.0.1
+Page: https://simonfas.github.io/windows-lite-apps/apps/paint/
+Edition: Windows 10 and 11
+A Paint-style image editor with a ribbon, layers and 21 shape tools.
+- Pencil, brushes, eraser, fill, colour picker, text, selection, crop, rotate and flip
+- Layers with visibility, reordering, merging and the .plite project format
+- PNG, JPEG, BMP, GIF, TIFF, WebP and ICO import and export
+- Rulers, pixel grid, zoom, printing and wallpaper support
+- English and Danish, light and dark themes
+
+## Photo Viewer Lite 1.6.0
+Page: https://simonfas.github.io/windows-lite-apps/apps/photoviewer/
+Edition: Windows 10 and 11
+An image viewer and non-destructive editor that uses the Windows Imaging Component codecs already on your PC.
+- Views JPG, PNG, BMP, GIF, TIFF, ICO, WebP, HEIC and AVIF, depending on the installed Windows codecs
+- Editor with crop presets, straightening of ±45°, rotation and flip
+- Brightness, contrast, saturation, sharpening, smoothing and 12 filters
+- Saves a copy as PNG, JPEG or BMP; the original file is protected
+- Wallpaper actions for the desktop and the lock screen
+
+## Snipping Tool Lite 1.0.1
+Page: https://simonfas.github.io/windows-lite-apps/apps/snipping/
+Edition: Windows 10 and 11
+Screenshots, simple annotation and short screen recordings to MP4.
+- Rectangle, window, full-desktop and freeform captures with multi-monitor and per-monitor DPI handling
+- Editor with pen, highlighter, lines, arrows, shapes, crop, undo and redo
+- Video recording to H.264 MP4 with pause, resume and stop (video only, no audio)
+- OCR of a selected region with the local Windows OCR engine (needs an installed OCR language pack)
+- Shortcuts Ctrl+Alt+S for a screenshot and Ctrl+Alt+R for a recording
+
+## Sticky Notes Lite 1.0.9
+Page: https://simonfas.github.io/windows-lite-apps/apps/stickynotes/
+Edition: Windows 10 and 11
+Lightweight sticky notes in independent windows, with a searchable notes list.
+- Searchable notes list with recent-first ordering and colour accents
+- Formatting: bold, italic, underline, strikethrough, bullets, undo and redo
+- PNG and JPEG images, up to 8 MB per image
+- Seven note colours, light and dark themes, English and Danish
+- Stored locally; closing a note hides it without deleting it
+
+## Time 1.0.4
+Page: https://simonfas.github.io/windows-lite-apps/apps/time/
+Edition: Windows 10 and 11
+Focus sessions, timers, alarms, a stopwatch and an offline world clock.
+- Focus sessions with adjustable work and break intervals, a daily goal, streaks and a task checklist
+- Several timers with presets, and repeating alarms on selected weekdays with snooze
+- Stopwatch with hundredths of a second and lap times
+- World clock with an offline city list, time-zone and daylight-saving conversion, and an offline map
+- English and Danish, dark and light themes, optional system tray operation
+
+## Task Manager Lite 1.0.13
+Page: https://simonfas.github.io/windows-lite-apps/apps/taskmanager/
+Edition: Windows 11 layout (also runs on Windows 10)
+A Task Manager alternative for processes, performance, startup apps, users and services.
+- Processes grouped by executable, with 19 columns, heatmaps and a process inspector
+- Performance charts for CPU, memory, disks, network adapters and GPU engines
+- App history, startup apps, users, details and services pages
+- Process actions verify the PID and creation time on the same handle; critical processes are protected
+- Efficiency mode, priority changes and service start, stop and restart with confirmation
+Variant: Task Manager Lite 10 (Windows 10 layout). The Windows 10 edition uses the same native core with the classic Windows 10 frame and menus.
+
+## File Explorer Lite 1.0.12
+Page: https://simonfas.github.io/windows-lite-apps/apps/fileexplorer/
+Edition: Windows 10 and 11
+A tabbed file manager that hosts the native Windows Shell view. It does not replace Windows Explorer.
+- Tabs with separate history, back, forward, up, address and search
+- Native file icons and thumbnails, context menus and file operations as provided by the Shell
+- This PC capacity tiles, network discovery and a Gallery of pictures, downloads and screenshots
+- Classic native list view by default, with an optional modern view
+- Does not replace or modify Windows Explorer
+
+## Guides
+### How to install, update and remove the apps
+The installers are per-user and need no administrator rights. Choose the one that matches your Windows edition and processor.
+1. Download the installer for your edition: WindowsLiteInstaller11.exe, WindowsLiteInstaller10.exe, or the -arm64 version for ARM64 PCs.
+2. Run it. Tick the apps you want, or use --install-all in a command prompt to install every app in that installer.
+3. Decide about the source code download. It is on by default and copies the latest source from GitHub into Documents\windows-lite-apps. Use --no-source or untick the box to skip it.
+4. Open the apps from the Start menu. Desktop shortcuts are optional.
+5. To remove apps, use the installer's uninstall option or Settings > Apps. --uninstall-all removes every app that installer installed.
+Note: The installers are not code-signed, so Windows SmartScreen may show a warning. Only run installers you trust, and check the SHA-256 hash on the Downloads page.
+Note: Installs go to %LOCALAPPDATA%\Programs\WindowsLiteApps.
+
+### Optional: open the Lite apps instead of the built-in apps
+Built-in app replacement is off by default. When it is on, old shortcuts and shell launches of built-in apps open the installed Lite app instead.
+1. Tick 'Replace built-in Windows apps with the installed Lite apps' in the installer window, or run the installer with --replace.
+2. Launches of notepad.exe, taskmgr.exe, mspaint.exe and other supported built-in apps through the shell now open the installed Lite app.
+3. To undo it, untick the box or run the installer with --no-replace. The original apps are restored and no Windows system files are changed.
+Note: Direct launches from cmd.exe or PowerShell are not redirected.
+Note: Document file associations and Store app tiles in the Start menu are not changed.
+
+## Changelog
+2026-12-21 - Four per-user installers: Installers for Windows 10 and Windows 11, each for x64 and ARM64, with nine apps per edition. Optional source download from GitHub, and optional built-in app replacement that is off by default.
+2026-12-21 - Website: English default, Danish version, app pages: The website now has English as default with a Danish version, a page for each app, guides, this changelog, a downloads page with SHA-256 checksums, and an RSS-style Atom feed.

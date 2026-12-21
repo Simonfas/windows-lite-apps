@@ -1,36 +1,45 @@
 # Windows Lite Apps
 
-> Windows Lite Apps is a collection of nine small, native Windows apps written in Rust against the Win32 API for Windows 10 and Windows 11 on x64 and ARM64. The apps are lightweight alternatives to everyday Windows tools: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time (focus sessions, timers, alarms and a world clock), Task Manager and File Explorer. They use no Electron, no web view, no accounts, and send no telemetry. Installers are per-user and need no administrator rights. Source code is on GitHub.
+> Windows Lite Apps is a collection of nine small, native Windows apps written in Rust against the Win32 API for Windows 10 and Windows 11 on x64 and ARM64. They are lightweight alternatives to everyday tools: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. No Electron, no web view, no accounts and no telemetry. Installers are per-user and need no administrator rights. The source code is on GitHub.
 
-The website is available in English (default) and Danish. Facts below are taken from the project's README files. Each app has its own version number, listed in its README.
+The website is available in English (default) and Danish (/da/). Facts come from the project README files; each app has its own version number.
 
 ## Key facts
 
-- Author: Simon (https://github.com/Simonfas)
-- Source code: https://github.com/Simonfas/windows-lite-apps (Cargo projects per app; installer in `windows-lite-installer/`)
-- Platforms: Windows 10 and Windows 11, x64 and ARM64. Four installers, each with only its edition's nine apps.
+- Author: Simonfas (https://simonfas.dk, https://github.com/Simonfas)
+- Source code: https://github.com/Simonfas/windows-lite-apps
+- Platforms: Windows 10 and Windows 11, x64 and ARM64. Four installers, each with only the nine apps for its edition.
 - Language: Rust, Win32, GDI, RichEdit, WIC, Media Foundation. No Electron, WebView, .NET runtime or browser engine.
-- Runtime behaviour: the apps make no network requests and have no telemetry or accounts. Only the installer contacts GitHub, and only to download source code, unless `--no-source` is used.
-- Installation: per-user under `%LOCALAPPDATA%\Programs\WindowsLiteApps`, with Start menu entries, optional Desktop shortcuts and Settings > Apps entries. No administrator rights.
-- Built-in app replacement: optional, off by default, per user and reversible. It redirects shell launches of built-in executables (for example notepad.exe, taskmgr.exe, mspaint.exe) to the Lite apps. It does not change document file associations, Store app tiles or direct launches from cmd.exe or PowerShell.
-- Licence: no open-source licence has been chosen yet.
-- Testing status: x64 installers were run end to end on Windows 10 (build 19044). ARM64 builds are cross-compiled and checked as ARM64 binaries but not yet run on ARM64 hardware. The Windows 11 installer has not yet been run on a real Windows 11 machine. Binaries are not code-signed.
+- Runtime: the apps make no network requests and have no telemetry or accounts. Only the installer contacts GitHub, to download source code, unless --no-source is used.
+- Installation: per-user under %LOCALAPPDATA%\Programs\WindowsLiteApps, with Start menu entries and Settings > Apps entries. No administrator rights.
+- Built-in app replacement: optional, off by default, per user and reversible. It redirects shell launches such as old shortcuts to notepad.exe or taskmgr.exe. It does not change document file associations, Store app tiles, or direct launches from cmd.exe or PowerShell.
+- License: MIT License, see https://github.com/Simonfas/windows-lite-apps/blob/main/LICENSE
+- Testing: x64 installers were run end to end on Windows 10 (build 19044). ARM64 builds are cross-compiled and checked as ARM64 binaries, but not yet run on ARM64 hardware. The Windows 11 installer has not yet been run on a real Windows 11 machine. Binaries are not code-signed.
 
 ## Apps
 
-- [Notepad Lite](https://github.com/Simonfas/windows-lite-apps/tree/main/notepad): tabs, session restore, find and replace, UTF-8/UTF-16/Windows-1252, Markdown source tools. Windows 11 layout.
-- [Notepad Lite 10](https://github.com/Simonfas/windows-lite-apps/tree/main/NotepadLite10): classic Windows 10 layout.
-- [Calculator](https://github.com/Simonfas/windows-lite-apps/tree/main/calculator): standard, scientific, graphing, programmer (64-bit, HEX/DEC/OCT/BIN) and date modes; 13 unit converter categories.
-- [PaintLite](https://github.com/Simonfas/windows-lite-apps/tree/main/paint): Paint-style ribbon, layers, 21 shapes, PNG/JPEG/BMP/GIF/TIFF/WebP/ICO.
-- [Photo Viewer Lite](https://github.com/Simonfas/windows-lite-apps/tree/main/photoviewer): WIC-based viewer and non-destructive editor (crop, straighten, filters). Saves copies; originals are not overwritten.
-- [Snipping Tool Lite](https://github.com/Simonfas/windows-lite-apps/tree/main/SnippingTool): screenshots, annotation, MP4 screen recording, OCR with the local Windows OCR engine.
-- [Sticky Notes Lite](https://github.com/Simonfas/windows-lite-apps/tree/main/stickynotes): independent note windows, formatting, images, searchable list, local notes file.
-- [Time](https://github.com/Simonfas/windows-lite-apps/tree/main/time): focus sessions with streaks, timers, alarms, stopwatch, offline world clock.
-- [Task Manager Lite](https://github.com/Simonfas/windows-lite-apps/tree/main/taskmanager): processes, performance, startup apps, users, services. Windows 11 layout.
-- [Task Manager Lite 10](https://github.com/Simonfas/windows-lite-apps/tree/main/taskmanager-10): Windows 10 layout.
-- [File Explorer Lite](https://github.com/Simonfas/windows-lite-apps/tree/main/fileexplorer): tabbed file manager hosting the native Windows Shell view. Does not replace Windows Explorer.
+- [Notepad Lite](https://simonfas.github.io/windows-lite-apps/apps/notepad/): A lightweight Notepad alternative with tabs, separate windows and session restore, built on the native RichEdit control. Version 1.2.6. Windows 10 and 11 (Windows 11 layout).
+- [Calculator](https://simonfas.github.io/windows-lite-apps/apps/calculator/): A native Windows calculator with standard, scientific, graphing, programmer and date modes. Version 2.1.0. Windows 10 and 11.
+- [PaintLite](https://simonfas.github.io/windows-lite-apps/apps/paint/): A Paint-style image editor with a ribbon, layers and 21 shape tools. Version 1.0.1. Windows 10 and 11.
+- [Photo Viewer Lite](https://simonfas.github.io/windows-lite-apps/apps/photoviewer/): An image viewer and non-destructive editor that uses the Windows Imaging Component codecs already on your PC. Version 1.6.0. Windows 10 and 11.
+- [Snipping Tool Lite](https://simonfas.github.io/windows-lite-apps/apps/snipping/): Screenshots, simple annotation and short screen recordings to MP4. Version 1.0.1. Windows 10 and 11.
+- [Sticky Notes Lite](https://simonfas.github.io/windows-lite-apps/apps/stickynotes/): Lightweight sticky notes in independent windows, with a searchable notes list. Version 1.0.9. Windows 10 and 11.
+- [Time](https://simonfas.github.io/windows-lite-apps/apps/time/): Focus sessions, timers, alarms, a stopwatch and an offline world clock. Version 1.0.4. Windows 10 and 11.
+- [Task Manager Lite](https://simonfas.github.io/windows-lite-apps/apps/taskmanager/): A Task Manager alternative for processes, performance, startup apps, users and services. Version 1.0.13. Windows 11 layout (also runs on Windows 10).
+- [File Explorer Lite](https://simonfas.github.io/windows-lite-apps/apps/fileexplorer/): A tabbed file manager that hosts the native Windows Shell view. It does not replace Windows Explorer. Version 1.0.12. Windows 10 and 11.
 
-## Pages
+## Guides
 
-- [Home (English)](https://simonfas.github.io/windows-lite-apps/): overview, the nine apps, tips, installers, FAQ and status.
-- [Startside (dansk)](https://simonfas.github.io/windows-lite-apps/da/): the same content in Danish.
+- [How to install, update and remove the apps](https://simonfas.github.io/windows-lite-apps/guides/install-and-remove/)
+- [Optional: open the Lite apps instead of the built-in apps](https://simonfas.github.io/windows-lite-apps/guides/replace-built-in-apps/)
+
+## Other pages
+
+- [Downloads and SHA-256 checksums](https://simonfas.github.io/windows-lite-apps/downloads/)
+- [Changelog](https://simonfas.github.io/windows-lite-apps/changelog/)
+- [Atom feed](https://simonfas.github.io/windows-lite-apps/feed.xml)
+- [Full text for language models](https://simonfas.github.io/windows-lite-apps/llms-full.txt)
+
+## Danish version
+
+- [Forside (dansk)](https://simonfas.github.io/windows-lite-apps/da/)
