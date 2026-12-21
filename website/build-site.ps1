@@ -54,12 +54,16 @@ function NavLinks([string]$lang) {
   return $items | ForEach-Object { '<a href="' + $_.h + '">' + (Enc (Ui $lang $_.k)) + '</a>' }
 }
 
-function NavHtml([string]$lang) {
+function NavHtml([string]$lang, [string]$switch) {
   $links = (NavLinks $lang) -join "`n    "
   $label = Enc (Ui $lang 'menu')
+  $switchLang = 'da'
+  if ($lang -eq 'da') { $switchLang = 'en' }
+  $tools = '<button type="button" class="tool-button" data-theme-toggle>' + (Enc (Ui $lang 'theme')) + '</button>' +
+    '<a class="tool-button" href="' + $switch + '" hreflang="' + $switchLang + '" lang="' + $switchLang + '">' + (Enc (Ui $lang 'switchLang')) + '</a>'
   return '<nav class="site-nav" aria-label="' + $label + '">' + "`n    " + $links + "`n  </nav>`n  " +
     '<details class="menu-mobile"><summary>' + $label + '</summary><nav class="menu-links" aria-label="' + $label + '">' +
-    "`n    " + $links + "`n  </nav></details>"
+    "`n    " + $links + "`n    " + '<div class="menu-tools">' + $tools + '</div>' + "`n  </nav></details>"
 }
 
 function Crumbs([string]$lang, $items) {
@@ -151,9 +155,9 @@ function Page([string]$lang, [string]$rel, [string]$title, [string]$desc, [strin
     <span class="brand-mark" aria-hidden="true">W</span>
     <span>Windows Lite Apps</span>
   </a>
-  $(NavHtml $lang)
+  $(NavHtml $lang $switch)
   <div class="header-tools">
-    <button type="button" class="tool-button" id="theme-toggle">$(Enc (Ui $lang 'theme'))</button>
+    <button type="button" class="tool-button" data-theme-toggle>$(Enc (Ui $lang 'theme'))</button>
     <a class="tool-button" href="$switch" hreflang="$switchLang" lang="$switchLang">$(Enc (Ui $lang 'switchLang'))</a>
   </div>
 </header>
@@ -275,7 +279,9 @@ function AppsIndex([string]$lang) {
   $b = Base $lang
   $cards = foreach ($app in $data.apps) {
     $sz = ImgSize (Join-Path $root ('assets\screenshots\' + $app.shot))
-    '<article class="card"><img class="shot" src="' + $SitePath + 'assets/screenshots/' + $app.shot + '" width="' + $sz[0] + '" height="' + $sz[1] + '" loading="lazy" alt="' + (Enc $app.name.$lang) + '">' +
+    $shotClass = 'shot'
+    if ($sz[0] -lt $sz[1]) { $shotClass += ' shot-portrait' }
+    '<article class="card"><img class="' + $shotClass + '" src="' + $SitePath + 'assets/screenshots/' + $app.shot + '" width="' + $sz[0] + '" height="' + $sz[1] + '" loading="lazy" alt="' + (Enc $app.name.$lang) + '">' +
       '<h3><a href="' + $SitePath + $b + 'apps/' + $app.id + '/">' + (Enc $app.name.$lang) + '</a></h3>' +
       '<p>' + (Enc $app.summary.$lang) + '</p><span class="tag">' + (Enc $app.edition.$lang) + '</span></article>'
   }
@@ -384,22 +390,27 @@ function DownloadsPage([string]$lang) {
   )
   $rows = foreach ($x in $files) {
     $p = Join-Path $dist $x.f
+    $row = '<tr role="row"><td role="cell" data-label="' + (Enc (Ui $lang 'file')) + '"><code>' + $x.f + '</code></td>' +
+      '<td role="cell" data-label="' + (Enc (Ui $lang 'edition')) + '">' + (Enc $x.ed) + '</td>'
     if (Test-Path $p) {
       $fi = Get-Item $p
       $hash = (Get-FileHash -Path $p -Algorithm SHA256).Hash
-      '<tr><td><code>' + $x.f + '</code></td><td>' + (Enc $x.ed) + '</td><td>' + ('{0:N0} bytes' -f $fi.Length) + '</td><td><code>' + $hash + '</code></td></tr>'
+      $row + '<td role="cell" data-label="' + (Enc (Ui $lang 'size')) + '">' + ('{0:N0} bytes' -f $fi.Length) + '</td>' +
+        '<td role="cell" data-label="' + (Enc (Ui $lang 'sha')) + '"><code>' + $hash + '</code></td></tr>'
     } else {
-      '<tr><td><code>' + $x.f + '</code></td><td>' + (Enc $x.ed) + '</td><td colspan="2">' + (Enc (Ui $lang 'notBuilt')) + '</td></tr>'
+      $row + '<td role="cell" colspan="2">' + (Enc (Ui $lang 'notBuilt')) + '</td></tr>'
     }
   }
   $crumbs = @(
     @{ l = (Ui $lang 'home'); h = $SitePath + $b; u = $SiteUrl + $b },
     @{ l = (Ui $lang 'downloads'); h = $null; u = $SiteUrl + $b + 'downloads/' }
   )
-  $head = '<tr><th>' + (Enc (Ui $lang 'file')) + '</th><th>' + (Enc (Ui $lang 'edition')) + '</th><th>' + (Enc (Ui $lang 'size')) + '</th><th>' + (Enc (Ui $lang 'sha')) + '</th></tr>'
+  $head = foreach ($key in 'file', 'edition', 'size', 'sha') {
+    '<th role="columnheader" scope="col">' + (Enc (Ui $lang $key)) + '</th>'
+  }
   $body = (Crumbs $lang $crumbs) + "`n" +
     '<section class="section"><div class="section-head"><h1>' + (Enc (Ui $lang 'downloadsTitle')) + '</h1><p>' + (Enc (Ui $lang 'downloadsLead')) + '</p></div>' +
-    '<div class="table-wrap"><table class="downloads"><thead>' + $head + '</thead><tbody>' + ($rows -join '') + '</tbody></table></div>' +
+    '<div class="table-wrap"><table class="downloads" role="table"><thead role="rowgroup"><tr role="row">' + ($head -join '') + '</tr></thead><tbody role="rowgroup">' + ($rows -join '') + '</tbody></table></div>' +
     '<p class="hero-actions"><a class="button primary" href="' + $repo + '/releases">' + (Enc (Ui $lang 'getInstallers')) + '</a></p></section>'
   $ld = @{ '@context' = 'https://schema.org'; '@graph' = @(BreadLd $crumbs) }
   Page $lang ($b + 'downloads/index.html') (Ui $lang 'downloadsTitle') (Ui $lang 'downloadsLead') $body $ld 'assets/og-image.png' (Ui $lang 'downloadsTitle') $true $true
@@ -419,7 +430,9 @@ function PatchHome([string]$lang, [string]$file) {
   $html = [regex]::Replace($html, '<details class="menu-mobile">.*?</details>\s*', '', 'Singleline')
   $m = [regex]::Match($html, '<nav class="site-nav".*?</nav>', 'Singleline')
   if ($m.Success) {
-    $html = $html.Substring(0, $m.Index) + (NavHtml $lang) + $html.Substring($m.Index + $m.Length)
+    $sw = $SitePath + 'da/'
+    if ($lang -eq 'da') { $sw = $SitePath }
+    $html = $html.Substring(0, $m.Index) + (NavHtml $lang $sw) + $html.Substring($m.Index + $m.Length)
   }
   foreach ($app in $data.apps) {
     $nm = $app.name.$lang
