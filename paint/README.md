@@ -1,5 +1,7 @@
 # PaintLite 1.0.1
 
+![PaintLite with its ribbon](screenshot.png)
+
 An independent, native Rust image editor for Windows 10/11 x64, inspired by the current Microsoft Paint ribbon layout. No Electron, WebView, .NET runtime, account, network access or AI services are required at runtime.
 
 ## What's new in 1.0.1
