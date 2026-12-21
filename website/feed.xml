@@ -20,16 +20,24 @@ https://simonfas.github.io/windows-lite-apps/
   <updated>
 2026-12-21T00:00:00Z
 </updated>
+  <author><name>Simonfas</name><uri>https://simonfas.dk</uri></author>
+  <entry>
+    <title>Direct installer downloads and clearer setup</title>
+    <link href="https://simonfas.github.io/windows-lite-apps/changelog/#download-and-installation-pages"/>
+    <id>https://simonfas.github.io/windows-lite-apps/changelog/#download-and-installation-pages</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>The download page links directly to the four published installers and shows how to choose and verify one. App pages link to full-size screenshots, and the installation guide covers updates.</summary>
+  </entry>
   <entry>
     <title>Four per-user installers</title>
-    <link href="https://simonfas.github.io/windows-lite-apps/changelog/"/>
+    <link href="https://simonfas.github.io/windows-lite-apps/changelog/#2026-12-21-1"/>
     <id>https://simonfas.github.io/windows-lite-apps/changelog/#2026-12-21-1</id>
     <updated>2026-12-21T00:00:00Z</updated>
     <summary>Installers for Windows 10 and Windows 11, each for x64 and ARM64, with nine apps per edition. Optional source download from GitHub, and optional built-in app replacement that is off by default.</summary>
   </entry>
   <entry>
     <title>Website: English default, Danish version, app pages</title>
-    <link href="https://simonfas.github.io/windows-lite-apps/changelog/"/>
+    <link href="https://simonfas.github.io/windows-lite-apps/changelog/#2026-12-21-2"/>
     <id>https://simonfas.github.io/windows-lite-apps/changelog/#2026-12-21-2</id>
     <updated>2026-12-21T00:00:00Z</updated>
     <summary>The website now has English as default with a Danish version, a page for each app, guides, this changelog, a downloads page with SHA-256 checksums, and an RSS-style Atom feed.</summary>

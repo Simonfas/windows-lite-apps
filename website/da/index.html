@@ -99,7 +99,7 @@
           {
             "@type": "Question",
             "name": "Er kildekoden tilgængelig?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Ja. Kildekoden ligger på GitHub på github.com/Simonfas/windows-lite-apps. Hver app er sit eget Cargo-projekt, og installationsprogrammet ligger i windows-lite-installer." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Ja. Kildekoden ligger på GitHub på github.com/Simonfas/windows-lite-apps. Hver app er sit eget Cargo-projekt, og installationsprogrammet ligger i windows-lite-installer. Projektet udgives under MIT-licensen." }
           }
         ]
       }
@@ -145,10 +145,10 @@
   <section class="hero" id="top">
     <div class="hero-text">
       <p class="eyebrow">Native Windows-apps, skrevet i Rust</p>
-      <h1>Lette Windows-apps, der starter hurtigt og holder sig ude af vejen</h1>
+      <h1>Ni native apps til Windows 10 og 11</h1>
       <p class="lead">Windows Lite Apps er ni fokuserede værktøjer til hverdagen: Notesblok, Lommeregner, Paint, Billedfremviser, Udklipsværktøj, Sticky Notes, Time, Proceshåndtering og Stifinder. Hvert program er et native Win32-program. Ingen Electron, ingen webvisning, ingen konto og ingen telemetri.</p>
       <div class="hero-actions">
-        <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases">Hent installationsprogrammerne</a>
+        <a class="button primary" href="downloads/">Hent installationsprogrammerne</a>
         <a class="button" href="https://github.com/Simonfas/windows-lite-apps">Læs koden på GitHub</a>
       </div>
       <p class="fine-print">Windows 10 og 11, x64 og ARM64. Installation pr. bruger, uden administratorrettigheder.</p>
@@ -161,7 +161,7 @@
 
   <section class="intro" aria-labelledby="intro-title">
     <h2 id="intro-title">Hvorfor disse lette Windows-apps findes</h2>
-    <p>Jeg ville have, at de almindelige Windows-værktøjer igen føltes hurtige og stille. Mange af dem er fine, men de bærer en masse vægt til simple opgaver. Derfor skrev jeg mine egne versioner fra bunden, direkte mod Win32-API'et, og holdt omfanget småt med vilje.</p>
+    <p>Jeg byggede disse apps til hverdagsopgaver som at skrive noter, tage skærmbilleder, håndtere filer og holde styr på tiden. De bruger Win32-API'et direkte og fokuserer hver især på deres opgave.</p>
     <p>Intet er pakket ind i en browsermotor, og intet kører i baggrunden. Appene er hændelsesstyrede: de sover, indtil du rører ved dem. Dine filer, noter og indstillinger bliver på din pc.</p>
   </section>
 
@@ -172,57 +172,57 @@
     </div>
     <div class="grid">
       <article class="card">
-        <img class="shot" src="../assets/screenshots/notepad.png" width="1064" height="692" loading="lazy" alt="Notesblok Lite med et kort tekstdokument og statuslinje">
+        <img class="shot" src="../assets/screenshots/notepad.png" width="1080" height="700" loading="lazy" alt="Notesblok Lite med et kort tekstdokument og statuslinje">
         <h3><a href="/windows-lite-apps/da/apps/notepad/">Notesblok Lite</a></h3>
-        <p>Et let alternativ til Notesblok med faner, separate vinduer, genindlæsning af sidste session samt find og erstat. Åbner og gemmer UTF-8, UTF-8 med BOM, UTF-16 og Windows-1252. Har Markdown-værktøjer til overskrifter, lister, links og tabeller.</p>
+        <p>Et let alternativ til Notesblok med faner, separate vinduer og genindl&#230;sning af sidste session, bygget p&#229; den native RichEdit-kontrol.</p>
         <span class="tag">Windows 10- og 11-udgaver</span>
       </article>
       <article class="card">
         <img class="shot shot-portrait" src="../assets/screenshots/calculator.png" width="364" height="582" loading="lazy" alt="Lommeregner i standardtilstand">
         <h3><a href="/windows-lite-apps/da/apps/calculator/">Lommeregner</a></h3>
-        <p>En native Windows-lommeregner med standard-, videnskabelig, graf-, programmør- og datotilstand. Tretten kategorier til enhedskonvertering, beregningshistorik og hukommelsesfunktioner.</p>
+        <p>En native Windows-lommeregner med standard-, videnskabelig, graf-, programm&#248;r- og datotilstand.</p>
         <span class="tag">Windows 10 og 11</span>
       </article>
       <article class="card">
         <img class="shot" src="../assets/screenshots/paint.png" width="1264" height="812" loading="lazy" alt="PaintLite med bånd, værktøjer og figurer">
         <h3><a href="/windows-lite-apps/da/apps/paint/">PaintLite</a></h3>
-        <p>Et billedredigeringsprogram i Paint-stil med bånd, lag og 21 figurer. Læser og skriver PNG, JPEG, BMP, GIF, TIFF, WebP og ICO og har sit eget lagdelte projektformat.</p>
+        <p>Et billedredigeringsprogram i Paint-stil med b&#229;nd, lag og 21 figurv&#230;rkt&#248;jer.</p>
         <span class="tag">Windows 10 og 11</span>
       </article>
       <article class="card">
         <img class="shot" src="../assets/screenshots/photoviewer.png" width="960" height="640" loading="lazy" alt="Billedfremviser Lite med et billede på 1920 gange 1200 pixels">
         <h3><a href="/windows-lite-apps/da/apps/photoviewer/">Billedfremviser Lite</a></h3>
-        <p>En billedfremviser, der bruger de Windows-codecs, du allerede har. Beskær, ret op, justér og anvend filtre. Gemmer en kopi, så din originalfil forbliver urørt.</p>
+        <p>En billedfremviser og ikke-destruktiv editor, der bruger de Windows Imaging Component-codecs, der allerede findes p&#229; din pc.</p>
         <span class="tag">Windows 10 og 11</span>
       </article>
       <article class="card">
         <img class="shot" src="../assets/screenshots/snipping.png" width="1168" height="782" loading="lazy" alt="Udklipsværktøj Lite, klar til at tage et skærmbillede">
         <h3><a href="/windows-lite-apps/da/apps/snipping/">Udklipsværktøj Lite</a></h3>
-        <p>Et skærmbilledeværktøj med udklip af rektangel, vindue, hele skrivebordet og frihånd, en enkel annoteringseditor og korte skærmoptagelser til MP4. Kan læse tekst fra et valgt område med Windows' lokale OCR-motor.</p>
+        <p>Sk&#230;rmbilleder, enkel annotering og korte sk&#230;rmoptagelser til MP4.</p>
         <span class="tag">Windows 10 og 11</span>
       </article>
       <article class="card">
         <img class="shot shot-portrait" src="../assets/screenshots/sticky.png" width="320" height="630" loading="lazy" alt="Sticky Notes Lite med listen over noter og søgning">
         <h3><a href="/windows-lite-apps/da/apps/stickynotes/">Sticky Notes Lite</a></h3>
-        <p>Uafhængige notevinduer med formatering, billeder og en søgbar liste. Noterne ligger i en lokal fil. Når du lukker en note, skjules den; den slettes ikke.</p>
+        <p>Lette sticky notes i uafh&#230;ngige vinduer, med en s&#248;gbar liste over noter.</p>
         <span class="tag">Windows 10 og 11</span>
       </article>
       <article class="card">
         <img class="shot" src="../assets/screenshots/time.png" width="1064" height="752" loading="lazy" alt="Appen Time med skærmen for fokussessioner">
         <h3><a href="/windows-lite-apps/da/apps/time/">Time</a></h3>
-        <p>Fokussessioner med serier, flere timere, gentagne alarmer, stopur med mellemtider og et verdensur. Virker offline med en indbygget liste over byer.</p>
+        <p>Fokussessioner, timere, alarmer, stopur og et verdensur, der virker offline.</p>
         <span class="tag">Windows 10 og 11</span>
       </article>
       <article class="card">
         <img class="shot" src="../assets/screenshots/taskmanager.png" width="1250" height="760" loading="lazy" alt="Proceshåndtering Lite med ydelsesgrafer for processor og hukommelse">
         <h3><a href="/windows-lite-apps/da/apps/taskmanager/">Proceshåndtering Lite</a></h3>
-        <p>Et alternativ til Jobliste med processer, ydelsesgrafer, opstartsapps, brugere og tjenester. Før den handler på en proces, kontrollerer den PID og oprettelsestidspunkt på det samme håndtag, og den beskytter kritiske processer og sig selv.</p>
+        <p>Et alternativ til Jobliste med processer, ydelse, opstartsapps, brugere og tjenester.</p>
         <span class="tag">Windows 10 og 11</span>
       </article>
       <article class="card">
         <img class="shot" src="../assets/screenshots/fileexplorer.png" width="1200" height="780" loading="lazy" alt="Stifinder Lite med en mappe og sidepanelet med hurtig adgang">
         <h3><a href="/windows-lite-apps/da/apps/fileexplorer/">Stifinder Lite</a></h3>
-        <p>En filhåndtering med faner, navigation tilbage og frem, hurtig adgang og et galleri med dine billeder. Bruger Windows' egen Shell-visning til filhandlinger. Den erstatter ikke Stifinder.</p>
+        <p>En filh&#229;ndtering med faner, der bruger Windows&#39; egen Shell-visning. Den erstatter ikke Stifinder.</p>
         <span class="tag">Windows 10 og 11</span>
       </article>
     </div>
@@ -249,26 +249,12 @@
 
   <section id="installer" class="section" aria-labelledby="installer-title">
     <div class="section-head">
-      <h2 id="installer-title">Et installationsprogram pr. Windows-udgave</h2>
-      <p>Vælg det installationsprogram, der passer til din pc. Hvert indeholder kun sine egne ni apps, bygget til sin egen processor.</p>
+      <h2 id="installer-title">Installér Windows Lite Apps</h2>
+      <p>Vælg Windows 10 eller 11 og derefter x64 eller ARM64. I installationsprogrammet vælger du, hvilke af de ni apps til din Windows-udgave du vil installere.</p>
     </div>
-    <div class="installer-grid">
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller11.exe</h3>
-        <p>Windows 11 på x64-pc'er</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller10.exe</h3>
-        <p>Windows 10 på x64-pc'er</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller11-arm64.exe</h3>
-        <p>Windows 11 på ARM64-pc'er</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller10-arm64.exe</h3>
-        <p>Windows 10 på ARM64-pc'er</p>
-      </div>
+    <div class="hero-actions">
+      <a class="button primary" href="downloads/">Vælg installationsprogram</a>
+      <a class="button" href="guides/install-and-remove/">Installationsguide</a>
     </div>
     <ul class="check-list">
       <li>Installerer kun for din bruger, under %LOCALAPPDATA%. Ingen administratorrettigheder.</li>
@@ -315,18 +301,18 @@
       <li>Windows 11-installationsprogrammet er endnu ikke kørt på en rigtig Windows 11-maskine.</li>
       <li>Installationsprogrammerne og appene er ikke kodesignerede, så Windows SmartScreen kan vise en advarsel. Kør kun builds, du stoler på.</li>
     </ul>
-    <p class="note">Hvis du prøver dem på Windows 11 eller på en ARM64-pc, vil jeg gerne høre, hvordan det gik. Fejlrapporter på GitHub er den bedste måde at nå mig på.</p>
+    <p class="note">Har du prøvet appene på Windows 11 eller ARM64? <a href="https://github.com/Simonfas/windows-lite-apps/issues">Del din erfaring, eller meld en fejl på GitHub</a>.</p>
   </section>
 
   <section class="section get-started" aria-labelledby="start-title">
     <h2 id="start-title">Kom i gang på tre trin</h2>
     <ol class="steps">
-      <li><span>Hent det installationsprogram, der passer til din Windows-udgave og processor, fra udgivelsessiden.</span></li>
+      <li><span>Vælg det program, der passer til din Windows-udgave og processor, på <a href="downloads/">downloadsiden</a>.</span></li>
       <li><span>Kør det, og sæt kryds ved de apps, du vil have. Lad kildedownloaden være tændt eller slå den fra, som du foretrækker.</span></li>
       <li><span>Åbn appene fra Start-menuen. Vil du fjerne dem, bruger du Indstillinger &gt; Apps.</span></li>
     </ol>
     <div class="hero-actions">
-      <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases">Hent installationsprogrammerne</a>
+      <a class="button primary" href="downloads/">Hent installationsprogrammerne</a>
       <a class="button" href="https://github.com/Simonfas/windows-lite-apps">Se koden på GitHub</a>
     </div>
   </section>

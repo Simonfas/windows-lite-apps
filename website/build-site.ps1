@@ -12,7 +12,6 @@ $today = Get-Date -Format 'yyyy-MM-dd'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $data = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'data\site.json') | ConvertFrom-Json
 $repo = 'https://github.com/Simonfas/windows-lite-apps'
-$dist = Join-Path $root '..\windows-lite-installer\dist'
 $pages = New-Object System.Collections.ArrayList
 $sizeCache = @{}
 $written = New-Object System.Collections.ArrayList
@@ -90,7 +89,8 @@ function Page([string]$lang, [string]$rel, [string]$title, [string]$desc, [strin
   $canon = Canon $rel
   $altRel = $null
   if ($hasAlt) { $altRel = Alt $lang $rel }
-  $switch = $SitePath + $base
+  $switch = $SitePath + 'da/'
+  if ($lang -eq 'da') { $switch = $SitePath }
   if ($altRel) { $switch = $SitePath + ($altRel -replace 'index\.html$', '') }
   $switchLang = 'da'
   if ($lang -eq 'da') { $switchLang = 'en' }
@@ -112,6 +112,8 @@ function Page([string]$lang, [string]$rel, [string]$title, [string]$desc, [strin
   $locale = 'en_US'
   $altLocale = 'da_DK'
   if ($lang -eq 'da') { $locale = 'da_DK'; $altLocale = 'en_US' }
+  $robots = 'noindex, follow'
+  if ($sitemap) { $robots = 'index, follow, max-image-preview:large' }
   $head = @"
 <!DOCTYPE html>
 <html lang="$lang" data-theme="light">
@@ -120,7 +122,7 @@ function Page([string]$lang, [string]$rel, [string]$title, [string]$desc, [strin
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$t</title>
   <meta name="description" content="$d">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="$robots">
   <meta name="author" content="Simonfas">
   <meta name="theme-color" content="#0f6cbd">
   <link rel="canonical" href="$canon">
@@ -165,7 +167,7 @@ function Page([string]$lang, [string]$rel, [string]$title, [string]$desc, [strin
   $footer = @"
 <footer class="site-footer">
   <p>$(Enc (Ui $lang 'footerText'))</p>
-  <p><a href="$repo">$(Enc (Ui $lang 'sourceCode'))</a> | <a href="$repo/blob/main/LICENSE">MIT License</a> | <a href="$switch" hreflang="$switchLang" lang="$switchLang">$(Enc (Ui $lang 'switchLang'))</a></p>
+  <p><a href="$repo">$(Enc (Ui $lang 'sourceCode'))</a> | <a href="$repo/blob/main/LICENSE">MIT License</a> | <a href="$repo/issues">$(Enc (Ui $lang 'reportIssue'))</a> | <a href="$switch" hreflang="$switchLang" lang="$switchLang">$(Enc (Ui $lang 'switchLang'))</a></p>
   <p><a href="https://simonfas.dk">Simonfas.dk</a></p>
   <p><small>$(Enc (Ui $lang 'lastUpdated')) $today</small></p>
 </footer>
@@ -212,14 +214,19 @@ function MakeOg($app, [string]$lang) {
   $shot.Dispose(); $g.Dispose(); $bmp.Dispose()
 }
 
+function AppScreenshot([string]$file, [string]$altText, [string]$lang, [string]$loading) {
+  $url = $SitePath + 'assets/screenshots/' + $file
+  $size = ImgSize (Join-Path $root ('assets\screenshots\' + $file))
+  '<figure class="app-shot"><img src="' + $url + '" width="' + $size[0] + '" height="' + $size[1] + '" ' + $loading + ' alt="' + (Enc $altText) + '">' +
+    '<figcaption><a href="' + $url + '">' + (Enc (Ui $lang 'openScreenshot')) + '</a></figcaption></figure>'
+}
+
 function AppPage($app, [string]$lang) {
   $b = Base $lang
   $name = $app.name.$lang
   $sum = $app.summary.$lang
   $rel = $b + 'apps/' + $app.id + '/index.html'
   $canon = Canon $rel
-  $shot = $SitePath + 'assets/screenshots/' + $app.shot
-  $sz = ImgSize (Join-Path $root ('assets\screenshots\' + $app.shot))
   $crumbs = @(
     @{ l = (Ui $lang 'home'); h = $SitePath + $b; u = $SiteUrl + $b },
     @{ l = (Ui $lang 'apps'); h = $SitePath + $b + 'apps/'; u = $SiteUrl + $b + 'apps/' },
@@ -227,13 +234,10 @@ function AppPage($app, [string]$lang) {
   )
   $feats = ($app.features.$lang | ForEach-Object { '<li>' + (Enc $_) + '</li>' }) -join "`n      "
   $variantHtml = ''
-  $variantLd = $null
   if ($app.variant) {
     $vl = $app.variant.label.$lang
-    $vs = $SitePath + 'assets/screenshots/' + $app.variant.shot
-    $vsz = ImgSize (Join-Path $root ('assets\screenshots\' + $app.variant.shot))
     $variantHtml = '<h2>' + (Enc $vl) + '</h2>' + "`n    " +
-      '<figure class="app-shot"><img src="' + $vs + '" width="' + $vsz[0] + '" height="' + $vsz[1] + '" loading="lazy" alt="' + (Enc $vl) + '"></figure>' + "`n    " +
+      (AppScreenshot $app.variant.shot $vl $lang 'loading="lazy"') + "`n    " +
       '<p>' + (Enc $app.variant.note.$lang) + '</p>'
   }
   $body = (Crumbs $lang $crumbs) + "`n" +
@@ -241,8 +245,8 @@ function AppPage($app, [string]$lang) {
     '<h1>' + (Enc $name) + '</h1>' + "`n    " +
     '<p class="lead">' + (Enc $sum) + '</p>' + "`n    " +
     '<p class="fine-print">' + (Enc (Ui $lang 'version')) + ' ' + (Enc $app.version) + ' | ' + (Enc (Ui $lang 'platforms')) + ' | ' + (Enc $app.edition.$lang) + '</p>' + "`n    " +
-    '<p class="hero-actions"><a class="button primary" href="' + $repo + '/releases">' + (Enc (Ui $lang 'getInstallers')) + '</a> <a class="button" href="' + $SitePath + $b + 'apps/">' + (Enc (Ui $lang 'allApps')) + '</a></p>' + "`n    " +
-    '<figure class="app-shot"><img src="' + $shot + '" width="' + $sz[0] + '" height="' + $sz[1] + '" fetchpriority="high" alt="' + (Enc $name) + '"></figure>' + "`n    " +
+    '<p class="hero-actions"><a class="button primary" href="' + $SitePath + $b + 'downloads/">' + (Enc (Ui $lang 'getInstallers')) + '</a> <a class="button" href="' + $SitePath + $b + 'apps/">' + (Enc (Ui $lang 'allApps')) + '</a></p>' + "`n    " +
+    (AppScreenshot $app.shot $name $lang 'fetchpriority="high"') + "`n    " +
     '<h2>' + (Enc (Ui $lang 'features')) + '</h2>' + "`n    " +
     '<ul class="check-list">' + "`n      " + $feats + "`n    </ul>" + "`n    " +
     $variantHtml + "`n" +
@@ -293,7 +297,7 @@ function AppsIndex([string]$lang) {
     '<section class="section"><div class="section-head"><h1>' + (Enc (Ui $lang 'appsTitle')) + '</h1><p>' + (Enc (Ui $lang 'appsLead')) + '</p></div>' +
     '<div class="grid">' + ($cards -join "`n") + '</div></section>'
   $ld = @{ '@context' = 'https://schema.org'; '@graph' = @(BreadLd $crumbs) }
-  Page $lang ($b + 'apps/index.html') (Ui $lang 'appsTitle') (Ui $lang 'appsLead') $body $ld 'assets/og-image.png' (Ui $lang 'appsTitle') $true $true
+  Page $lang ($b + 'apps/index.html') ((Ui $lang 'appsTitle') + ' - Windows Lite Apps') (Ui $lang 'appsLead') $body $ld 'assets/og-image.png' (Ui $lang 'appsTitle') $true $true
 }
 
 function GuidePage($guide, [string]$lang) {
@@ -307,9 +311,10 @@ function GuidePage($guide, [string]$lang) {
   )
   $steps = ($guide.steps.$lang | ForEach-Object { '<li><span>' + (Enc $_) + '</span></li>' }) -join "`n    "
   $notes = ($guide.notes.$lang | ForEach-Object { '<li>' + (Enc $_) + '</li>' }) -join "`n    "
+  $downloadsLink = '<p class="hero-actions"><a class="button primary" href="' + $SitePath + $b + 'downloads/">' + (Enc (Ui $lang 'getInstallers')) + '</a></p>'
   $body = (Crumbs $lang $crumbs) + "`n" +
     '<article class="guide"><h1>' + (Enc $title) + '</h1><p class="lead">' + (Enc $guide.lead.$lang) + '</p>' +
-    '<h2>' + (Enc (Ui $lang 'steps')) + '</h2><ol class="steps">' + "`n    " + $steps + "`n  </ol>" +
+    $downloadsLink + '<h2>' + (Enc (Ui $lang 'steps')) + '</h2><ol class="steps">' + "`n    " + $steps + "`n  </ol>" +
     '<h2>' + (Enc (Ui $lang 'notes')) + '</h2><ul class="check-list">' + "`n    " + $notes + "`n  </ul></article>"
   $howSteps = @()
   foreach ($s in $guide.steps.$lang) { $howSteps += @{ '@type' = 'HowToStep'; text = $s } }
@@ -336,13 +341,13 @@ function GuidesIndex([string]$lang) {
     '<section class="section"><div class="section-head"><h1>' + (Enc (Ui $lang 'guidesTitle')) + '</h1><p>' + (Enc (Ui $lang 'guidesLead')) + '</p></div>' +
     '<ul class="check-list guide-list">' + ($items -join "`n") + '</ul></section>'
   $ld = @{ '@context' = 'https://schema.org'; '@graph' = @(BreadLd $crumbs) }
-  Page $lang ($b + 'guides/index.html') (Ui $lang 'guidesTitle') (Ui $lang 'guidesLead') $body $ld 'assets/og-image.png' (Ui $lang 'guidesTitle') $true $true
+  Page $lang ($b + 'guides/index.html') ((Ui $lang 'guidesTitle') + ' - Windows Lite Apps') (Ui $lang 'guidesLead') $body $ld 'assets/og-image.png' (Ui $lang 'guidesTitle') $true $true
 }
 
 function ChangelogPage([string]$lang) {
   $b = Base $lang
   $entries = foreach ($e in $data.changelog) {
-    '<article class="entry"><p class="fine-print"><time datetime="' + $e.date + '">' + $e.date + '</time></p><h2>' + (Enc $e.title.$lang) + '</h2><p>' + (Enc $e.text.$lang) + '</p></article>'
+    '<article class="entry" id="' + (Enc $e.id) + '"><p class="fine-print"><time datetime="' + $e.date + '">' + $e.date + '</time></p><h2>' + (Enc $e.title.$lang) + '</h2><p>' + (Enc $e.text.$lang) + '</p></article>'
   }
   $crumbs = @(
     @{ l = (Ui $lang 'home'); h = $SitePath + $b; u = $SiteUrl + $b },
@@ -352,7 +357,7 @@ function ChangelogPage([string]$lang) {
     '<section class="section"><div class="section-head"><h1>' + (Enc (Ui $lang 'changelogTitle')) + '</h1><p>' + (Enc (Ui $lang 'changelogLead')) + '</p></div>' +
     ($entries -join "`n") + '</section>'
   $ld = @{ '@context' = 'https://schema.org'; '@graph' = @(BreadLd $crumbs) }
-  Page $lang ($b + 'changelog/index.html') (Ui $lang 'changelogTitle') (Ui $lang 'changelogLead') $body $ld 'assets/og-image.png' (Ui $lang 'changelogTitle') $true $true
+  Page $lang ($b + 'changelog/index.html') ((Ui $lang 'changelogTitle') + ' - Windows Lite Apps') (Ui $lang 'changelogLead') $body $ld 'assets/og-image.png' (Ui $lang 'changelogTitle') $true $true
 }
 
 function Feed([string]$lang) {
@@ -363,14 +368,14 @@ function Feed([string]$lang) {
     '  <link href="' + $SiteUrl + $b + '"/>',
     '  <link rel="self" type="application/atom+xml" href="' + $SiteUrl + $b + 'feed.xml"/>',
     '  <id>' + $SiteUrl + $b + '</id>',
-    '  <updated>' + $updated + '</updated>')
-  $i = 0
+    '  <updated>' + $updated + '</updated>',
+    '  <author><name>Simonfas</name><uri>https://simonfas.dk</uri></author>')
   foreach ($e in $data.changelog) {
-    $i++
+    $entryUrl = $SiteUrl + $b + 'changelog/#' + (Enc $e.id)
     $lines += '  <entry>'
     $lines += '    <title>' + (Enc $e.title.$lang) + '</title>'
-    $lines += '    <link href="' + $SiteUrl + $b + 'changelog/"/>'
-    $lines += '    <id>' + $SiteUrl + $b + 'changelog/#' + $e.date + '-' + $i + '</id>'
+    $lines += '    <link href="' + $entryUrl + '"/>'
+    $lines += '    <id>' + $entryUrl + '</id>'
     $lines += '    <updated>' + $e.date + 'T00:00:00Z</updated>'
     $lines += '    <summary>' + (Enc $e.text.$lang) + '</summary>'
     $lines += '  </entry>'
@@ -382,38 +387,38 @@ function Feed([string]$lang) {
 
 function DownloadsPage([string]$lang) {
   $b = Base $lang
-  $files = @(
-    @{ f = 'WindowsLiteInstaller11.exe'; ed = 'Windows 11 x64' },
-    @{ f = 'WindowsLiteInstaller10.exe'; ed = 'Windows 10 x64' },
-    @{ f = 'WindowsLiteInstaller11-arm64.exe'; ed = 'Windows 11 ARM64' },
-    @{ f = 'WindowsLiteInstaller10-arm64.exe'; ed = 'Windows 10 ARM64' }
-  )
-  $rows = foreach ($x in $files) {
-    $p = Join-Path $dist $x.f
-    $row = '<tr role="row"><td role="cell" data-label="' + (Enc (Ui $lang 'file')) + '"><code>' + $x.f + '</code></td>' +
-      '<td role="cell" data-label="' + (Enc (Ui $lang 'edition')) + '">' + (Enc $x.ed) + '</td>'
-    if (Test-Path $p) {
-      $fi = Get-Item $p
-      $hash = (Get-FileHash -Path $p -Algorithm SHA256).Hash
-      $row + '<td role="cell" data-label="' + (Enc (Ui $lang 'size')) + '">' + ('{0:N0} bytes' -f $fi.Length) + '</td>' +
-        '<td role="cell" data-label="' + (Enc (Ui $lang 'sha')) + '"><code>' + $hash + '</code></td></tr>'
-    } else {
-      $row + '<td role="cell" colspan="2">' + (Enc (Ui $lang 'notBuilt')) + '</td></tr>'
-    }
+  $release = $data.installerRelease
+  $tag = [Uri]::EscapeDataString($release.tag)
+  $culture = @{ en = 'en-US'; da = 'da-DK' }
+  $rows = foreach ($asset in $release.assets) {
+    $url = $repo + '/releases/download/' + $tag + '/' + [Uri]::EscapeDataString($asset.file)
+    '<tr role="row"><th role="rowheader" scope="row" data-label="' + (Enc (Ui $lang 'edition')) + '">' + (Enc $asset.edition) + '</th>' +
+      '<td role="cell" data-label="' + (Enc (Ui $lang 'file')) + '"><a href="' + $url + '">' + (Enc $asset.file) + '</a></td>' +
+      '<td role="cell" data-label="' + (Enc (Ui $lang 'size')) + '">' + $asset.size.ToString('N0', [Globalization.CultureInfo]::GetCultureInfo($culture[$lang])) + ' bytes</td>' +
+      '<td role="cell" data-label="' + (Enc (Ui $lang 'sha')) + '"><code>' + (Enc $asset.sha256) + '</code></td></tr>'
   }
   $crumbs = @(
     @{ l = (Ui $lang 'home'); h = $SitePath + $b; u = $SiteUrl + $b },
     @{ l = (Ui $lang 'downloads'); h = $null; u = $SiteUrl + $b + 'downloads/' }
   )
-  $head = foreach ($key in 'file', 'edition', 'size', 'sha') {
+  $head = foreach ($key in 'edition', 'file', 'size', 'sha') {
     '<th role="columnheader" scope="col">' + (Enc (Ui $lang $key)) + '</th>'
+  }
+  $guideLinks = foreach ($guide in $data.guides) {
+    '<li><a href="' + $SitePath + $b + 'guides/' + $guide.id + '/">' + (Enc $guide.title.$lang) + '</a></li>'
   }
   $body = (Crumbs $lang $crumbs) + "`n" +
     '<section class="section"><div class="section-head"><h1>' + (Enc (Ui $lang 'downloadsTitle')) + '</h1><p>' + (Enc (Ui $lang 'downloadsLead')) + '</p></div>' +
+    '<p>' + (Enc (Ui $lang 'findSystemType')) + '</p>' +
+    '<p><strong>' + (Enc $release.title) + '</strong> &middot; <a href="' + $repo + '/releases/tag/' + $tag + '">' + (Enc (Ui $lang 'releaseNotes')) + '</a></p>' +
     '<div class="table-wrap"><table class="downloads" role="table"><thead role="rowgroup"><tr role="row">' + ($head -join '') + '</tr></thead><tbody role="rowgroup">' + ($rows -join '') + '</tbody></table></div>' +
-    '<p class="hero-actions"><a class="button primary" href="' + $repo + '/releases">' + (Enc (Ui $lang 'getInstallers')) + '</a></p></section>'
+    '<div class="download-help"><h2>' + (Enc (Ui $lang 'verifyInstaller')) + '</h2><p>' + (Enc (Ui $lang 'verifyLead')) + '</p>' +
+    '<p><code>Get-FileHash -Algorithm SHA256 -LiteralPath ".\WindowsLiteInstaller11.exe"</code></p>' +
+    '<h2>' + (Enc (Ui $lang 'downloadsHelp')) + '</h2><ul class="check-list">' + ($guideLinks -join '') +
+    '<li><a href="' + $SitePath + $b + '#status">' + (Enc (Ui $lang 'testStatus')) + '</a></li>' +
+    '<li><a href="' + $repo + '/issues">' + (Enc (Ui $lang 'reportIssue')) + '</a></li></ul></div></section>'
   $ld = @{ '@context' = 'https://schema.org'; '@graph' = @(BreadLd $crumbs) }
-  Page $lang ($b + 'downloads/index.html') (Ui $lang 'downloadsTitle') (Ui $lang 'downloadsLead') $body $ld 'assets/og-image.png' (Ui $lang 'downloadsTitle') $true $true
+  Page $lang ($b + 'downloads/index.html') ((Ui $lang 'downloadsTitle') + ' - Windows Lite Apps') (Ui $lang 'downloadsLead') $body $ld 'assets/og-image.png' (Ui $lang 'downloadsTitle') $true $true
 }
 
 function NotFoundPage {
@@ -437,8 +442,11 @@ function PatchHome([string]$lang, [string]$file) {
   foreach ($app in $data.apps) {
     $nm = $app.name.$lang
     $href = $SitePath + $b + 'apps/' + $app.id + '/'
-    $pattern = '<h3>(?:<a href="[^"]*">)?' + [regex]::Escape($nm) + '(?:</a>)?</h3>'
-    $html = [regex]::Replace($html, $pattern, ('<h3><a href="' + $href + '">' + $nm + '</a></h3>'))
+    $pattern = '<h3>(?:<a href="[^"]*">)?' + [regex]::Escape($nm) + '(?:</a>)?</h3>(\s*)<p>[^<]*</p>'
+    $html = [regex]::Replace($html, $pattern, {
+      param($match)
+      '<h3><a href="' + $href + '">' + $nm + '</a></h3>' + $match.Groups[1].Value + '<p>' + (Enc $app.summary.$lang) + '</p>'
+    })
   }
   if ($html -notmatch 'blob/main/LICENSE') {
     $html = $html.Replace('</footer>', '<p><a href="' + $repo + '/blob/main/LICENSE">MIT License</a></p>' + "`n</footer>")
@@ -504,6 +512,8 @@ function MakeLlms {
   [void]$lines.Add('## Other pages')
   [void]$lines.Add('')
   [void]$lines.Add('- [Downloads and SHA-256 checksums](' + (Canon 'downloads/index.html') + ')')
+  [void]$lines.Add('- [Published installers: ' + $data.installerRelease.title + '](' + $repo + '/releases/tag/' + [Uri]::EscapeDataString($data.installerRelease.tag) + ')')
+  [void]$lines.Add('- [Bug reports and feedback](' + $repo + '/issues)')
   [void]$lines.Add('- [Changelog](' + (Canon 'changelog/index.html') + ')')
   [void]$lines.Add('- [Atom feed](' + $SiteUrl + 'feed.xml)')
   [void]$lines.Add('- [Full text for language models](' + $SiteUrl + 'llms-full.txt)')
@@ -511,6 +521,10 @@ function MakeLlms {
   [void]$lines.Add('## Danish version')
   [void]$lines.Add('')
   [void]$lines.Add('- [Forside (dansk)](' + $SiteUrl + 'da/)')
+  [void]$lines.Add('- [Apps (dansk)](' + $SiteUrl + 'da/apps/)')
+  [void]$lines.Add('- [Downloads og SHA-256 (dansk)](' + $SiteUrl + 'da/downloads/)')
+  [void]$lines.Add('- [Guides (dansk)](' + $SiteUrl + 'da/guides/)')
+  [void]$lines.Add('- [Atom-feed (dansk)](' + $SiteUrl + 'da/feed.xml)')
   Put 'llms.txt' (($lines -join "`n") + "`n")
 
   $full = New-Object System.Collections.ArrayList

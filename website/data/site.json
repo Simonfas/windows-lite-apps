@@ -33,11 +33,18 @@
       "changelogTitle": "Changelog",
       "changelogLead": "What changed on the installers and the website, newest first.",
       "downloadsTitle": "Downloads and checksums",
-      "downloadsLead": "Verify a download by comparing its SHA-256 hash with the value on this page. In PowerShell: Get-FileHash -Algorithm SHA256 <file>.",
+      "downloadsLead": "Choose the installer that matches your Windows version and processor. Each installer contains all nine apps for its edition.",
+      "findSystemType": "On the PC where you’ll install the apps, open Settings → System → About. Look under Windows specifications for Windows 10 or 11, and under System type for an x64-based or ARM-based processor. Choose ARM64 only for an ARM-based PC.",
+      "releaseNotes": "Release notes on GitHub",
+      "verifyInstaller": "Verify the installer",
+      "verifyLead": "In PowerShell, replace the example filename with the path to the installer you downloaded. Compare the result with the SHA-256 value beside that file.",
+      "openScreenshot": "Open full-size screenshot",
+      "reportIssue": "Report an issue on GitHub",
+      "testStatus": "What has been tested",
+      "downloadsHelp": "Installation and support",
       "file": "File",
       "size": "Size",
       "sha": "SHA-256",
-      "notBuilt": "Not built on the machine that generated this page.",
       "notFoundTitle": "Page not found",
       "notFoundText": "The page you are looking for does not exist. Try the home page or the list of apps.",
       "notFoundDa": "Siden findes ikke. Prøv forsiden eller listen over apps på dansk: /da/."
@@ -74,16 +81,33 @@
       "guidesLead": "Korte, praktiske guides til installation, afinstallation og den valgfri erstatning af indbyggede apps.",
       "changelogTitle": "Ændringer",
       "changelogLead": "Hvad der er ændret på installationsprogrammerne og hjemmesiden, nyeste først.",
-      "downloadsTitle": "Downloads og checksums",
-      "downloadsLead": "Kontrollér en download ved at sammenligne dens SHA-256-hash med værdien på siden. I PowerShell: Get-FileHash -Algorithm SHA256 <fil>.",
+      "downloadsTitle": "Hent installationsprogrammer",
+      "downloadsLead": "Vælg det installationsprogram, der passer til din Windows-version og processor. Hvert installationsprogram indeholder alle ni apps til sin udgave.",
+      "findSystemType": "Åbn Indstillinger → System → Om på den pc, hvor du vil installere appene. Se efter Windows 10 eller 11 under Windows-specifikationer, og om processoren er x64-baseret eller ARM-baseret under Systemtype. Vælg kun ARM64 til en ARM-baseret pc.",
+      "releaseNotes": "Udgivelsesnoter på GitHub",
+      "verifyInstaller": "Kontrollér installationsprogrammet",
+      "verifyLead": "Erstat eksemplets filnavn i PowerShell med stien til det installationsprogram, du hentede. Sammenlign resultatet med SHA-256-værdien ved den pågældende fil.",
+      "openScreenshot": "Åbn skærmbilledet i fuld størrelse",
+      "reportIssue": "Meld en fejl på GitHub",
+      "testStatus": "Hvad er testet?",
+      "downloadsHelp": "Installation og hjælp",
       "file": "Fil",
       "size": "Størrelse",
       "sha": "SHA-256",
-      "notBuilt": "Ikke bygget på den maskine, der genererede siden.",
       "notFoundTitle": "Siden blev ikke fundet",
       "notFoundText": "Siden findes ikke. Prøv forsiden eller listen over apps.",
       "notFoundDa": ""
     }
+  },
+  "installerRelease": {
+    "tag": "release1.1",
+    "title": "Windows Lite Apps Installers v1.1",
+    "assets": [
+      { "file": "WindowsLiteInstaller11.exe", "edition": "Windows 11 x64", "size": 6243840, "sha256": "1ab5af2804ea47d2783fe954651c1fd3b059791d8e94005a6d5bb4b8fdc43f88" },
+      { "file": "WindowsLiteInstaller11-arm64.exe", "edition": "Windows 11 ARM64", "size": 5547008, "sha256": "85274e7d4dc900fac7b61b8e0be94215cf23126c2d22966d1f93c6f10f7768cf" },
+      { "file": "WindowsLiteInstaller10.exe", "edition": "Windows 10 x64", "size": 6279680, "sha256": "4ccd150b69ddc040e69ebde5b489ea786cf79bc526a40f56ebe736f8bd534d7a" },
+      { "file": "WindowsLiteInstaller10-arm64.exe", "edition": "Windows 10 ARM64", "size": 5526016, "sha256": "32a0fb5b3c09d8f07e3f6d8e1452d94b5d9f2fb2789fcb3927511bcaab07b319" }
+    ]
   },
   "apps": [
     {
@@ -369,6 +393,7 @@
           "Run it. Tick the apps you want, or use --install-all in a command prompt to install every app in that installer.",
           "Decide about the source code download. It is on by default and copies the latest source from GitHub into Documents\\windows-lite-apps. Use --no-source or untick the box to skip it.",
           "Open the apps from the Start menu. Desktop shortcuts are optional.",
+          "To update, close the apps and run the matching newer installer. Select the apps to update in place. Your settings and documents are kept.",
           "To remove apps, use the installer's uninstall option or Settings > Apps. --uninstall-all removes every app that installer installed."
         ],
         "da": [
@@ -376,6 +401,7 @@
           "Kør det. Sæt kryds ved de apps, du vil have, eller brug --install-all i en kommandoprompt for at installere alle apps fra installationsprogrammet.",
           "Vælg om kildekoden skal hentes. Det er slået til som standard og kopierer den nyeste kildekode fra GitHub til Dokumenter\\windows-lite-apps. Brug --no-source eller fjern fluebenet for at springe det over.",
           "Åbn appene fra Start-menuen. Genveje på skrivebordet er valgfri.",
+          "Vil du opdatere, lukker du appene og kører det tilsvarende nyere installationsprogram. Vælg de apps, der skal opdateres. Dine indstillinger og dokumenter bevares.",
           "Vil du fjerne apps, bruger du installationsprogrammets afinstallationsmulighed eller Indstillinger > Apps. --uninstall-all fjerner alle apps, som det installationsprogram har installeret."
         ]
       },
@@ -423,6 +449,16 @@
   ],
   "changelog": [
     {
+      "id": "download-and-installation-pages",
+      "date": "2026-12-21",
+      "title": { "en": "Direct installer downloads and clearer setup", "da": "Direkte downloads og tydeligere installation" },
+      "text": {
+        "en": "The download page links directly to the four published installers and shows how to choose and verify one. App pages link to full-size screenshots, and the installation guide covers updates.",
+        "da": "Downloadsiden linker direkte til de fire udgivne installationsprogrammer og viser, hvordan du vælger og kontrollerer et. App-siderne linker til skærmbilleder i fuld størrelse, og installationsguiden forklarer opdatering."
+      }
+    },
+    {
+      "id": "2026-12-21-1",
       "date": "2026-12-21",
       "title": { "en": "Four per-user installers", "da": "Fire installationsprogrammer pr. bruger" },
       "text": {
@@ -431,6 +467,7 @@
       }
     },
     {
+      "id": "2026-12-21-2",
       "date": "2026-12-21",
       "title": { "en": "Website: English default, Danish version, app pages", "da": "Hjemmeside: engelsk standard, dansk version, app-sider" },
       "text": {

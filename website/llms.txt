@@ -36,6 +36,8 @@ The website is available in English (default) and Danish (/da/). Facts come from
 ## Other pages
 
 - [Downloads and SHA-256 checksums](https://simonfas.github.io/windows-lite-apps/downloads/)
+- [Published installers: Windows Lite Apps Installers v1.1](https://github.com/Simonfas/windows-lite-apps/releases/tag/release1.1)
+- [Bug reports and feedback](https://github.com/Simonfas/windows-lite-apps/issues)
 - [Changelog](https://simonfas.github.io/windows-lite-apps/changelog/)
 - [Atom feed](https://simonfas.github.io/windows-lite-apps/feed.xml)
 - [Full text for language models](https://simonfas.github.io/windows-lite-apps/llms-full.txt)
@@ -43,3 +45,7 @@ The website is available in English (default) and Danish (/da/). Facts come from
 ## Danish version
 
 - [Forside (dansk)](https://simonfas.github.io/windows-lite-apps/da/)
+- [Apps (dansk)](https://simonfas.github.io/windows-lite-apps/da/apps/)
+- [Downloads og SHA-256 (dansk)](https://simonfas.github.io/windows-lite-apps/da/downloads/)
+- [Guides (dansk)](https://simonfas.github.io/windows-lite-apps/da/guides/)
+- [Atom-feed (dansk)](https://simonfas.github.io/windows-lite-apps/da/feed.xml)

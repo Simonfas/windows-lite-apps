@@ -309,30 +309,6 @@ main { display: block; }
 .nugget-list strong { display: block; margin-bottom: 0.2rem; }
 .nugget-list span { color: var(--muted); }
 
-/* Installer */
-
-.installer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 0.9rem;
-  margin-bottom: 1.6rem;
-}
-
-.installer-card {
-  background: var(--surface);
-  border: 1px dashed var(--accent);
-  border-radius: var(--radius);
-  padding: 1rem 1.2rem;
-}
-
-.installer-card h3 {
-  font-family: Consolas, "Cascadia Mono", monospace;
-  font-size: 0.95rem;
-  word-break: break-all;
-}
-
-.installer-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-
 .check-list {
   list-style: none;
   padding: 0;
@@ -513,13 +489,16 @@ code {
 .notfound h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin-top: 0.4rem; }
 
 .app-shot { margin: 1.5rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-.app-shot img { display: block; width: 100%; height: auto; }
+.app-shot img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.app-shot figcaption { padding: 0.75rem 1rem; text-align: center; border-top: 1px solid var(--border); }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .downloads { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .downloads th, .downloads td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-.downloads th { background: var(--surface-2); }
-.downloads code { word-break: break-all; font-size: 0.82em; }
+.downloads thead th { background: var(--surface-2); }
+.downloads tbody th { min-width: 8rem; }
+.downloads code, .downloads a, .download-help code { overflow-wrap: anywhere; }
+.download-help { margin-top: 1.5rem; }
 
 .entry { padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
 .entry h2 { font-size: 1.25rem; margin: 0.2rem 0 0.4rem; }
@@ -592,6 +571,7 @@ code {
   .downloads,
   .downloads tbody,
   .downloads tr,
+  .downloads tbody th,
   .downloads td { display: block; width: 100%; }
   .downloads tr {
     margin-bottom: 0.8rem;
@@ -600,8 +580,8 @@ code {
     border-radius: var(--radius);
     background: var(--surface);
   }
-  .downloads td { border: 0; padding: 0.15rem 0; }
-  .downloads td[data-label]::before {
+  .downloads tbody th, .downloads td { border: 0; padding: 0.15rem 0; }
+  .downloads [data-label]::before {
     content: attr(data-label);
     display: block;
     font-size: 0.78rem;

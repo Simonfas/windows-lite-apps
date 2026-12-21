@@ -97,7 +97,7 @@
           {
             "@type": "Question",
             "name": "Is the source code available?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The source code is on GitHub at github.com/Simonfas/windows-lite-apps. Each app is its own Cargo project and the installer is in windows-lite-installer." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The source code is on GitHub at github.com/Simonfas/windows-lite-apps. Each app is its own Cargo project, and the installer is in windows-lite-installer. The project is released under the MIT License." }
           }
         ]
       }
@@ -143,10 +143,10 @@
   <section class="hero" id="top">
     <div class="hero-text">
       <p class="eyebrow">Native Windows apps, written in Rust</p>
-      <h1>Lightweight Windows apps that start fast and stay out of your way</h1>
+      <h1>Nine native apps for Windows 10 and 11</h1>
       <p class="lead">Windows Lite Apps is a set of nine focused tools for everyday work: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. Each one is a native Win32 program. No Electron, no web view, no account, no telemetry.</p>
       <div class="hero-actions">
-        <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases">Get the installers</a>
+        <a class="button primary" href="downloads/">Get the installers</a>
         <a class="button" href="https://github.com/Simonfas/windows-lite-apps">Read the source on GitHub</a>
       </div>
       <p class="fine-print">Windows 10 and 11, x64 and ARM64. Per-user install, no administrator rights.</p>
@@ -159,7 +159,7 @@
 
   <section class="intro" aria-labelledby="intro-title">
     <h2 id="intro-title">Why these lightweight Windows apps exist</h2>
-    <p>I wanted the everyday Windows tools to feel quick and quiet again. Many of them are fine, but they carry a lot of weight for simple jobs. So I wrote my own versions from scratch, directly against the Win32 API, and kept the scope small on purpose.</p>
+    <p>I built these apps around everyday jobs: writing notes, taking screenshots, managing files and keeping track of time. They use the Win32 API directly and have focused feature sets.</p>
     <p>Nothing is wrapped in a browser engine, and nothing runs in the background. The apps are event-driven: they sleep until you touch them. Your files, notes and settings stay on your PC.</p>
   </section>
 
@@ -170,57 +170,57 @@
     </div>
     <div class="grid">
       <article class="card">
-        <img class="shot" src="assets/screenshots/notepad.png" width="1064" height="692" loading="lazy" alt="Notepad Lite with a short text document and status bar">
+        <img class="shot" src="assets/screenshots/notepad.png" width="1080" height="700" loading="lazy" alt="Notepad Lite with a short text document and status bar">
         <h3><a href="/windows-lite-apps/apps/notepad/">Notepad Lite</a></h3>
-        <p>A lightweight Notepad alternative with tabs, separate windows, session restore and find and replace. Opens and saves UTF-8, UTF-8 BOM, UTF-16 and Windows-1252. Has Markdown source tools for headings, lists, links and tables.</p>
+        <p>A lightweight Notepad alternative with tabs, separate windows and session restore, built on the native RichEdit control.</p>
         <span class="tag">Windows 10 and 11 editions</span>
       </article>
       <article class="card">
         <img class="shot shot-portrait" src="assets/screenshots/calculator.png" width="364" height="582" loading="lazy" alt="Calculator in standard mode">
         <h3><a href="/windows-lite-apps/apps/calculator/">Calculator</a></h3>
-        <p>A native Windows calculator with standard, scientific, graphing, programmer and date modes. Thirteen unit converter categories, calculation history and memory functions.</p>
+        <p>A native Windows calculator with standard, scientific, graphing, programmer and date modes.</p>
         <span class="tag">Windows 10 and 11</span>
       </article>
       <article class="card">
         <img class="shot" src="assets/screenshots/paint.png" width="1264" height="812" loading="lazy" alt="PaintLite with the ribbon, tools and shapes">
         <h3><a href="/windows-lite-apps/apps/paint/">PaintLite</a></h3>
-        <p>A Paint-style image editor with a ribbon, layers and 21 shapes. Reads and writes PNG, JPEG, BMP, GIF, TIFF, WebP and ICO, and has its own layered project format.</p>
+        <p>A Paint-style image editor with a ribbon, layers and 21 shape tools.</p>
         <span class="tag">Windows 10 and 11</span>
       </article>
       <article class="card">
         <img class="shot" src="assets/screenshots/photoviewer.png" width="960" height="640" loading="lazy" alt="Photo Viewer Lite showing a 1920 by 1200 image">
         <h3><a href="/windows-lite-apps/apps/photoviewer/">Photo Viewer Lite</a></h3>
-        <p>An image viewer that uses the Windows codecs you already have. Crop, straighten, adjust and apply filters. Saves a copy, so your original file stays untouched.</p>
+        <p>An image viewer and non-destructive editor that uses the Windows Imaging Component codecs already on your PC.</p>
         <span class="tag">Windows 10 and 11</span>
       </article>
       <article class="card">
         <img class="shot" src="assets/screenshots/snipping.png" width="1168" height="782" loading="lazy" alt="Snipping Tool Lite, ready to take a screenshot">
         <h3><a href="/windows-lite-apps/apps/snipping/">Snipping Tool Lite</a></h3>
-        <p>A screenshot tool with rectangle, window, full-desktop and freeform captures, a simple annotation editor and short screen recordings to MP4. Can read text from a selected area with the local Windows OCR engine.</p>
+        <p>Screenshots, simple annotation and short screen recordings to MP4.</p>
         <span class="tag">Windows 10 and 11</span>
       </article>
       <article class="card">
         <img class="shot shot-portrait" src="assets/screenshots/sticky.png" width="320" height="630" loading="lazy" alt="Sticky Notes Lite notes list with search">
         <h3><a href="/windows-lite-apps/apps/stickynotes/">Sticky Notes Lite</a></h3>
-        <p>Independent sticky note windows with formatting, images and a searchable list. Notes live in a local file. Closing a note hides it; it does not delete it.</p>
+        <p>Lightweight sticky notes in independent windows, with a searchable notes list.</p>
         <span class="tag">Windows 10 and 11</span>
       </article>
       <article class="card">
         <img class="shot" src="assets/screenshots/time.png" width="1064" height="752" loading="lazy" alt="Time app with the focus session screen">
         <h3><a href="/windows-lite-apps/apps/time/">Time</a></h3>
-        <p>Focus sessions with streaks, several timers, repeating alarms, a stopwatch with laps and a world clock. Works offline, with a built-in list of cities.</p>
+        <p>Focus sessions, timers, alarms, a stopwatch and an offline world clock.</p>
         <span class="tag">Windows 10 and 11</span>
       </article>
       <article class="card">
         <img class="shot" src="assets/screenshots/taskmanager.png" width="1250" height="760" loading="lazy" alt="Task Manager Lite performance page with CPU and memory graphs">
         <h3><a href="/windows-lite-apps/apps/taskmanager/">Task Manager Lite</a></h3>
-        <p>A Task Manager alternative with processes, performance charts, startup apps, users and services. Before it acts on a process, it checks the PID and creation time on the same handle, and it protects critical processes and itself.</p>
+        <p>A Task Manager alternative for processes, performance, startup apps, users and services.</p>
         <span class="tag">Windows 10 and 11 editions</span>
       </article>
       <article class="card">
         <img class="shot" src="assets/screenshots/fileexplorer.png" width="1200" height="780" loading="lazy" alt="File Explorer Lite showing a folder with the Quick access sidebar">
         <h3><a href="/windows-lite-apps/apps/fileexplorer/">File Explorer Lite</a></h3>
-        <p>A file manager with tabs, back and forward navigation, quick access and a gallery of your pictures. Uses the native Windows Shell view for file operations. It does not replace Windows Explorer.</p>
+        <p>A tabbed file manager that hosts the native Windows Shell view. It does not replace Windows Explorer.</p>
         <span class="tag">Windows 10 and 11</span>
       </article>
     </div>
@@ -247,26 +247,12 @@
 
   <section id="installer" class="section" aria-labelledby="installer-title">
     <div class="section-head">
-      <h2 id="installer-title">One Windows installer per edition</h2>
-      <p>Pick the installer that matches your PC. Each one contains only its own nine apps, built for its own processor.</p>
+      <h2 id="installer-title">Install Windows Lite Apps</h2>
+      <p>Choose Windows 10 or 11, then x64 or ARM64. Each installer lets you choose which of the nine apps to install for your Windows edition.</p>
     </div>
-    <div class="installer-grid">
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller11.exe</h3>
-        <p>Windows 11 on x64 PCs</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller10.exe</h3>
-        <p>Windows 10 on x64 PCs</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller11-arm64.exe</h3>
-        <p>Windows 11 on ARM64 PCs</p>
-      </div>
-      <div class="installer-card">
-        <h3>WindowsLiteInstaller10-arm64.exe</h3>
-        <p>Windows 10 on ARM64 PCs</p>
-      </div>
+    <div class="hero-actions">
+      <a class="button primary" href="downloads/">Choose your installer</a>
+      <a class="button" href="guides/install-and-remove/">Installation guide</a>
     </div>
     <ul class="check-list">
       <li>Installs for your user only, under %LOCALAPPDATA%. No administrator rights.</li>
@@ -313,18 +299,18 @@
       <li>The Windows 11 installer has not yet been run on a real Windows 11 machine.</li>
       <li>The installers and apps are not code-signed, so Windows SmartScreen may show a warning. Only run builds you trust.</li>
     </ul>
-    <p class="note">If you try them on Windows 11 or on an ARM64 PC, I would be glad to hear how it went. Bug reports on GitHub are the best way to reach me.</p>
+    <p class="note">Tried the apps on Windows 11 or ARM64? <a href="https://github.com/Simonfas/windows-lite-apps/issues">Share your experience or report a bug on GitHub</a>.</p>
   </section>
 
   <section class="section get-started" aria-labelledby="start-title">
     <h2 id="start-title">Get started in three steps</h2>
     <ol class="steps">
-      <li><span>Download the installer that matches your Windows edition and processor from the releases page.</span></li>
+      <li><span>Choose the installer for your Windows edition and processor on the <a href="downloads/">downloads page</a>.</span></li>
       <li><span>Run it and tick the apps you want. Leave the source download on or turn it off, as you prefer.</span></li>
       <li><span>Open the apps from the Start menu. To remove them, use Settings &gt; Apps.</span></li>
     </ol>
     <div class="hero-actions">
-      <a class="button primary" href="https://github.com/Simonfas/windows-lite-apps/releases">Get the installers</a>
+      <a class="button primary" href="downloads/">Get the installers</a>
       <a class="button" href="https://github.com/Simonfas/windows-lite-apps">Browse the code on GitHub</a>
     </div>
   </section>

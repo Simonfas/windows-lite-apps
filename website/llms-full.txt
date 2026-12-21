@@ -100,7 +100,8 @@ The installers are per-user and need no administrator rights. Choose the one tha
 2. Run it. Tick the apps you want, or use --install-all in a command prompt to install every app in that installer.
 3. Decide about the source code download. It is on by default and copies the latest source from GitHub into Documents\windows-lite-apps. Use --no-source or untick the box to skip it.
 4. Open the apps from the Start menu. Desktop shortcuts are optional.
-5. To remove apps, use the installer's uninstall option or Settings > Apps. --uninstall-all removes every app that installer installed.
+5. To update, close the apps and run the matching newer installer. Select the apps to update in place. Your settings and documents are kept.
+6. To remove apps, use the installer's uninstall option or Settings > Apps. --uninstall-all removes every app that installer installed.
 Note: The installers are not code-signed, so Windows SmartScreen may show a warning. Only run installers you trust, and check the SHA-256 hash on the Downloads page.
 Note: Installs go to %LOCALAPPDATA%\Programs\WindowsLiteApps.
 
@@ -113,5 +114,6 @@ Note: Direct launches from cmd.exe or PowerShell are not redirected.
 Note: Document file associations and Store app tiles in the Start menu are not changed.
 
 ## Changelog
+2026-12-21 - Direct installer downloads and clearer setup: The download page links directly to the four published installers and shows how to choose and verify one. App pages link to full-size screenshots, and the installation guide covers updates.
 2026-12-21 - Four per-user installers: Installers for Windows 10 and Windows 11, each for x64 and ARM64, with nine apps per edition. Optional source download from GitHub, and optional built-in app replacement that is off by default.
 2026-12-21 - Website: English default, Danish version, app pages: The website now has English as default with a Danish version, a page for each app, guides, this changelog, a downloads page with SHA-256 checksums, and an RSS-style Atom feed.
