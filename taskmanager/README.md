@@ -1,5 +1,7 @@
 # Task Manager Lite
 
+![Task Manager Lite performance page on Windows 11](screenshot.png)
+
 An independent Windows Task Manager-inspired application written in Rust, using only native Windows APIs. No Electron, WebView, WPF, GUI crates, background service, or external Rust dependencies. English by default; partial Danish localization and light mode are available under Settings.
 
 ## Build
