@@ -6,6 +6,7 @@ pub mod registry;
 pub mod replace;
 pub mod replace_map;
 pub mod source;
+pub mod vlc;
 pub mod win;
 
 use apps::AppDef;
@@ -16,7 +17,7 @@ use std::ptr::{null, null_mut};
 use win::{BOOL, HBRUSH, HDC, HFONT, HINSTANCE, HWND, LPARAM, LRESULT, WPARAM, WndClassEx};
 
 /// Upper bound for the checkbox rows in UiState. Each edition currently has
-/// nine applications; keeping the fixed-size array avoids allocating.
+/// ten applications; keeping the fixed-size array avoids allocating.
 const MAX_ROWS: usize = 11;
 
 const IDOK: usize = 1;

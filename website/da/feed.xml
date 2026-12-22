@@ -42,4 +42,11 @@ da/
     <updated>2026-12-21T00:00:00Z</updated>
     <summary>Hjemmesiden har nu engelsk som standard med en dansk version, en side for hver app, guides, denne &#230;ndringsside, en downloadside med SHA-256-checksums og et Atom-feed.</summary>
   </entry>
+  <entry>
+    <title>Medieafspiller Lite tilf&#248;jet</title>
+    <link href="https://simonfas.github.io/windows-lite-apps/da/changelog/#2026-12-22-1"/>
+    <id>https://simonfas.github.io/windows-lite-apps/da/changelog/#2026-12-22-1</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Medieafspiller Lite 1.0.6 er med i alle fire installationsprogrammer. Installationsprogrammet henter den officielle LibVLC 3.0.24-runtime fra videolan.org og kontrollerer dens SHA-256, f&#248;r den installeres. P&#229; ARM64-pc&#39;er k&#248;rer appen som x64-build via emulering.</summary>
+  </entry>
 </feed>

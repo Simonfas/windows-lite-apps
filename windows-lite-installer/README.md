@@ -1,37 +1,15 @@
 # Windows Lite Apps Installer
 
-> **Source code only.** This folder contains the installer source code. It does
-> not include built executables, the `dist\` output folder or the compiled app
-> payloads under `payload\`. This copy is intended to sit alongside the Windows
-> Lite Apps app projects (`notepad\`, `paint\`, `taskmanager\`, etc.), because
-> `refresh-payload.ps1` and `build-apps-arm64.ps1` copy the apps' release
-> executables from their project folders into `payload\`. The build steps are
-> described under [Building](#building).
-
 Small, native per-user installers and uninstallers for the Windows Lite Apps, split into a **Windows 10 edition** and a **Windows 11 edition**, each available for **x64** and **ARM64** PCs:
 
 | Installer | Architecture | Edition | Included apps |
 |---|---|---|---|
-| `WindowsLiteInstaller10.exe` (about 6.0 MiB) | x64 | Windows 10 | Notepad Lite 10, Task Manager Lite 10 and the seven shared apps (9 total) |
-| `WindowsLiteInstaller11.exe` (about 6.0 MiB) | x64 | Windows 11 | Notepad Lite, Task Manager Lite and the seven shared apps (9 total) |
-| `WindowsLiteInstaller10-arm64.exe` (about 5.3 MiB) | ARM64 | Windows 10 | Notepad Lite 10, Task Manager Lite 10 and the seven shared apps (9 total) |
-| `WindowsLiteInstaller11-arm64.exe` (about 5.3 MiB) | ARM64 | Windows 11 | Notepad Lite, Task Manager Lite and the seven shared apps (9 total) |
+| `WindowsLiteInstaller10.exe` (about 6.3 MiB) | x64 | Windows 10 | Notepad Lite 10, Task Manager Lite 10 and the eight shared apps, including Media Player Lite (10 total) |
+| `WindowsLiteInstaller11.exe` (about 6.2 MiB) | x64 | Windows 11 | Notepad Lite, Task Manager Lite and the eight shared apps, including Media Player Lite (10 total) |
+| `WindowsLiteInstaller10-arm64.exe` (about 5.6 MiB) | ARM64 | Windows 10 | Notepad Lite 10, Task Manager Lite 10 and the eight shared apps, including Media Player Lite (10 total) |
+| `WindowsLiteInstaller11-arm64.exe` (about 5.6 MiB) | ARM64 | Windows 11 | Notepad Lite, Task Manager Lite and the eight shared apps, including Media Player Lite (10 total) |
 
-After a build, each executable embeds only its own edition's applications **built for the installer's own architecture** (about 5.3–5.4 MiB of payload for x64 and 4.7 MiB for ARM64), installs for the current user only, needs **no administrator rights**, and uses no third-party Rust crates. All four include a graphical window and a command-line interface.
-
-### Repository contents
-
-Included in this source copy:
-
-- `Cargo.toml`, `Cargo.lock`, `build.rs` and `src\` (the installer library and the two edition entry points)
-- `build.bat`, `build-apps-arm64.ps1` and `refresh-payload.ps1`
-- `.gitignore` and this `README.md`
-
-Not included (generated during a build):
-
-- `target\` (Cargo build output)
-- `payload\` (app executables copied from the sibling app projects by `refresh-payload.ps1`)
-- `dist\` (the four built installers)
+Each executable embeds only its own edition's applications **built for the installer's own architecture** (about 5.3–5.4 MiB of payload for x64 and 4.7 MiB for ARM64), installs for the current user only, needs **no administrator rights**, and uses no third-party Rust crates. All four include a graphical window and a command-line interface.
 
 Optionally, the installer can make the installed Lite apps open when the matching built-in Windows apps are launched, so old shortcuts such as one pointing at `notepad.exe` open the Lite replacement. This replacement is off by default, is per-user and is fully reversible; see [Replacing the built-in Windows apps](#replacing-the-built-in-windows-apps).
 
@@ -54,14 +32,13 @@ The payload is a snapshot of the release executables built from the sibling proj
 | `sticky-notes-lite` | Sticky Notes Lite | 1.0.9 | `StickyNotesLite` | `StickyNotesLite.exe` | Both |
 | `time` | Time | 1.0.4 | `Time` | `Time.exe` | Both |
 | `file-explorer-lite` | File Explorer Lite | 1.0.12 | `FileExplorerLite` | `FileExplorerLite.exe` | Both |
+| `media-player-lite` | Media Player Lite | 1.0.6 | `MediaPlayerLite` | `MediaPlayerLite.exe` | Both (x64 build; ARM64 runs it under emulation) |
 
 Edition-specific applications are not embedded in, listed by, or installable from the other edition's installer, and the x64 installers never embed ARM64 executables (or vice versa). Pick the installer that matches the computer's Windows version and processor architecture: use `WindowsLiteInstaller11-arm64.exe` or `WindowsLiteInstaller10-arm64.exe` on Windows on ARM, and the un-suffixed files on x64 PCs. The ARM64 builds were cross-compiled and checked as ARM64 executables; they were not run on ARM64 hardware in this test pass.
 
 **Time database note:** The prebuilt payloads contain `Time.exe` only. Time therefore uses its built-in 35-city fallback for world-clock search. If `time\dist\cities.db` exists when you run `refresh-payload.ps1`, it is copied into `payload\win10\Time\cities.db`, `payload\win11\Time\cities.db`, `payload\win10-arm64\Time\cities.db` and `payload\win11-arm64\Time\cities.db`, embedded in the respective installers, and installed beside `Time.exe`.
 
 ## Quick start
-
-Build the installers first (see [Building](#building)); no prebuilt executables are included in this source copy. After building:
 
 1. Open `dist\WindowsLiteInstaller11.exe` on x64 Windows 11, `dist\WindowsLiteInstaller10.exe` on x64 Windows 10, or the matching `-arm64` installer on Windows on ARM (`WindowsLiteInstaller11-arm64.exe` for the Windows 11 edition, `WindowsLiteInstaller10-arm64.exe` for the Windows 10 edition).
 2. Tick the applications you want (or use **Select all**).
@@ -167,6 +144,12 @@ Only launches of genuine Windows executables under `%SystemRoot%` or WindowsApps
 - **Direct CreateProcess launches:** typing `notepad` in `cmd.exe`, `cmd /c start ...`, or running `notepad.exe` directly from PowerShell (rather than `Start-Process`) bypasses the shell's `exefile` handler. `Start-Process`, Explorer double-clicks of `.exe` and `.lnk` files, and existing shortcuts do go through it.
 - **Microsoft's app files:** nothing in `%SystemRoot%`, WindowsApps or other installed Microsoft apps is modified or deleted. Running instances of the Microsoft apps are not closed; only new shell launches are redirected.
 
+## Media Player Lite and the VLC runtime
+
+Media Player Lite is embedded in all four installers, but the LibVLC runtime it needs is about 83 MB and is not embedded. During installation of Media Player Lite the installer downloads the official VLC 3.0.24 Windows x64 archive from `https://download.videolan.org/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.zip`, checks its SHA-256 (`FCF30850371AD10C9373CC4F0F4501E7DEE49E3E9AE9F20C72FB2661A1CA6323`) and copies only the runtime files (DLLs, `plugins`, `locale`, `lua` and the license notices) into `%LOCALAPPDATA%\Programs\WindowsLiteApps\MediaPlayerLite\vlc`. Nothing is installed if the download or the check fails. Uninstalling Media Player Lite removes the `vlc` folder with it. This is the only install-time download besides the optional source download.
+
+Media Player Lite is an x64 build because LibVLC 3.x has no ARM64 build. The ARM64 installers embed the same x64 executable, which Windows runs under emulation. That path has not been tested on ARM64 hardware.
+
 ## Latest source code download
 
 When a GUI install or a CLI install runs, the installer can update the source tree in the current user's main project folder:
@@ -210,7 +193,7 @@ The resulting top-level folder set is: `NotepadLite10`, `calculator`, `fileexplo
 
 `WindowsLiteInstaller10.exe` or `WindowsLiteInstaller11.exe` with no arguments opens the installer window titled **Windows Lite Apps Installer - Windows 10** or **Windows Lite Apps Installer - Windows 11**.
 
-- **Application list:** one checkbox per app included in this edition (9 rows) with name, version and a short description. The right-hand label shows **Installed** or **Not installed**.
+- **Application list:** one checkbox per app included in this edition (10 rows) with name, version and a short description. The right-hand label shows **Installed** or **Not installed**.
 - **Select all / Select none:** tick or clear every app.
 - **Create Desktop shortcuts:** applies to the apps installed in that operation.
 - **GitHub source checkbox:** ticked by default; controls whether the latest source code is downloaded into `Documents\windows-lite-apps` after a successful app install.
@@ -262,10 +245,10 @@ Options:
 | Option | Meaning |
 |---|---|
 | `--install <id>[,<id>...]` | Install or update the listed application IDs from this edition. Duplicate and blank comma-separated parts are ignored. |
-| `--install-all` | Install or update all 9 apps included in this edition. |
+| `--install-all` | Install or update all 10 apps included in this edition. |
 | `--update-source` | Download the latest `main` source code into `Documents\windows-lite-apps` without installing or removing apps. |
 | `--uninstall <id>[,<id>...]` | Remove the listed apps, their shortcuts and their Apps & Features entries. |
-| `--uninstall-all` | Remove every app installed by this edition (all 9 known edition IDs regardless of whether this installer originally installed them). |
+| `--uninstall-all` | Remove every app installed by this edition (all 10 known edition IDs regardless of whether this installer originally installed them). |
 | `--desktop` | With an install action, also create Desktop shortcuts. It is rejected for uninstall and non-install actions. |
 | `--no-source` | With an install action, skip the default GitHub source download. |
 | `--source` | With an install action, explicitly request the default source download. |
@@ -286,7 +269,7 @@ Exit codes:
 Notes:
 
 - Invalid or wrong-edition IDs are reported before anything is installed or removed. For example, `WindowsLiteInstaller11.exe --install notepad-lite-10` explains that Notepad Lite 10 belongs to the Windows 10 installer and lists the valid IDs for the Windows 11 installer.
-- `--uninstall-all` removes all 9 known apps of that edition regardless of whether they were installed by this installer, but it never removes unrelated shortcuts or user data.
+- `--uninstall-all` removes all 10 known apps of that edition regardless of whether they were installed by this installer, but it never removes unrelated shortcuts or user data.
 - If built-in app replacement fails during an install (for example because another program already controls the per-user `exefile` handler), the apps are still installed, a warning is printed and the exit code is `0`. Standalone `--replace` reports the error and exits with `1`.
 - The CLI attaches to the parent console for output. When output is redirected (for example in PowerShell), normal pipes and exit codes work as expected.
 - Set `WINDOWS_LITE_SOURCE_DIR` before running the executable to override the source destination folder.
@@ -349,7 +332,7 @@ cargo test --locked --target x86_64-pc-windows-msvc --lib downloads_the_latest_m
 
 ### Updating the embedded apps
 
-The embedded executables live in `payload\win10\`, `payload\win11\` (x64) and `payload\win10-arm64\`, `payload\win11-arm64\` (ARM64). These payload folders are generated by `refresh-payload.ps1` and are **not included** in this source copy. `build.rs` generates a separate static table for each combination (`payload_win10.rs`, `payload_win11.rs`, `payload_win10_arm64.rs`, `payload_win11_arm64.rs`), and each binary includes only its own edition and architecture table, so no installer embeds the other edition's apps or the other architecture's executables. To create or refresh them after updating the sibling apps:
+The embedded executables live in `payload\win10\`, `payload\win11\` (x64) and `payload\win10-arm64\`, `payload\win11-arm64\` (ARM64). `build.rs` generates a separate static table for each combination (`payload_win10.rs`, `payload_win11.rs`, `payload_win10_arm64.rs`, `payload_win11_arm64.rs`), and each binary includes only its own edition and architecture table, so no installer embeds the other edition's apps or the other architecture's executables. To refresh them after updating the apps:
 
 ```powershell
 # After rebuilding the x64 apps in release mode as usual:
@@ -366,30 +349,48 @@ The embedded executables live in `payload\win10\`, `payload\win11\` (x64) and `p
   - It renames PaintLite's `paint_lite.exe` to `PaintLite.exe`, optionally copies `time\dist\cities.db` into all four `Time` folders, and prints the total payload size. The script stops with a clear error listing any missing x64 or ARM64 executable.
 - `build.bat` then rebuilds and copies all four installers.
 
-Expected build outputs (not included in this source copy; sizes from the development build for reference):
+Current release binaries and payload sizes on this machine:
 
-- `dist\WindowsLiteInstaller10.exe` (x64): 6,279,680 bytes; embedded app payload 5,629,952 bytes (9 files) plus the x64 redirector (246,784 bytes).
-- `dist\WindowsLiteInstaller11.exe` (x64): 6,243,840 bytes; embedded app payload 5,594,112 bytes (9 files) plus the x64 redirector (246,784 bytes).
-- `dist\WindowsLiteInstaller10-arm64.exe` (ARM64): 5,526,016 bytes; embedded app payload 4,925,440 bytes (9 files) plus the ARM64 redirector (230,912 bytes).
-- `dist\WindowsLiteInstaller11-arm64.exe` (ARM64): 5,547,008 bytes; embedded app payload 4,946,432 bytes (9 files) plus the ARM64 redirector (230,912 bytes).
+- `dist\WindowsLiteInstaller10.exe` (x64): 6,588,416 bytes; embedded app payload 5,914,112 bytes (10 files) plus the x64 redirector (246,784 bytes).
+- `dist\WindowsLiteInstaller11.exe` (x64): 6,552,576 bytes; embedded app payload 5,878,272 bytes (10 files) plus the x64 redirector (246,784 bytes).
+- `dist\WindowsLiteInstaller10-arm64.exe` (ARM64): 5,835,776 bytes; embedded app payload 5,209,600 bytes (10 files) plus the ARM64 redirector (230,912 bytes).
+- `dist\WindowsLiteInstaller11-arm64.exe` (ARM64): 5,856,768 bytes; embedded app payload 5,230,592 bytes (10 files) plus the ARM64 redirector (230,912 bytes).
 - Combined app payload across all four installers: 20.12 MiB across 36 files (no Time city database).
 
 ## Project layout
 
 ```text
-windows-lite-installer-source/
-├── .gitignore                   Ignores target\, dist\ and payload\
+windows-lite-installer/
+├── .gitignore
 ├── build.bat                    Tests and builds the x64 and ARM64 release installers
 ├── build-apps-arm64.ps1         Builds all sibling apps for ARM64 release
 ├── Cargo.toml                   Shared library plus WindowsLiteInstaller10/11 bins
 ├── Cargo.lock
 ├── build.rs                     Compiles WindowsLiteRedirect.exe and generates the four payload indexes
 ├── refresh-payload.ps1          Refreshes the x64 and ARM64 payload folders from the sibling projects
-├── payload/                     Generated by refresh-payload.ps1 (not included in this source copy)
-│   ├── win10/                   x64
-│   ├── win11/                   x64
-│   ├── win10-arm64/             ARM64
-│   └── win11-arm64/             ARM64
+├── payload/
+│   ├── win10/
+│   │   ├── Calculator\Calculator.exe
+│   │   ├── FileExplorerLite\FileExplorerLite.exe
+│   │   ├── NotepadLite10\NotepadLite10.exe
+│   │   ├── PaintLite\PaintLite.exe
+│   │   ├── PhotoViewerLite\PhotoViewerLite.exe
+│   │   ├── SnippingToolLite\SnippingToolLite.exe
+│   │   ├── StickyNotesLite\StickyNotesLite.exe
+│   │   ├── TaskManagerLite10\TaskManagerLite10.exe
+│   │   └── Time\Time.exe
+│   ├── win11/
+│   │   ├── Calculator\Calculator.exe
+│   │   ├── FileExplorerLite\FileExplorerLite.exe
+│   │   ├── NotepadLite\NotepadLite.exe
+│   │   ├── PaintLite\PaintLite.exe
+│   │   ├── PhotoViewerLite\PhotoViewerLite.exe
+│   │   ├── SnippingToolLite\SnippingToolLite.exe
+│   │   ├── StickyNotesLite\StickyNotesLite.exe
+│   │   ├── TaskManagerLite\TaskManagerLite.exe
+│   │   └── Time\Time.exe
+│   ├── win10-arm64/             Same 10 app folders as win10, ARM64 executables
+│   └── win11-arm64/             Same 10 app folders as win11, ARM64 executables
 ├── src/
 │   ├── bin/
 │   │   ├── win10.rs             WindowsLiteInstaller10 entry point (x64 or ARM64 payload by target)
@@ -405,7 +406,8 @@ windows-lite-installer-source/
 │   ├── replace_map.rs           Built-in executable to Lite app mapping shared with the redirector
 │   ├── source.rs                GitHub main download, extraction and folder mapping
 │   └── win.rs                   Win32 FFI declarations and helpers
-└── dist/                        Generated by build.bat (not included in this source copy)
+└── dist/
+    ├── RELEASE-NOTES.txt
     ├── WindowsLiteInstaller10.exe
     ├── WindowsLiteInstaller11.exe
     ├── WindowsLiteInstaller10-arm64.exe
@@ -426,7 +428,7 @@ windows-lite-installer-source/
 
 ## Verification status
 
-Verified during development on Windows 10 x64 (build 19044) in December 2026 using a complete checkout with the sibling app projects and generated payloads. The build outputs listed below are **not included** in this source copy.
+Verified on Windows 10 x64 (build 19044) in December 2026:
 
 - `build.bat` passes all **31 unit tests** (with one additional live GitHub download test ignored by default; that test was run separately and passed) and builds all four release files:
   - `dist\WindowsLiteInstaller10.exe` (x64, 6,279,680 bytes)
@@ -434,7 +436,7 @@ Verified during development on Windows 10 x64 (build 19044) in December 2026 usi
   - `dist\WindowsLiteInstaller10-arm64.exe` (ARM64, 5,526,016 bytes)
   - `dist\WindowsLiteInstaller11-arm64.exe` (ARM64, 5,547,008 bytes)
 - **Redirector tests:** the 6 tests inside `src\redirect.rs` (argument quoting, the shell structure layout and the shared mapping) pass when compiled separately with `rustc --test`. `build.rs` checks that each compiled redirector matches the target PE machine type (the embedded redirectors are 246,784 bytes x64 / 0x8664 and 230,912 bytes ARM64 / 0xAA64).
-- **Edition and architecture split:** unit tests confirm 11 total app definitions, 9 apps per edition (2 edition-specific plus 7 shared), and four payloads that each contain exactly the 9 matching embedded executables. Every embedded executable's PE header is checked: x64 payloads contain only x64 executables (`0x8664`), ARM64 payloads contain only ARM64 executables (`0xAA64`), and neither edition contains the other edition's Notepad Lite or Task Manager Lite.
+- **Edition and architecture split:** unit tests confirm 12 total app definitions, 10 apps per edition (2 edition-specific plus 8 shared), and four payloads that each contain exactly the 9 matching embedded executables. Every embedded executable's PE header is checked: x64 payloads contain only x64 executables (`0x8664`), ARM64 payloads contain only ARM64 executables (`0xAA64`), and neither edition contains the other edition's Notepad Lite or Task Manager Lite.
 - **ARM64 builds:** all 11 sibling apps were cross-compiled in release mode for `aarch64-pc-windows-msvc` from the unchanged, locked sources with `build-apps-arm64.ps1`; `refresh-payload.ps1` copied them into `payload\win10-arm64` and `payload\win11-arm64` (9 files each), and `build.bat` built the two ARM64 installers (PE machine `0xAA64`). The ARM64 installers, apps and redirector were **not executed** in this test pass because no ARM64 Windows machine or emulator was available.
 - **CLI:** `--help` and `--list` for both editions; edition-specific ID rejection with exit code `2` when using the wrong edition's ID; `--install-all --desktop --no-source` for both editions; verified installed files, Start menu shortcuts, Desktop shortcuts and registry entries (each pointing at the matching edition helper); `--install` and `--uninstall` for selected apps; `--quiet` install/uninstall was exercised in the command-line checks.
 - **Split uninstall/cleanup:** after installing both editions for the test, uninstalling everything through the installed Windows 10 helper removed the Windows 10 apps and helper while leaving the Windows 11 helper and its two edition-specific apps intact; running the remaining Windows 11 helper then removed the rest and the shared install root. Installing both editions on one PC is only a test setup; real PCs use the single installer matching their Windows version.

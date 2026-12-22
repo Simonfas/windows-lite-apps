@@ -239,6 +239,10 @@ mod tests {
     #[test]
     fn every_lite_app_has_a_built_in_counterpart() {
         for app in APPS {
+            // Media Player Lite replaces no built-in app, so it has no mapping.
+            if app.id == crate::apps::MEDIA_PLAYER_ID {
+                continue;
+            }
             let relative = format!("{}/{}", app.folder, app.exe);
             let mapped = replace_map::REPLACEMENTS.iter().any(|entry| {
                 entry

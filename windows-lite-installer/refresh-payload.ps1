@@ -29,14 +29,18 @@ $apps = @(
     [pscustomobject]@{ Name = 'Time';                 Folder = 'Time';             Exe = 'Time.exe';             Project = 'time';            Output = 'Time.exe';             Editions = $both },
     [pscustomobject]@{ Name = 'Task Manager Lite';    Folder = 'TaskManagerLite';  Exe = 'TaskManagerLite.exe';  Project = 'taskmanager';     Output = 'TaskManagerLite.exe';  Editions = @('win11') },
     [pscustomobject]@{ Name = 'Task Manager Lite 10'; Folder = 'TaskManagerLite10';Exe = 'TaskManagerLite10.exe';Project = 'taskmanager-10';  Output = 'TaskManagerLite10.exe';Editions = @('win10') },
-    [pscustomobject]@{ Name = 'File Explorer Lite';   Folder = 'FileExplorerLite'; Exe = 'FileExplorerLite.exe'; Project = 'fileexplorer';    Output = 'FileExplorerLite.exe'; Editions = $both }
+    [pscustomobject]@{ Name = 'File Explorer Lite';   Folder = 'FileExplorerLite'; Exe = 'FileExplorerLite.exe'; Project = 'fileexplorer';    Output = 'FileExplorerLite.exe'; Editions = $both },
+    # x64 only: LibVLC 3.x has no ARM64 build, so the ARM64 installers embed the
+    # x64 executable (run under emulation). The VLC runtime is downloaded at install time.
+    [pscustomobject]@{ Name = 'Media Player Lite';    Folder = 'MediaPlayerLite';  Exe = 'MediaPlayerLite.exe';  Project = 'mediaplayer';     Output = 'MediaPlayerLite.exe';  Editions = $both; X64Only = $true }
 )
 
 # Validate every source first so a partial payload is never left behind.
 $missing = @()
 foreach ($app in $apps) {
     foreach ($arch in $targets.Keys | Sort-Object) {
-        $source = Join-Path $Root "$($app.Project)\$($targets[$arch])\$($app.Output)"
+        $sourceArch = if ($app.X64Only) { 'x64' } else { $arch }
+        $source = Join-Path $Root "$($app.Project)\$($targets[$sourceArch])\$($app.Output)"
         if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
             $missing += $source
         }
@@ -67,7 +71,8 @@ foreach ($folder in ($payloadFolders.Keys | Sort-Object)) {
 }
 foreach ($app in $apps) {
     foreach ($arch in $targets.Keys | Sort-Object) {
-        $source = Join-Path $Root "$($app.Project)\$($targets[$arch])\$($app.Output)"
+        $sourceArch = if ($app.X64Only) { 'x64' } else { $arch }
+        $source = Join-Path $Root "$($app.Project)\$($targets[$sourceArch])\$($app.Output)"
         foreach ($editionFolder in $payloadFolders.Keys | Sort-Object) {
             $meta = $payloadFolders[$editionFolder]
             if ($meta.Arch -ne $arch -or ($app.Editions -notcontains $meta.Edition)) { continue }

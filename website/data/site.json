@@ -26,14 +26,14 @@
       "edition": "Edition",
       "steps": "Steps",
       "notes": "Notes",
-      "appsTitle": "The nine apps",
+      "appsTitle": "The ten apps",
       "appsLead": "Each app has its own page with screenshots, features and limits, taken from the project's README files.",
       "guidesTitle": "Guides",
       "guidesLead": "Short, practical guides for installing, removing and the optional built-in app replacement.",
       "changelogTitle": "Changelog",
       "changelogLead": "What changed on the installers and the website, newest first.",
       "downloadsTitle": "Downloads and checksums",
-      "downloadsLead": "Choose the installer that matches your Windows version and processor. Each installer contains all nine apps for its edition.",
+      "downloadsLead": "Choose the installer that matches your Windows version and processor. Each installer contains all ten apps for its edition.",
       "findSystemType": "On the PC where you’ll install the apps, open Settings → System → About. Look under Windows specifications for Windows 10 or 11, and under System type for an x64-based or ARM-based processor. Choose ARM64 only for an ARM-based PC.",
       "releaseNotes": "Release notes on GitHub",
       "verifyInstaller": "Verify the installer",
@@ -75,14 +75,14 @@
       "edition": "Udgave",
       "steps": "Trin",
       "notes": "Bemærk",
-      "appsTitle": "De ni apps",
+      "appsTitle": "De ti apps",
       "appsLead": "Hver app har sin egen side med skærmbilleder, funktioner og begrænsninger, hentet fra projektets README-filer.",
       "guidesTitle": "Guides",
       "guidesLead": "Korte, praktiske guides til installation, afinstallation og den valgfri erstatning af indbyggede apps.",
       "changelogTitle": "Ændringer",
       "changelogLead": "Hvad der er ændret på installationsprogrammerne og hjemmesiden, nyeste først.",
       "downloadsTitle": "Hent installationsprogrammer",
-      "downloadsLead": "Vælg det installationsprogram, der passer til din Windows-version og processor. Hvert installationsprogram indeholder alle ni apps til sin udgave.",
+      "downloadsLead": "Vælg det installationsprogram, der passer til din Windows-version og processor. Hvert installationsprogram indeholder alle ti apps til sin udgave.",
       "findSystemType": "Åbn Indstillinger → System → Om på den pc, hvor du vil installere appene. Se efter Windows 10 eller 11 under Windows-specifikationer, og om processoren er x64-baseret eller ARM-baseret under Systemtype. Vælg kun ARM64 til en ARM-baseret pc.",
       "releaseNotes": "Udgivelsesnoter på GitHub",
       "verifyInstaller": "Kontrollér installationsprogrammet",
@@ -100,13 +100,13 @@
     }
   },
   "installerRelease": {
-    "tag": "release1.1",
-    "title": "Windows Lite Apps Installers v1.1",
+    "tag": "release1.2",
+    "title": "Windows Lite Apps Installers v1.2",
     "assets": [
-      { "file": "WindowsLiteInstaller11.exe", "edition": "Windows 11 x64", "size": 6243840, "sha256": "1ab5af2804ea47d2783fe954651c1fd3b059791d8e94005a6d5bb4b8fdc43f88" },
-      { "file": "WindowsLiteInstaller11-arm64.exe", "edition": "Windows 11 ARM64", "size": 5547008, "sha256": "85274e7d4dc900fac7b61b8e0be94215cf23126c2d22966d1f93c6f10f7768cf" },
-      { "file": "WindowsLiteInstaller10.exe", "edition": "Windows 10 x64", "size": 6279680, "sha256": "4ccd150b69ddc040e69ebde5b489ea786cf79bc526a40f56ebe736f8bd534d7a" },
-      { "file": "WindowsLiteInstaller10-arm64.exe", "edition": "Windows 10 ARM64", "size": 5526016, "sha256": "32a0fb5b3c09d8f07e3f6d8e1452d94b5d9f2fb2789fcb3927511bcaab07b319" }
+      { "file": "WindowsLiteInstaller11.exe", "edition": "Windows 11 x64", "size": 6552576, "sha256": "dad33d7fb5e584f4fdeb4359929f7b2365238afd1e13e33e7921b87943a8cdda" },
+      { "file": "WindowsLiteInstaller11-arm64.exe", "edition": "Windows 11 ARM64", "size": 5856768, "sha256": "aec71356160b9728ca1560478dd7b2a599d69043a07f10ec3f6902a83328ecc8" },
+      { "file": "WindowsLiteInstaller10.exe", "edition": "Windows 10 x64", "size": 6588416, "sha256": "781a7b1bb3a728775ac0a279dc624f76bdbb2b43384bf53735a1c882a242155f" },
+      { "file": "WindowsLiteInstaller10-arm64.exe", "edition": "Windows 10 ARM64", "size": 5835776, "sha256": "25890c5b8b1079c6f744876ebf62c0a43b135a69756704c46fffbf922a2c2ccf" }
     ]
   },
   "apps": [
@@ -377,6 +377,34 @@
           "Erstatter eller ændrer ikke Stifinder"
         ]
       }
+    },
+    {
+      "id": "mediaplayer",
+      "folder": "mediaplayer",
+      "shot": "mediaplayer.png",
+      "version": "1.0.6",
+      "name": { "en": "Media Player Lite", "da": "Medieafspiller Lite" },
+      "edition": { "en": "Windows 10 and 11, x64 (ARM64 runs the x64 build under emulation)", "da": "Windows 10 og 11, x64 (ARM64 kører x64-udgaven via emulering)" },
+      "summary": {
+        "en": "A local audio and video player built on the official LibVLC 3.0.24 engine, with a queue, subtitles and a mini player. The VLC runtime is downloaded and checked during installation.",
+        "da": "En lokal lyd- og videoafspiller bygget på den officielle LibVLC 3.0.24-motor med kø, undertekster og miniafspiller. VLC-runtime'en hentes og kontrolleres under installationen."
+      },
+      "features": {
+        "en": [
+          "Plays video and audio through LibVLC; tested with AC3 audio and MKV video samples",
+          "Hardware video decoding through Direct3D 11 where the graphics driver supports it",
+          "Queue with shuffle, repeat, previous and next, plus a compact mini player",
+          "Double-click the video for fullscreen, keyboard shortcuts for play, pause and seek",
+          "Installed per user; the installer checks the VLC archive with SHA-256 before installing it"
+        ],
+        "da": [
+          "Afspiller video og lyd via LibVLC; testet med AC3-lyd og MKV-video",
+          "Hardwaredekodning af video via Direct3D 11, hvor grafikdriveren understøtter det",
+          "Kø med tilfældig rækkefølge, gentagelse, forrige og næste samt en kompakt miniafspiller",
+          "Dobbeltklik på videoen for fuldskærm, tastaturgenveje til afspilning, pause og søgning",
+          "Installeres pr. bruger; installationsprogrammet kontrollerer VLC-arkivet med SHA-256, før det installeres"
+        ]
+      }
     }
   ],
   "guides": [
@@ -473,6 +501,15 @@
       "text": {
         "en": "The website now has English as default with a Danish version, a page for each app, guides, this changelog, a downloads page with SHA-256 checksums, and an RSS-style Atom feed.",
         "da": "Hjemmesiden har nu engelsk som standard med en dansk version, en side for hver app, guides, denne ændringsside, en downloadside med SHA-256-checksums og et Atom-feed."
+      }
+    },
+    {
+      "id": "2026-12-22-1",
+      "date": "2026-12-22",
+      "title": { "en": "Media Player Lite added", "da": "Medieafspiller Lite tilføjet" },
+      "text": {
+        "en": "Media Player Lite 1.0.6 is included in all four installers. The installer downloads the official LibVLC 3.0.24 runtime from videolan.org and checks its SHA-256 before installing it. On ARM64 PCs the app runs as an x64 build under emulation.",
+        "da": "Medieafspiller Lite 1.0.6 er med i alle fire installationsprogrammer. Installationsprogrammet henter den officielle LibVLC 3.0.24-runtime fra videolan.org og kontrollerer dens SHA-256, før den installeres. På ARM64-pc'er kører appen som x64-build via emulering."
       }
     }
   ]

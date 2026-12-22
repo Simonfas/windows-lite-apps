@@ -171,7 +171,21 @@ pub static APPS: &[AppDef] = &[
         description: "Tabbed file manager built on the Windows Shell",
         editions: EDITION_WIN10 | EDITION_WIN11,
     },
+    AppDef {
+        id: MEDIA_PLAYER_ID,
+        name: "Media Player Lite",
+        folder: "MediaPlayerLite",
+        version: "1.0.6",
+        exe: "MediaPlayerLite.exe",
+        description: "Local audio and video player built on LibVLC",
+        editions: EDITION_WIN10 | EDITION_WIN11,
+    },
 ];
+
+/// Media Player Lite is x64 only because LibVLC 3.x is x64 only. Its ARM64
+/// installers embed the x64 executable, which Windows runs under emulation,
+/// and the VLC runtime is downloaded during installation.
+pub const MEDIA_PLAYER_ID: &str = "media-player-lite";
 
 pub fn find(id: &str) -> Option<&'static AppDef> {
     APPS.iter().find(|app| app.id == id)
@@ -241,9 +255,9 @@ mod tests {
     fn editions_have_the_expected_members() {
         let win10 = for_edition(Edition::Win10);
         let win11 = for_edition(Edition::Win11);
-        assert_eq!(win10.len(), 9);
-        assert_eq!(win11.len(), 9);
-        assert_eq!(APPS.len(), 11);
+        assert_eq!(win10.len(), 10);
+        assert_eq!(win11.len(), 10);
+        assert_eq!(APPS.len(), 12);
 
         assert!(win10.iter().any(|app| app.id == "notepad-lite-10"));
         assert!(win10.iter().any(|app| app.id == "task-manager-lite-10"));
@@ -259,7 +273,7 @@ mod tests {
             .iter()
             .filter(|app| app.editions == (EDITION_WIN10 | EDITION_WIN11))
             .collect();
-        assert_eq!(shared.len(), 7);
+        assert_eq!(shared.len(), 8);
         for id in [
             "calculator",
             "paint-lite",
@@ -268,6 +282,7 @@ mod tests {
             "sticky-notes-lite",
             "time",
             "file-explorer-lite",
+            MEDIA_PLAYER_ID,
         ] {
             assert!(win10.iter().any(|app| app.id == id), "{id} missing from 10");
             assert!(win11.iter().any(|app| app.id == id), "{id} missing from 11");
@@ -291,9 +306,14 @@ mod tests {
                 .into_iter()
                 .find(|file| file.1.eq_ignore_ascii_case(app.exe))
                 .unwrap_or_else(|| panic!("{} is missing {}", app.name, app.exe));
+            let expected_app_machine = if app.id == MEDIA_PLAYER_ID {
+                MACHINE_X64
+            } else {
+                expected_machine
+            };
             assert_eq!(
                 pe_machine(exe.2),
-                Some(expected_machine),
+                Some(expected_app_machine),
                 "{}/{} has the wrong architecture",
                 app.folder,
                 app.exe

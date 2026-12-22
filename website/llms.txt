@@ -1,6 +1,6 @@
 # Windows Lite Apps
 
-> Windows Lite Apps is a collection of nine small, native Windows apps written in Rust against the Win32 API for Windows 10 and Windows 11 on x64 and ARM64. They are lightweight alternatives to everyday tools: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. No Electron, no web view, no accounts and no telemetry. Installers are per-user and need no administrator rights. The source code is on GitHub.
+> Windows Lite Apps is a collection of ten small, native Windows apps written in Rust against the Win32 API for Windows 10 and Windows 11 on x64 and ARM64. They are lightweight alternatives to everyday tools: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. No Electron, no web view, no accounts and no telemetry. Installers are per-user and need no administrator rights. The source code is on GitHub.
 
 The website is available in English (default) and Danish (/da/). Facts come from the project README files; each app has its own version number.
 
@@ -8,7 +8,7 @@ The website is available in English (default) and Danish (/da/). Facts come from
 
 - Author: Simonfas (https://simonfas.dk, https://github.com/Simonfas)
 - Source code: https://github.com/Simonfas/windows-lite-apps
-- Platforms: Windows 10 and Windows 11, x64 and ARM64. Four installers, each with only the nine apps for its edition.
+- Platforms: Windows 10 and Windows 11, x64 and ARM64. Four installers, each with only the ten apps for its edition.
 - Language: Rust, Win32, GDI, RichEdit, WIC, Media Foundation. No Electron, WebView, .NET runtime or browser engine.
 - Runtime: the apps make no network requests and have no telemetry or accounts. Only the installer contacts GitHub, to download source code, unless --no-source is used.
 - Installation: per-user under %LOCALAPPDATA%\Programs\WindowsLiteApps, with Start menu entries and Settings > Apps entries. No administrator rights.
@@ -27,6 +27,7 @@ The website is available in English (default) and Danish (/da/). Facts come from
 - [Time](https://simonfas.github.io/windows-lite-apps/apps/time/): Focus sessions, timers, alarms, a stopwatch and an offline world clock. Version 1.0.4. Windows 10 and 11.
 - [Task Manager Lite](https://simonfas.github.io/windows-lite-apps/apps/taskmanager/): A Task Manager alternative for processes, performance, startup apps, users and services. Version 1.0.13. Windows 11 layout (also runs on Windows 10).
 - [File Explorer Lite](https://simonfas.github.io/windows-lite-apps/apps/fileexplorer/): A tabbed file manager that hosts the native Windows Shell view. It does not replace Windows Explorer. Version 1.0.12. Windows 10 and 11.
+- [Media Player Lite](https://simonfas.github.io/windows-lite-apps/apps/mediaplayer/): A local audio and video player built on the official LibVLC 3.0.24 engine, with a queue, subtitles and a mini player. The VLC runtime is downloaded and checked during installation. Version 1.0.6. Windows 10 and 11, x64 (ARM64 runs the x64 build under emulation).
 
 ## Guides
 
@@ -36,7 +37,7 @@ The website is available in English (default) and Danish (/da/). Facts come from
 ## Other pages
 
 - [Downloads and SHA-256 checksums](https://simonfas.github.io/windows-lite-apps/downloads/)
-- [Published installers: Windows Lite Apps Installers v1.1](https://github.com/Simonfas/windows-lite-apps/releases/tag/release1.1)
+- [Published installers: Windows Lite Apps Installers v1.2](https://github.com/Simonfas/windows-lite-apps/releases/tag/release1.2)
 - [Bug reports and feedback](https://github.com/Simonfas/windows-lite-apps/issues)
 - [Changelog](https://simonfas.github.io/windows-lite-apps/changelog/)
 - [Atom feed](https://simonfas.github.io/windows-lite-apps/feed.xml)

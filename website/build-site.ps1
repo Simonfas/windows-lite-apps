@@ -483,7 +483,7 @@ function MakeLlms {
   $lines = New-Object System.Collections.ArrayList
   [void]$lines.Add('# Windows Lite Apps')
   [void]$lines.Add('')
-  [void]$lines.Add('> Windows Lite Apps is a collection of nine small, native Windows apps written in Rust against the Win32 API for Windows 10 and Windows 11 on x64 and ARM64. They are lightweight alternatives to everyday tools: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. No Electron, no web view, no accounts and no telemetry. Installers are per-user and need no administrator rights. The source code is on GitHub.')
+  [void]$lines.Add('> Windows Lite Apps is a collection of ten small, native Windows apps written in Rust against the Win32 API for Windows 10 and Windows 11 on x64 and ARM64. They are lightweight alternatives to everyday tools: Notepad, Calculator, Paint, Photo Viewer, Snipping Tool, Sticky Notes, Time, Task Manager and File Explorer. No Electron, no web view, no accounts and no telemetry. Installers are per-user and need no administrator rights. The source code is on GitHub.')
   [void]$lines.Add('')
   [void]$lines.Add('The website is available in English (default) and Danish (/da/). Facts come from the project README files; each app has its own version number.')
   [void]$lines.Add('')
@@ -491,7 +491,7 @@ function MakeLlms {
   [void]$lines.Add('')
   [void]$lines.Add('- Author: Simonfas (https://simonfas.dk, https://github.com/Simonfas)')
   [void]$lines.Add('- Source code: ' + $repo)
-  [void]$lines.Add('- Platforms: Windows 10 and Windows 11, x64 and ARM64. Four installers, each with only the nine apps for its edition.')
+  [void]$lines.Add('- Platforms: Windows 10 and Windows 11, x64 and ARM64. Four installers, each with only the ten apps for its edition.')
   [void]$lines.Add('- Language: Rust, Win32, GDI, RichEdit, WIC, Media Foundation. No Electron, WebView, .NET runtime or browser engine.')
   [void]$lines.Add('- Runtime: the apps make no network requests and have no telemetry or accounts. Only the installer contacts GitHub, to download source code, unless --no-source is used.')
   [void]$lines.Add('- Installation: per-user under %LOCALAPPDATA%\Programs\WindowsLiteApps, with Start menu entries and Settings > Apps entries. No administrator rights.')

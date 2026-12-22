@@ -218,8 +218,12 @@ pub fn install_app(
         ));
     }
 
-    let helper = ensure_helper(loc, edition, current_exe)?;
     let dir = loc.app_dir(app);
+    if app.id == apps::MEDIA_PLAYER_ID {
+        crate::vlc::install_runtime(&dir.join("vlc"))?;
+    }
+
+    let helper = ensure_helper(loc, edition, current_exe)?;
     fs::create_dir_all(&dir)
         .map_err(|e| format!("Could not create {}: {e}", dir.display()))?;
 
@@ -270,6 +274,17 @@ pub fn uninstall_app(
                 format!(
                     "Could not remove {}: {e}. Close the application and try again.",
                     path.display()
+                )
+            })?;
+        }
+    }
+    if app.id == apps::MEDIA_PLAYER_ID {
+        let runtime = dir.join("vlc");
+        if runtime.exists() {
+            fs::remove_dir_all(&runtime).map_err(|e| {
+                format!(
+                    "Could not remove {}: {e}. Close the application and try again.",
+                    runtime.display()
                 )
             })?;
         }

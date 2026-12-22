@@ -119,8 +119,8 @@ fn winhttp_error(what: &str) -> String {
     format!("{what} (Windows error {}).", win::last_error())
 }
 
-/// Downloads the repository archive from GitHub over HTTPS using WinHTTP.
-fn download_archive() -> Result<Vec<u8>, String> {
+/// Downloads a file over HTTPS using WinHTTP, honouring the system proxy.
+pub(crate) fn https_get(host: &str, path: &str, max_bytes: usize) -> Result<Vec<u8>, String> {
     let agent = win::wide("WindowsLiteInstaller/1.0");
     let mut session_raw = unsafe {
         WinHttpOpen(
@@ -158,15 +158,15 @@ fn download_archive() -> Result<Vec<u8>, String> {
         );
     }
 
-    let host = win::wide("codeload.github.com");
-    let connect_raw = unsafe { WinHttpConnect(session.0, host.as_ptr(), 443, 0) };
+    let host_wide = win::wide(host);
+    let connect_raw = unsafe { WinHttpConnect(session.0, host_wide.as_ptr(), 443, 0) };
     if connect_raw.is_null() {
-        return Err(winhttp_error("Could not connect to codeload.github.com"));
+        return Err(winhttp_error(&format!("Could not connect to {host}")));
     }
     let connect = InternetHandle(connect_raw);
 
     let verb = win::wide("GET");
-    let object = win::wide("/Simonfas/windows-lite-apps/zip/refs/heads/main");
+    let object = win::wide(path);
     let request_raw = unsafe {
         WinHttpOpenRequest(
             connect.0,
@@ -179,15 +179,15 @@ fn download_archive() -> Result<Vec<u8>, String> {
         )
     };
     if request_raw.is_null() {
-        return Err(winhttp_error("Could not create the GitHub request"));
+        return Err(winhttp_error(&format!("Could not create the request to {host}")));
     }
     let request = InternetHandle(request_raw);
 
     if unsafe { WinHttpSendRequest(request.0, null(), 0, null_mut(), 0, 0, 0) } == 0 {
-        return Err(winhttp_error("Could not send the request to GitHub"));
+        return Err(winhttp_error(&format!("Could not send the request to {host}")));
     }
     if unsafe { WinHttpReceiveResponse(request.0, null_mut()) } == 0 {
-        return Err(winhttp_error("Could not receive the response from GitHub"));
+        return Err(winhttp_error(&format!("Could not receive the response from {host}")));
     }
 
     let mut status: u32 = 0;
@@ -203,12 +203,10 @@ fn download_archive() -> Result<Vec<u8>, String> {
         )
     };
     if status_ok == 0 {
-        return Err(winhttp_error("Could not read the HTTP status from GitHub"));
+        return Err(winhttp_error(&format!("Could not read the HTTP status from {host}")));
     }
     if status != 200 {
-        return Err(format!(
-            "GitHub returned HTTP status {status} for the source archive."
-        ));
+        return Err(format!("{host} returned HTTP status {status} for {path}."));
     }
 
     let mut data = Vec::new();
@@ -216,7 +214,7 @@ fn download_archive() -> Result<Vec<u8>, String> {
     loop {
         let mut available: u32 = 0;
         if unsafe { WinHttpQueryDataAvailable(request.0, &mut available) } == 0 {
-            return Err(winhttp_error("Could not read the GitHub source archive"));
+            return Err(winhttp_error(&format!("Could not read the download from {host}")));
         }
         if available == 0 {
             break;
@@ -232,24 +230,32 @@ fn download_archive() -> Result<Vec<u8>, String> {
             )
         } == 0
         {
-            return Err(winhttp_error("Could not read the GitHub source archive"));
+            return Err(winhttp_error(&format!("Could not read the download from {host}")));
         }
         if read == 0 {
             break;
         }
-        if data.len() + read as usize > MAX_DOWNLOAD_BYTES {
+        if data.len() + read as usize > max_bytes {
             return Err(format!(
-                "The GitHub source archive is larger than {} MiB and was not downloaded.",
-                MAX_DOWNLOAD_BYTES / (1024 * 1024)
+                "The download from {host} is larger than {} MiB and was not saved.",
+                max_bytes / (1024 * 1024)
             ));
         }
         data.extend_from_slice(&buffer[..read as usize]);
     }
 
     if data.is_empty() {
-        return Err("GitHub returned an empty source archive.".into());
+        return Err(format!("{host} returned an empty file."));
     }
     Ok(data)
+}
+
+fn download_archive() -> Result<Vec<u8>, String> {
+    https_get(
+        "codeload.github.com",
+        "/Simonfas/windows-lite-apps/zip/refs/heads/main",
+        MAX_DOWNLOAD_BYTES,
+    )
 }
 
 fn ps_quote(path: &Path) -> String {
@@ -259,7 +265,7 @@ fn ps_quote(path: &Path) -> String {
 /// Extracts the downloaded ZIP archive. Windows 10 and 11 include bsdtar; the
 /// PowerShell Expand-Archive cmdlet is used as a fallback on systems where
 /// tar.exe is unavailable or fails.
-fn extract_archive(zip: &Path, destination: &Path) -> Result<(), String> {
+pub(crate) fn extract_archive(zip: &Path, destination: &Path) -> Result<(), String> {
     let tar = std::env::var_os("SystemRoot")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(r"C:\Windows"))
@@ -312,10 +318,10 @@ fn extract_archive(zip: &Path, destination: &Path) -> Result<(), String> {
     {
         Ok(status) if status.success() => Ok(()),
         Ok(status) => Err(format!(
-            "Could not extract the GitHub source archive ({tar_note}; PowerShell exited with {status})."
+            "Could not extract the archive ({tar_note}; PowerShell exited with {status})."
         )),
         Err(error) => Err(format!(
-            "Could not extract the GitHub source archive ({tar_note}; PowerShell could not be started: {error})."
+            "Could not extract the archive ({tar_note}; PowerShell could not be started: {error})."
         )),
     }
 }

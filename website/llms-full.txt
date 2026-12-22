@@ -1,5 +1,5 @@
 # Windows Lite Apps - full text (English)
-Source: https://simonfas.github.io/windows-lite-apps/ | Code: https://github.com/Simonfas/windows-lite-apps | Updated 2026-12-21
+Source: https://simonfas.github.io/windows-lite-apps/ | Code: https://github.com/Simonfas/windows-lite-apps | Updated 2026-12-22
 
 ## Notepad Lite 1.2.6
 Page: https://simonfas.github.io/windows-lite-apps/apps/notepad/
@@ -93,6 +93,16 @@ A tabbed file manager that hosts the native Windows Shell view. It does not repl
 - Classic native list view by default, with an optional modern view
 - Does not replace or modify Windows Explorer
 
+## Media Player Lite 1.0.6
+Page: https://simonfas.github.io/windows-lite-apps/apps/mediaplayer/
+Edition: Windows 10 and 11, x64 (ARM64 runs the x64 build under emulation)
+A local audio and video player built on the official LibVLC 3.0.24 engine, with a queue, subtitles and a mini player. The VLC runtime is downloaded and checked during installation.
+- Plays video and audio through LibVLC; tested with AC3 audio and MKV video samples
+- Hardware video decoding through Direct3D 11 where the graphics driver supports it
+- Queue with shuffle, repeat, previous and next, plus a compact mini player
+- Double-click the video for fullscreen, keyboard shortcuts for play, pause and seek
+- Installed per user; the installer checks the VLC archive with SHA-256 before installing it
+
 ## Guides
 ### How to install, update and remove the apps
 The installers are per-user and need no administrator rights. Choose the one that matches your Windows edition and processor.
@@ -117,3 +127,4 @@ Note: Document file associations and Store app tiles in the Start menu are not c
 2026-12-21 - Direct installer downloads and clearer setup: The download page links directly to the four published installers and shows how to choose and verify one. App pages link to full-size screenshots, and the installation guide covers updates.
 2026-12-21 - Four per-user installers: Installers for Windows 10 and Windows 11, each for x64 and ARM64, with nine apps per edition. Optional source download from GitHub, and optional built-in app replacement that is off by default.
 2026-12-21 - Website: English default, Danish version, app pages: The website now has English as default with a Danish version, a page for each app, guides, this changelog, a downloads page with SHA-256 checksums, and an RSS-style Atom feed.
+2026-12-22 - Media Player Lite added: Media Player Lite 1.0.6 is included in all four installers. The installer downloads the official LibVLC 3.0.24 runtime from videolan.org and checks its SHA-256 before installing it. On ARM64 PCs the app runs as an x64 build under emulation.

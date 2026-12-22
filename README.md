@@ -4,7 +4,7 @@ A collection of lightweight, native replacements for built-in Windows applicatio
 
 Each application is an independent, self-contained Cargo project. The apps are not wrappers, Electron shells or copies of Microsoft code: they draw their own native interfaces and do real work directly through Windows APIs. The goal is small, fast, event-driven desktop software with local-only data and no accounts, telemetry or cloud services.
 
-A per-user installer lives in [`windows-lite-installer/`](windows-lite-installer/): four self-contained executables covering the Windows 10 and Windows 11 editions on x64 and ARM64 PCs. Each embeds the 9 applications of its edition and architecture and provides a graphical window and command-line interface for installing, updating and removing them without administrator rights. Installs also download the newest source code from the `main` branch of GitHub into `Documents\windows-lite-apps` by default (disable with `--no-source`), and an optional, off-by-default built-in app replacement makes old shortcuts and shell launches of the built-in Windows apps open the installed Lite apps.
+A per-user installer lives in [`windows-lite-installer/`](windows-lite-installer/): four self-contained executables covering the Windows 10 and Windows 11 editions on x64 and ARM64 PCs. Each embeds the 10 applications of its edition and architecture and provides a graphical window and command-line interface for installing, updating and removing them without administrator rights. Installs also download the newest source code from the `main` branch of GitHub into `Documents\windows-lite-apps` by default (disable with `--no-source`), and an optional, off-by-default built-in app replacement makes old shortcuts and shell launches of the built-in Windows apps open the installed Lite apps.
 
 English is the default language, and most apps include an optional Danish translation. Light and dark themes are available throughout.
 
@@ -23,6 +23,7 @@ English is the default language, and most apps include an optional Danish transl
 | Task Manager Lite (Windows 11) | [`taskmanager/`](taskmanager/) | 1.0.13 | Windows 10/11, Windows 11 layout | `dist\TaskManagerLite.exe` | 34 |
 | Task Manager Lite 10 | [`taskmanager-10/`](taskmanager-10/) | 1.0.13 | Windows 10/11, classic Windows 10 layout | `dist\TaskManagerLite10.exe` | 39 |
 | File Explorer Lite | [`fileexplorer/`](fileexplorer/) | 1.0.12 | Windows 10/11 | `dist\FileExplorerLite.exe` | 33 |
+| Media Player Lite | [`mediaplayer/`](mediaplayer/) | 1.0.6 | Windows 10/11, x64 | `dist\MediaPlayerLite.exe` | 10 |
 
 ## What each app does
 
@@ -117,6 +118,14 @@ Independent Task Manager replacements sharing the same native core, with edition
 - English/Danish localization (partial), light/dark themes and configurable sampling interval
 - Local settings and history under `%LOCALAPPDATA%\TaskManagerLite10` (Windows 10 edition) and `%LOCALAPPDATA%\TaskManagerLite` (Windows 11 edition)
 
+### Media Player Lite (`mediaplayer/`)
+Native video and audio player built on the official LibVLC 3.0.24 engine, with a Win32 interface, queue, shuffle and repeat, a mini player and fullscreen.
+
+- Runs as an x64 build. The LibVLC runtime (`dist\vlc`, about 83 MB) must sit beside the executable; `package.ps1` downloads the official VLC archive and checks its SHA-256
+- Video is decoded with Direct3D 11 where the driver supports it
+- In the installers the runtime is downloaded from videolan.org during installation and checked with SHA-256
+- Tested so far: AC3 audio and MKV video samples. E-AC3, subtitles and fullscreen still need testing (see `mediaplayer/TESTING.md`)
+
 ### File Explorer Lite (`fileexplorer/`)
 File manager that hosts the native Windows Shell view in-process behind a custom tabbed frame and themed classic list.
 
@@ -142,7 +151,7 @@ The app build scripts target x64 Windows; the same sources also cross-compile fo
 - **Small binaries:** release builds use LTO, one codegen unit, symbol stripping and size/optimization settings. The apps are portable; the MSVC runtime may be required depending on the toolchain.
 - **Local-first data:** settings, history and notes stay on the local machine under `%APPDATA%` or `%LOCALAPPDATA%`. The apps make no network requests at runtime; there is no telemetry and no online account. Only the installer's optional source download contacts GitHub.
 - **Language and theme:** English by default, Danish available in most apps, light and dark themes, DPI-aware layouts.
-- **Per-user installers (x64 and ARM64):** `windows-lite-installer/` builds `WindowsLiteInstaller10.exe` and `WindowsLiteInstaller11.exe` for x64 plus `WindowsLiteInstaller10-arm64.exe` and `WindowsLiteInstaller11-arm64.exe` for ARM64. Each embeds only its own edition and architecture's 9 release executables (about 5.3–5.4 MiB x64 / 4.7 MiB ARM64 app payload) plus a matching redirector, installs under `%LOCALAPPDATA%\Programs\WindowsLiteApps`, creates Start menu and optional Desktop shortcuts plus per-user Apps & Features entries, and uses only Win32 APIs and the Rust standard library. Installing can also merge the newest source code from GitHub `main` into `Documents\windows-lite-apps`. See [`windows-lite-installer/README.md`](windows-lite-installer/README.md).
+- **Per-user installers (x64 and ARM64):** `windows-lite-installer/` builds `WindowsLiteInstaller10.exe` and `WindowsLiteInstaller11.exe` for x64 plus `WindowsLiteInstaller10-arm64.exe` and `WindowsLiteInstaller11-arm64.exe` for ARM64. Each embeds only its own edition and architecture's 10 release executables (about 5.6 MiB x64 / 5.0 MiB ARM64 app payload; Media Player Lite's VLC runtime is downloaded during installation) plus a matching redirector, installs under `%LOCALAPPDATA%\Programs\WindowsLiteApps`, creates Start menu and optional Desktop shortcuts plus per-user Apps & Features entries, and uses only Win32 APIs and the Rust standard library. Installing can also merge the newest source code from GitHub `main` into `Documents\windows-lite-apps`. See [`windows-lite-installer/README.md`](windows-lite-installer/README.md).
 
 Most projects have no third-party Rust dependencies. The exceptions are:
 
@@ -194,7 +203,7 @@ Verified on Windows 10 x64 (build 19044) in December 2026:
 
 - All 11 applications compile, and all **201 unit tests pass** (per-app counts are in the table above). All 11 also cross-compile in release mode for ARM64 (`aarch64-pc-windows-msvc`) from the unchanged locked sources.
 - The per-user installers in `windows-lite-installer/` compile, pass their **31 unit tests** plus the redirector's 6 standalone tests (and one optional live GitHub download test that was run separately), and their GUI and CLI install/uninstall flows were exercised end to end for both editions on x64, including Start menu and Desktop shortcuts, Apps & Features entries, edition-specific helpers and cleanup. The GitHub `main` source download was tested live with the expected `Documents\windows-lite-apps` folder layout and failure handling. The opt-in built-in app replacement was tested live on Windows 10 for both editions: old Notepad, Paint, Calculator, Task Manager, Snipping Tool and File Explorer launches and old shortcuts opened the installed Lite apps, while fallbacks, conflict handling, disabling and cleanup were verified.
-- Four prebuilt release installers are included: `windows-lite-installer\dist\WindowsLiteInstaller10.exe` and `WindowsLiteInstaller11.exe` (x64) and `WindowsLiteInstaller10-arm64.exe` and `WindowsLiteInstaller11-arm64.exe` (ARM64), each with its edition's and architecture's 9 executables embedded. Unit tests verify every embedded executable's PE architecture. The ARM64 installers and apps were cross-compiled and architecture-checked but not run on ARM64 Windows hardware in this test pass; the x64 installers were exercised on Windows 10 only.
+- Four prebuilt release installers are included: `windows-lite-installer\dist\WindowsLiteInstaller10.exe` and `WindowsLiteInstaller11.exe` (x64) and `WindowsLiteInstaller10-arm64.exe` and `WindowsLiteInstaller11-arm64.exe` (ARM64), each with its edition's and architecture's 10 executables embedded. Unit tests verify every embedded executable's PE architecture. The ARM64 installers and apps were cross-compiled and architecture-checked but not run on ARM64 Windows hardware in this test pass; the x64 installers were exercised on Windows 10 only.
 - Basic launch/close smoke tests passed for the applications that were started (x64).
 - Some applications have prebuilt release executables in their `dist\` folder.
 
@@ -210,7 +219,7 @@ This is not the same as exhaustive interactive validation. DPI scaling, multi-mo
 
 ## Usage and safety notes
 
-- The easiest way to install or remove the apps for the current user is `windows-lite-installer\dist\WindowsLiteInstaller11.exe` or `WindowsLiteInstaller10.exe` on x64 PCs, or `WindowsLiteInstaller11-arm64.exe` / `WindowsLiteInstaller10-arm64.exe` on Windows on ARM. Each requires no administrator rights, installs its 9 apps under `%LOCALAPPDATA%\Programs\WindowsLiteApps`, adds Start menu shortcuts and optional Desktop shortcuts, registers per-user entries in Settings > Apps, and does not change default file associations. Installing also downloads the newest source code from GitHub `main` into `Documents\windows-lite-apps` by default; untick the source checkbox or pass `--no-source` to skip it. To let old shortcuts and launches of the built-in Windows apps open the installed Lite apps, tick **Replace built-in Windows apps with the installed Lite apps** or pass `--replace`; this is off by default, per-user, reversible with `--no-replace`, and does not redirect direct `cmd.exe`/PowerShell launches, document file associations or Store/UWP Start menu tiles. See [`windows-lite-installer/README.md`](windows-lite-installer/README.md).
+- The easiest way to install or remove the apps for the current user is `windows-lite-installer\dist\WindowsLiteInstaller11.exe` or `WindowsLiteInstaller10.exe` on x64 PCs, or `WindowsLiteInstaller11-arm64.exe` / `WindowsLiteInstaller10-arm64.exe` on Windows on ARM. Each requires no administrator rights, installs its 10 apps under `%LOCALAPPDATA%\Programs\WindowsLiteApps`, adds Start menu shortcuts and optional Desktop shortcuts, registers per-user entries in Settings > Apps, and does not change default file associations. Installing also downloads the newest source code from GitHub `main` into `Documents\windows-lite-apps` by default; untick the source checkbox or pass `--no-source` to skip it. To let old shortcuts and launches of the built-in Windows apps open the installed Lite apps, tick **Replace built-in Windows apps with the installed Lite apps** or pass `--replace`; this is off by default, per-user, reversible with `--no-replace`, and does not redirect direct `cmd.exe`/PowerShell launches, document file associations or Store/UWP Start menu tiles. See [`windows-lite-installer/README.md`](windows-lite-installer/README.md).
 - Most apps are also portable: run the executable directly. Notepad Lite, Notepad Lite 10 and PaintLite additionally provide their own optional per-user install scripts (and unregister/uninstall scripts) that copy the app to `%LOCALAPPDATA%\Programs\...` and register Start-menu/Open-with entries.
 - Task Manager Lite can end processes and start, stop or restart services; use it carefully and never test on critical system processes or services.
 - PaintLite, Sticky Notes Lite, Notepad and Snipping Tool Lite edit or create real files and notes. Use disposable data when testing, especially with recording, OCR or image-export features.
@@ -231,7 +240,7 @@ windows-lite-apps/
 ├── taskmanager/      Task Manager Lite (Windows 11 layout)
 ├── taskmanager-10/   Task Manager Lite 10 (Windows 10 layout)
 ├── fileexplorer/     File Explorer Lite
-└── windows-lite-installer/ Per-user installers for the Windows 10 and Windows 11 editions (x64 and ARM64; 9 apps each)
+└── windows-lite-installer/ Per-user installers for the Windows 10 and Windows 11 editions (x64 and ARM64; 10 apps each)
 ```
 
 Each app folder contains its own `README.md` with full feature lists, keyboard shortcuts, build notes, limitations and verification checklists. Some also include `TESTING.md` or `AUDIT.md`. The installer folder has its own `README.md`, `build.bat`, `build-apps-arm64.ps1`, `refresh-payload.ps1`, embedded `payload\win10\`, `payload\win11\`, `payload\win10-arm64\` and `payload\win11-arm64\` folders, and `dist\` with the four prebuilt installers and `RELEASE-NOTES.txt`.

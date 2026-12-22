@@ -42,4 +42,11 @@ https://simonfas.github.io/windows-lite-apps/
     <updated>2026-12-21T00:00:00Z</updated>
     <summary>The website now has English as default with a Danish version, a page for each app, guides, this changelog, a downloads page with SHA-256 checksums, and an RSS-style Atom feed.</summary>
   </entry>
+  <entry>
+    <title>Media Player Lite added</title>
+    <link href="https://simonfas.github.io/windows-lite-apps/changelog/#2026-12-22-1"/>
+    <id>https://simonfas.github.io/windows-lite-apps/changelog/#2026-12-22-1</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>Media Player Lite 1.0.6 is included in all four installers. The installer downloads the official LibVLC 3.0.24 runtime from videolan.org and checks its SHA-256 before installing it. On ARM64 PCs the app runs as an x64 build under emulation.</summary>
+  </entry>
 </feed>
